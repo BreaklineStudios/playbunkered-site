@@ -218,7 +218,8 @@ footer img.logo { height: 44px; margin-bottom: 14px; }
 }
 @media (max-width: 560px) {
   .grid4 { grid-template-columns: 1fr; }
-  .hdr-cta .btn:not(.primary) { display: none; }
+  .hdr-cta .btn:not(.primary):not(.signin) { display: none; }
+  .hdr-cta .btn.small { padding: 11px 12px; font-size: 12px; }
   .hero { min-height: 0; }
   .stats { gap: 30px; }
   .hero .counts { gap: 20px; }
@@ -368,3 +369,7 @@ a.tlink:hover { color: var(--red-hi); }
 .pllab { display: flex; justify-content: space-between; margin: 20px 0 8px; font: 700 12px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); } .plbar { height: 8px; background: var(--panel-2); border: 1px solid var(--line); } .plbar i { display: block; height: 100%; width: 0; background: var(--red); }
 .pltwo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; } .plrow { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); } .plrow:last-child { border-bottom: 0; } .plrow span { color: var(--mute); } .plrow b { text-align: right; overflow-wrap: anywhere; }
 @media (max-width: 760px) { .pltwo { grid-template-columns: 1fr; } .plplace { margin-left: 0; text-align: left; } }
+/* header with the Sign in button */
+.hdr-cta .btn { white-space: nowrap; }
+@media (max-width: 1120px) { .hdr-cta .btn:not(.primary):not(.signin) { display: none; } }
+@media (max-width: 480px) { header.site .wrap { column-gap: 10px; } .brand img { height: 34px; } .hdr-cta { margin-left: auto; gap: 8px; } .hdr-cta .btn.small { padding: 10px; font-size: 11.5px; letter-spacing: .08em; } }
