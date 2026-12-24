@@ -323,3 +323,6 @@ table.teams td:first-child, table.teams th:first-child { text-align: left; width
 /* team logo in the league table, in place of the colour swatch */
 table.teams img.tlogo { display: inline-block; width: 34px; height: 34px; object-fit: contain; vertical-align: middle; margin: -9px 12px -7px -6px; }
 table.teams .sw { width: 28px; justify-content: center; }
+
+/* team photos on the About page */
+img.avatar.photo { display: block; width: 132px; height: 132px; object-fit: cover; padding: 0; }
