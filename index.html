@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUNKERED - Competitive Paintball</title>
+<meta name="description" content="BUNKERED is fast 5v5 competitive paintball on PC. The open alpha is live: download and play.">
+<link rel="icon" href="img/icon_small.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="announce">BUNKERED <span data-build>0.5.0-alpha.118</span> is live &nbsp;·&nbsp; <a href="#play">Play the open alpha</a></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BUNKERED home"><img src="img/title.png" alt="BUNKERED"></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="news.html">News</a>
+      <a href="league.html">League</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="btn small" href="https://discord.gg/xbcw5PKErK">Discord</a>
+      <a class="btn small primary" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="play" style="padding:0">
+  <div class="bg" role="img" aria-label="A BUNKERED player in a mask aiming a marker from behind a bunker"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Unreal Engine 5 · PC · Open alpha</div>
+      <h1>Fight for every<br><span class="swap" id="swap">lane</span></h1>
+      <p class="lead">Fast 5v5 tournament paintball built around movement, positioning and teamwork. Dive, slide, lean, and take the field one bunker at a time.</p>
+      <div class="row">
+        <a class="btn primary" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download and play</a>
+        <a class="btn" href="https://discord.gg/xbcw5PKErK">Join the Discord</a>
+      </div>
+      <div class="counts">
+        <div><b data-teams>21</b><span>Teams</span></div>
+        <div><b data-ranked>51</b><span>Ranked players</span></div>
+        <div><b>Free</b><span>During the alpha</span></div>
+      </div>
+    </div>
+
+    <aside class="card live" aria-label="Game servers">
+      <div class="top"><span><i class="dot"></i>Servers online</span><span data-build>0.5.0-alpha.118</span></div>
+      <ul id="servers">
+        <li><b>5v5 Open Play</b><small>Florida Fields · Outdoor</small><span class="n">0<small>PLAYING</small></span></li>
+        <li><b>3v3 Open Play</b><small>Rock Hill Stadium · Stadium</small><span class="n">0<small>PLAYING</small></span></li>
+        <li><b>League / Tournaments</b><small>Florida Fields · Outdoor</small><span class="n">0<small>PLAYING</small></span></li>
+      </ul>
+      <div class="foot"><span id="livenote">Snapshot from the game server</span><span>Bots fill open matches</span></div>
+    </aside>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true">
+  <div class="track">
+    <span>Free open alpha</span><span>Play today</span><span>5v5 and 3v3</span><span>League play</span><span>Real gear</span><span>Free open alpha</span><span>Play today</span><span>5v5 and 3v3</span><span>League play</span><span>Real gear</span>
+    <span>Free open alpha</span><span>Play today</span><span>5v5 and 3v3</span><span>League play</span><span>Real gear</span><span>Free open alpha</span><span>Play today</span><span>5v5 and 3v3</span><span>League play</span><span>Real gear</span>
+  </div>
+</div>
+
+<section class="center" id="about">
+  <div class="wrap">
+    <h2>By players, <span class="red">for players</span></h2>
+    <p class="lead" style="margin-top:16px">BUNKERED is built by a three-person team that loves tournament paintball. The goal is simple: capture the speed, intensity and strategy of the real sport, and keep improving it with the people who play.</p>
+    <div class="stats">
+      <div><b data-teams>21</b><span>Teams formed</span></div>
+      <div><b data-ranked>51</b><span>Ranked players</span></div>
+      <div><b>14</b><span>Updates in December</span></div>
+    </div>
+    <div class="grid4">
+      <div class="feat"><span class="num">01</span><h3>Movement</h3><p>Dive, slide, lean and crawl. Every bunker is played the way you would play it on a real field.</p></div>
+      <div class="feat"><span class="num">02</span><h3>Real gear</h3><p>Build your marker part by part, and wear real brands from the walk-in pro shop.</p></div>
+      <div class="feat"><span class="num">03</span><h3>League play</h3><p>Form a team, earn your division rank from D5 to D1, and play scheduled seasons.</p></div>
+      <div class="feat"><span class="num">04</span><h3>Real layouts</h3><p>Indoor and outdoor fields in 5v5 and 3v3, with bots that fill any open spot.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gear tight">
+  <div class="wrap center">
+    <div class="eyebrow" style="justify-content:center">The pro shop</div>
+    <h2>Real brands. <span class="red">Real gear.</span></h2>
+  </div>
+  <div class="pair">
+    <figure><img src="img/mask.jpg" alt="A CRBN goggle as it appears in BUNKERED" loading="lazy"><figcaption><b>CRBN goggle</b>In every colourway</figcaption></figure>
+    <figure><img src="img/loader.jpg" alt="A CRBN DRV loader as it appears in BUNKERED" loading="lazy"><figcaption><b>CRBN DRV loader</b>In the catalog now</figcaption></figure>
+  </div>
+</section>
+
+<div class="partners">
+  <div class="wrap"><span>In the game with</span><b>CRBN</b><b>Dyzana Sports</b></div>
+</div>
+
+<section id="league">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">The league</div>
+      <h2>Make a team.<br><span class="red">Make a name.</span></h2>
+      <p class="lead" style="margin:18px 0 26px">Teams, rosters, custom kits and division ranks are all live in the game. This board comes straight from the league server.</p>
+      <a class="btn primary" href="league.html">See the league</a>
+    </div>
+    <div class="card board">
+      <div class="top"><span id="season">BPBL Inaugural Season</span><small>Biggest rosters</small></div>
+      <ol id="teams">
+        <li><span class="pos">1</span><div><div class="name">Invaders</div><div class="bar"><i style="width:100%"></i></div></div><div class="val">8<small>PLAYERS</small></div></li>
+        <li><span class="pos">2</span><div><div class="name">The Duks</div><div class="bar"><i style="width:88%"></i></div></div><div class="val">7<small>PLAYERS</small></div></li>
+        <li><span class="pos">3</span><div><div class="name">Fear</div><div class="bar"><i style="width:75%"></i></div></div><div class="val">6<small>PLAYERS</small></div></li>
+        <li><span class="pos">4</span><div><div class="name">WRAITHS</div><div class="bar"><i style="width:75%"></i></div></div><div class="val">6<small>PLAYERS</small></div></li>
+        <li><span class="pos">5</span><div><div class="name">SouthSide NOTORIOUS</div><div class="bar"><i style="width:63%"></i></div></div><div class="val">5<small>PLAYERS</small></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="news" style="padding-top:20px">
+  <div class="wrap">
+    <div class="newshead">
+      <div><div class="eyebrow">From the field</div><h2>Latest news</h2></div>
+      <a href="news.html">All news &rarr;</a>
+    </div>
+    <div class="news">
+      <a class="post" href="news.html#december">
+        <div class="pic"><img src="img/crbn_fpv.jpg" alt="First-person view of a marker and loader on an outdoor field" loading="lazy"><span class="tag">Update</span></div>
+        <div class="txt"><time datetime="2026-12-24">Dec 24, 2026</time><h3>December in BUNKERED: what changed</h3><p>Movement overhaul, smarter bots, CRBN and Dyzana gear, build-your-own barrels and a new field.</p><span class="more">Read more &rarr;</span></div>
+      </a>
+      <a class="post" href="news.html#christmas">
+        <div class="pic"><img src="img/xmas.jpg" alt="Merry Christmas from BUNKERED" loading="lazy"><span class="tag">News</span></div>
+        <div class="txt"><time datetime="2026-12-24">Dec 24, 2026</time><h3>Merry Christmas from the team</h3><p>Thank you for an incredible 2026. See you on the field in 2027.</p><span class="more">Read more &rarr;</span></div>
+      </a>
+      <a class="post" href="news.html#open-alpha">
+        <div class="pic"><img src="img/wh_corner.jpg" alt="An indoor paintball field in BUNKERED" loading="lazy"><span class="tag">Guide</span></div>
+        <div class="txt"><time datetime="2026-12-24">Dec 24, 2026</time><h3>The open alpha is live</h3><p>Download the Breakline Client, sign in with Epic Games, and play.</p><span class="more">Read more &rarr;</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap cta2">
+    <div class="box hot">
+      <h3>Play the open alpha</h3>
+      <p>Download the Breakline Client for Windows, sign in with your Epic Games account, and press Play.</p>
+      <a class="btn primary" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download and play</a>
+    </div>
+    <div class="box">
+      <h3>Help build BUNKERED</h3>
+      <p>We are a small team. If you want to help keep the servers running and the updates coming, you can support the game.</p>
+      <a class="btn" href="https://gofund.me/b72b1cff3">Support on GoFundMe</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img class="logo" src="img/title_plain.png" alt="BUNKERED">
+        <p style="max-width:44ch;margin:0">Competitive paintball on PC, in open alpha. Made by Breakline Studios.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul><li><a href="index.html">Home</a></li><li><a href="news.html">News</a></li><li><a href="league.html">League</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="about.html">About</a></li></ul>
+      </div>
+      <div>
+        <h4>Useful links</h4>
+        <ul><li><a href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a></li><li><a href="https://discord.gg/xbcw5PKErK">Discord</a></li><li><a href="https://gofund.me/b72b1cff3">GoFundMe</a></li><li><a href="mailto:support@breaklinegaming.com">Support</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li></ul>
+      </div>
+    </div>
+    <div class="fine"><span>&copy; 2026 Breakline Studios. All rights reserved.</span><span>Other brand names belong to their owners.</span></div>
+  </div>
+</footer>
+
+<button class="snowbtn" id="snowbtn" type="button" aria-pressed="true">Stop the snow</button>
+
+<script>
+// Rotating headline word
+(function () {
+  var words = ["lane", "point", "bunker", "buzzer"], el = document.getElementById("swap"), i = 0;
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var txt = words[0], del = false;
+  (function tick() {
+    var w = words[i];
+    if (!del) { txt = w.slice(0, txt.length + 1); if (txt === w) { del = true; el.textContent = txt; return setTimeout(tick, 1700); } }
+    else { txt = w.slice(0, txt.length - 1); if (!txt) { del = false; i = (i + 1) % words.length; } }
+    el.textContent = txt || "\u00a0";
+    setTimeout(tick, del ? 55 : 110);
+  })();
+})();
+
+// Live numbers from the game server. The page already holds a snapshot, so it still
+// reads correctly if the server cannot be reached (as in this local preview).
+(function () {
+  var API = "https://servers.breaklinegaming.com";
+  function pretty(s) { return String(s || "").replace(/([a-z])([A-Z0-9])/g, "$1 $2"); }
+  function setAll(sel, v) { document.querySelectorAll(sel).forEach(function (n) { n.textContent = v; }); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  fetch(API + "/v1/servers").then(function (r) { return r.json(); }).then(function (d) {
+    var ul = document.getElementById("servers"); if (!d.servers || !d.servers.length) return;
+    ul.textContent = "";
+    d.servers.forEach(function (s) {
+      var li = el("li"); li.appendChild(el("b", "", s.name));
+      li.appendChild(el("small", "", pretty(s.map) + " · " + (s.env || "")));
+      var n = el("span", "n", String(s.players)); n.appendChild(el("small", "", "PLAYING")); li.appendChild(n); ul.appendChild(li);
+    });
+    if (d.servers[0].build) setAll("[data-build]", d.servers[0].build);
+    document.getElementById("livenote").textContent = "Live from the game server";
+  }).catch(function () {});
+  fetch(API + "/v1/league/standings").then(function (r) { return r.json(); }).then(function (d) {
+    var teams = (d.all_teams || []).slice().sort(function (a, b) { return b.roster.length - a.roster.length; });
+    if (!teams.length) return;
+    setAll("[data-teams]", teams.length);
+    if (d.season_name) document.getElementById("season").textContent = d.season_name;
+    var ol = document.getElementById("teams"), max = teams[0].roster.length; ol.textContent = "";
+    teams.slice(0, 5).forEach(function (t, i) {
+      var li = el("li"); li.appendChild(el("span", "pos", String(i + 1)));
+      var mid = el("div"); mid.appendChild(el("div", "name", t.name));
+      var bar = el("div", "bar"), fill = el("i"); fill.style.width = Math.round(100 * t.roster.length / max) + "%"; bar.appendChild(fill); mid.appendChild(bar); li.appendChild(mid);
+      var v = el("div", "val", String(t.roster.length)); v.appendChild(el("small", "", "PLAYERS")); li.appendChild(v); ol.appendChild(li);
+    });
+  }).catch(function () {});
+})();
+
+// Seasonal snow, matching the holiday event in the game. Off for reduced-motion users.
+(function () {
+  var c = document.getElementById("snow"), btn = document.getElementById("snowbtn");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { btn.remove(); c.remove(); return; }
+  var x = c.getContext("2d"), on = true, flakes = [], W, H;
+  function size() { W = c.width = innerWidth; H = c.height = innerHeight; }
+  size(); addEventListener("resize", size);
+  for (var i = 0; i < 70; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .6, s: Math.random() * .6 + .25, d: Math.random() * 6.28 });
+  (function draw() {
+    x.clearRect(0, 0, W, H);
+    if (on) { x.fillStyle = "rgba(255,255,255,.75)"; flakes.forEach(function (f) { f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .3; if (f.y > H) { f.y = -4; f.x = Math.random() * W; } x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.28); x.fill(); }); }
+    requestAnimationFrame(draw);
+  })();
+  btn.addEventListener("click", function () { on = !on; btn.textContent = on ? "Stop the snow" : "Let it snow"; btn.setAttribute("aria-pressed", on); });
+})();
+</script>
+</body>
+</html>
