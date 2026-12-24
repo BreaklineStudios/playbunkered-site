@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - BUNKERED</title>
+<meta name="description" content="Dashboard for BUNKERED players.">
+<link rel="icon" href="img/icon_small.png">
+<link rel="stylesheet" href="style.css?v=11">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce">BUNKERED 0.5.0-alpha.118 is live &nbsp;·&nbsp; <a href="index.html#play">Play the open alpha</a></div>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BUNKERED home"><img src="img/title.png" alt="BUNKERED"></a>
+    <nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="news.html">News</a><a href="league.html">League</a><a href="roadmap.html">Roadmap</a><a href="about.html">About</a></nav>
+    <div class="hdr-cta">
+      <a class="btn small" href="https://discord.gg/xbcw5PKErK">Discord</a>
+      <a class="btn small primary" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section style="padding-top:44px"><div class="wrap">
+<div id="pl-wait"><p id="pl-msg" role="status">Loading your dashboard.</p><noscript><p>This page needs JavaScript.</p></noscript><a class="btn small" href="signin.html">Sign-in page</a></div>
+<div id="pl-body" hidden>
+  <div class="plhero"><div class="tlogo-big"><img id="pl-logo" src="img/icon_small.png" alt=""></div>
+    <div class="grow"><div class="eyebrow">Player profile</div><h1><span id="pl-name"></span> <small id="pl-tag"></small></h1><p class="tmute" id="pl-sub" style="margin:0"></p></div>
+    <button class="btn small" id="pl-out" type="button">Log out</button></div>
+  <div class="card tbox"><div class="plrank"><div class="plbadge" id="pl-rank"></div>
+      <div><div class="eyebrow">Division rank</div><h2 id="pl-points"></h2><p class="tmute" id="pl-best" style="margin:6px 0 0"></p></div>
+      <div class="plplace"><b class="tbig" id="pl-place"></b><div class="tmute" id="pl-of"></div></div></div>
+    <div id="pl-road"><div class="pllab"><span id="pl-next"></span><span id="pl-need"></span></div><div class="plbar"><i id="pl-fill"></i></div></div></div>
+  <div class="rm-stats four eq" style="margin:0 0 22px"><div><span>Wins - losses</span><b id="pl-wl"></b></div><div><span>Eliminations</span><b id="pl-elims"></b></div><div><span>Dollars</span><b id="pl-money"></b></div><div><span>Time played</span><b id="pl-time"></b></div></div>
+  <div class="pltwo"><div class="card tbox"><div class="eyebrow">My team</div><div id="pl-team"></div></div>
+    <div class="card tbox"><div class="eyebrow">Account</div><div id="pl-acct"></div><button class="btn small" id="pl-all" type="button" style="margin-top:16px">Log out on every browser</button></div></div>
+</div></div></section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><img class="logo" src="img/title_plain.png" alt="BUNKERED"><p style="max-width:44ch;margin:0">Competitive paintball on PC, in open alpha. Made by Breakline Studios.</p></div>
+      <div><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="news.html">News</a></li><li><a href="league.html">League</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div><h4>Useful links</h4><ul><li><a href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a></li><li><a href="https://discord.gg/xbcw5PKErK">Discord</a></li><li><a href="https://gofund.me/b72b1cff3">GoFundMe</a></li><li><a href="mailto:support@breaklinegaming.com">Support</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="fine"><span>&copy; 2026 Breakline Studios. All rights reserved.</span><span>Other brand names belong to their owners.</span></div>
+  </div>
+</footer>
+<script src="player.js?v=1"></script>
+</body>
+</html>

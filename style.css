@@ -358,3 +358,13 @@ a.tlink:hover { color: var(--red-hi); }
 .tcol i { width: 44px; height: 44px; border: 1px solid var(--line); display: block; }
 .tcol b { display: block; font-family: var(--head); } .tcol span { color: var(--mute); font-size: 13px; font-variant-numeric: tabular-nums; }
 @media (max-width: 720px) { .rm-stats.four.eq { grid-template-columns: 1fr 1fr; } .tlogo-big { width: 96px; height: 96px; } .tlogo-big img { width: 80px; height: 80px; } }
+
+/* player area */
+[hidden] { display: none !important; }
+.plsign { max-width: 540px; margin: 40px auto 60px; padding: 40px 34px; text-align: center; } .plsign .eyebrow { justify-content: center; } .plsign h1 { font-size: 46px; margin: 0 0 14px; } .plsign .btn { width: 100%; justify-content: center; margin: 10px 0 0; }
+#pl-body button.btn { background: transparent; color: var(--ink); cursor: pointer; }
+.plhero { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; margin-bottom: 26px; } .plhero .grow { flex: 1; min-width: 220px; } .plhero h1 { font-size: clamp(36px, 5vw, 60px); line-height: .95; margin: 0 0 10px; overflow-wrap: anywhere; } .plhero h1 small { font-size: .45em; color: var(--mute); }
+.plrank { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; } .plrank h2 { font-size: 30px; margin: 0; } .plbadge { width: 96px; background: var(--red); text-align: center; font: 700 46px/96px var(--head); } .plplace { margin-left: auto; text-align: right; }
+.pllab { display: flex; justify-content: space-between; margin: 20px 0 8px; font: 700 12px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); } .plbar { height: 8px; background: var(--panel-2); border: 1px solid var(--line); } .plbar i { display: block; height: 100%; width: 0; background: var(--red); }
+.pltwo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; } .plrow { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); } .plrow:last-child { border-bottom: 0; } .plrow span { color: var(--mute); } .plrow b { text-align: right; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .pltwo { grid-template-columns: 1fr; } .plplace { margin-left: 0; text-align: left; } }
