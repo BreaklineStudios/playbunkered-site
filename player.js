@@ -8,7 +8,14 @@
   function day(s) { return new Date(s * 1000).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }); }
   function me() { return fetch(API + "/web/me", { credentials: "include", cache: "no-store" }); }
 
-  if ($("pl-signin")) { me().then(function (r) { if (r.ok) location.replace("dashboard.html"); }).catch(function () {}); return; }
+  function remember(until) {                                           // for the header button on every page (header.js)
+    try { if (until) localStorage.setItem("bk_signed_in_until", String(until)); else localStorage.removeItem("bk_signed_in_until"); } catch (e) {}
+  }
+
+  if ($("pl-signin")) {
+    me().then(function (r) { if (r.ok) location.replace("dashboard.html"); else if (r.status === 401) remember(0); }).catch(function () {});
+    return;
+  }
   if (!$("pl-body")) return;
 
   function note(text) { set("pl-msg", text); $("pl-wait").hidden = false; }
@@ -18,17 +25,19 @@
   }
   function out(everywhere) {
     fetch(API + (everywhere ? "/web/logout-everywhere" : "/web/logout"), { method: "POST", credentials: "include" })
-      .then(function (r) { if (!r.ok) throw 0; location.replace("signin.html"); }).catch(function () { note("Could not log you out. Please try again."); });
+      .then(function (r) { if (!r.ok) throw 0; remember(0); location.replace("signin.html"); }).catch(function () { note("Could not log you out. Please try again."); });
   }
   $("pl-out").onclick = function () { out(false); };
   $("pl-all").onclick = function () { out(true); };
 
   me().then(function (r) {
-    if (r.status === 401) { location.replace("signin.html"); return null; }
+    if (r.status === 401) { remember(0); location.replace("signin.html"); return null; }
     if (r.ok) return r.json();
     return r.json().then(function (e) { note(e.error || "Your dashboard could not be loaded."); return null; });
   }).then(function (m) {
     if (!m) return;
+    remember(m.signed_in_until);
+    var top = document.querySelector("header.site .btn.signin"); if (top) { top.textContent = "Dashboard"; top.href = "/dashboard.html"; }
     var r = m.rank, c = m.career, t = m.team, hours = m.play ? m.play.seconds / 3600 : 0;
     set("pl-name", m.name); set("pl-tag", t ? "[" + t.tag + "]" : ""); set("pl-sub", t ? t.name + " \u00b7 " + t.role : "Not on a team");
     if (t && /^[0-9a-f]{16}$/.test(t.logo)) $("pl-logo").src = API + "/v1/teams/logo/" + t.logo + ".png";
