@@ -300,6 +300,8 @@ table.teams td:first-child, table.teams th:first-child { text-align: left; width
 .legal { max-width: 820px; }
 .legal h2 { font-size: 22px; margin: 34px 0 10px; }
 .legal p { max-width: none; margin: 0 0 12px; }
+.legal h3.sub { font-size: 17px; margin: 22px 0 8px; }
+.legal a { color: #fff; }
 .legal p.li { padding-left: 20px; position: relative; margin-bottom: 6px; }
 .legal p.li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; background: var(--red); }
 
