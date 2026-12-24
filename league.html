@@ -54,15 +54,15 @@
       </ol>
     </div>
     <div class="card ranks">
-      <div class="top"><span>Division ranks</span><small>51 ranked players</small></div>
-      <ul>
+      <div class="top"><span>Division ranks</span><small><span id="rk-total">51</span> ranked players</small></div>
+      <ul id="rk-list">
         <li><b>D1</b><div class="bar"><i style="width:0%"></i></div><span>0</span></li>
         <li><b>D2</b><div class="bar"><i style="width:0%"></i></div><span>0</span></li>
         <li><b>D3</b><div class="bar"><i style="width:4%"></i></div><span>2</span></li>
         <li><b>D4</b><div class="bar"><i style="width:6%"></i></div><span>3</span></li>
         <li><b>D5</b><div class="bar"><i style="width:90%"></i></div><span>46</span></li>
       </ul>
-      <p class="tiny" style="padding:0 20px 16px;margin:0">Nobody has reached D2 yet. The top of the ladder is open.</p>
+      <p class="tiny" id="rk-note" style="padding:0 20px 16px;margin:0">Nobody has reached D2 yet. The top of the ladder is open.</p>
     </div>
   </div>
 </section>
@@ -142,7 +142,23 @@
       set("lg-note", "Live from the game server.");
     }).catch(function () {});
   }
-  load(); setInterval(function () { if (!document.hidden) load(); }, 60000);
+  function ranks() {
+    fetch("https://servers.breaklinegaming.com/v1/league/ranks", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+      var c = { D1: 0, D2: 0, D3: 0, D4: 0, D5: 0 }, total = 0, k;
+      for (k in (d.d || {})) { var r = d.d[k] && d.d[k].rank; if (c.hasOwnProperty(r)) { c[r]++; total++; } }
+      if (!total) return;
+      var items = document.querySelectorAll("#rk-list li"), top = "";
+      ["D1", "D2", "D3", "D4", "D5"].forEach(function (name, i) {
+        var li = items[i]; if (!li) return;
+        li.querySelector(".bar i").style.width = Math.round(100 * c[name] / total) + "%";
+        li.querySelector("span").textContent = c[name];
+        if (!top && c[name]) top = name;
+      });
+      set("rk-total", total);
+      set("rk-note", top === "D1" ? "D1 has been reached. Can you hold it?" : "Nobody has reached D" + (Number(top.charAt(1)) - 1) + " yet. The top of the ladder is open.");
+    }).catch(function () {});
+  }
+  load(); ranks(); setInterval(function () { if (!document.hidden) { load(); ranks(); } }, 60000);
 })();
 </script>
 </body>

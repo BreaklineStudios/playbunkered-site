@@ -219,6 +219,10 @@
     if (d.servers[0].build) setAll("[data-build]", d.servers[0].build);
     document.getElementById("livenote").textContent = "Live from the game server";
   }).catch(function () {});
+  fetch(API + "/v1/league/ranks").then(function (r) { return r.json(); }).then(function (d) {
+    var n = 0, k; for (k in (d.d || {})) if (/^D[1-5]$/.test(d.d[k] && d.d[k].rank)) n++;
+    if (n) setAll("[data-ranked]", n);
+  }).catch(function () {});
   fetch(API + "/v1/league/standings").then(function (r) { return r.json(); }).then(function (d) {
     var teams = (d.all_teams || []).slice().sort(function (a, b) { return b.roster.length - a.roster.length; });
     if (!teams.length) return;
