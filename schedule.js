@@ -2,9 +2,7 @@
 (function () {
   "use strict";
   var API = "https://api.playbunkered.com", LOGO = "https://servers.breaklinegaming.com/v1/teams/logo/";
-  var FIELDS = { FloridaFields: "Florida Fields", LonghornOpen: "Longhorn Open", OhioSpeedBall: "Ohio Speed Ball", EastCoastPaintball: "East Coast Paintball", WaxahachiePaintball: "Waxahachie Paintball",
-    SanAntonioFields: "San Antonio Fields", FloridaChamps: "Florida Champs", DitchDayPaintball: "Ditch Day Paintball", RockHillStadium: "Rock Hill Stadium", TaylorsvillePaintball: "Taylorsville Paintball",
-    SixMilePark: "Six Mile Park", RockHill2: "Rock Hill #2" };
+  var FIELDS = window.BKFields || {};
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }   // text only: names come from players
   function at(t, o) { return new Date(t * 1000).toLocaleString("en-US", o); }
