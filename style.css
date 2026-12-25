@@ -399,7 +399,13 @@ a.tlink:hover { color: var(--red-hi); }
 @media (max-width: 640px) { .ldtable .ldteam { display: none; } .ldtable th, .ldtable td { padding: 12px 10px; } }
 .ploffer { display: flex; gap: 10px; align-items: center; margin: 4px 0 18px; cursor: pointer; } .ploffer input { width: 18px; height: 18px; accent-color: var(--red); } .mtdialog button.btn.primary { background: var(--red); }
 
-/* seven menu items: the logo never shrinks; tighter spacing on narrow laptops */
+/* the logo never shrinks; tighter spacing on narrow laptops */
 .brand { flex: none; }
-@media (max-width: 1260px) { .hdr-cta .btn:not(.primary):not(.signin) { display: none; } }
-@media (min-width: 981px) and (max-width: 1130px) { header.site .wrap { gap: 20px; } nav.main { gap: 17px; } nav.main a { font-size: 15px; letter-spacing: .06em; } }
+@media (max-width: 1160px) { .hdr-cta .btn:not(.primary):not(.signin) { display: none; } }
+@media (min-width: 981px) and (max-width: 1060px) { header.site .wrap { gap: 22px; } nav.main { gap: 20px; } nav.main a { letter-spacing: .08em; } }
+
+/* tabs inside a section (League: Overview, Schedule) */
+.subtabs { background: #0b0e14; border-bottom: 1px solid var(--line); }
+.subtabs .wrap { display: flex; gap: 28px; overflow-x: auto; }
+.subtabs a { font-family: var(--head); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: #a9b0bb; padding: 15px 0 13px; border-bottom: 2px solid transparent; white-space: nowrap; }
+.subtabs a:hover, .subtabs a[aria-current="page"] { color: #fff; border-bottom-color: var(--red); }
