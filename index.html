@@ -6,7 +6,7 @@
 <title>BUNKERED - Competitive Paintball</title>
 <meta name="description" content="BUNKERED is fast 5v5 competitive paintball on PC. The open alpha is live: download and play.">
 <link rel="icon" href="img/icon_small.png">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <div class="wrap">
     <div>
       <div class="tagline">Open alpha on PC</div>
-      <h1>Fight for every<br><span class="red">lane</span></h1>
+      <h1>Fight for every<br><span class="red roll" id="roll"><span><span>lane</span></span></span></h1>
       <p class="lead">Fast 5v5 tournament paintball built around movement, positioning and teamwork. Dive, slide, lean, and take the field one bunker at a time.</p>
       <div class="row">
         <a class="btn primary" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download and play</a>
@@ -181,6 +181,18 @@
 
 
 <script>
+
+// Headline word: the next one rolls up into place. Screen readers and reduced-motion users get "lane".
+(function () {
+  var box = document.getElementById("roll"), list = box && box.firstChild, i = 0, words = ["point", "bunker", "buzzer", "lane"];
+  if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  words.forEach(function (w) { var s = document.createElement("span"); s.textContent = w; s.setAttribute("aria-hidden", "true"); list.appendChild(s); });
+  setInterval(function () {
+    if (document.hidden) return;
+    if (i === words.length) { list.style.transition = "none"; list.style.transform = "none"; list.offsetHeight; list.style.transition = ""; i = 0; }   // the last word is the first one again
+    i++; list.style.transform = "translateY(" + (-100 * i / (words.length + 1)) + "%)";
+  }, 2400);
+})();
 
 // Live numbers from the game server. The page already holds a snapshot, so it still
 // reads correctly if the server cannot be reached (as in this local preview).
