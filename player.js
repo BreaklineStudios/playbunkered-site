@@ -5,6 +5,8 @@
   function $(id) { return document.getElementById(id); }
   function set(id, v) { $(id).textContent = v; }                      // text only: names come from players
   function n(v) { return Number(v || 0).toLocaleString("en-US"); }
+  // Total points: every rank already climbed plus the points inside this one. The same steps as League.D_COST in directory.py (and BunkeredRanks.h).
+  function total(r) { return { D5: 0, D4: 425, D3: 1060, D2: 1910, D1: 3400 }[r.rank] + Number(r.points || 0); }
   function day(s) { return new Date(s * 1000).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }); }
   function me() { return fetch(API + "/web/me", { credentials: "include", cache: "no-store" }); }
 
@@ -89,7 +91,7 @@
     var r = m.rank, c = m.career, t = m.team, hours = m.play ? m.play.seconds / 3600 : 0;
     set("pl-name", m.name); set("pl-tag", t ? "[" + t.tag + "]" : ""); set("pl-sub", t ? t.name + " \u00b7 " + t.role : "Not on a team");
     if (t && /^[0-9a-f]{16}$/.test(t.logo)) $("pl-logo").src = API + "/v1/teams/logo/" + t.logo + ".png";
-    set("pl-rank", r.ranked ? r.rank : "-"); set("pl-points", r.ranked ? n(r.points) + " points" : "Not ranked yet");
+    set("pl-rank", r.ranked ? r.rank : "-"); set("pl-points", r.ranked ? n(total(r)) + " total points" : "Not ranked yet");
     set("pl-best", r.ranked ? "Best rank: " + r.best : "Play a ranked match to get on the ladder.");
     standing(r, m.profile);
     if (r.ranked && r.next && r.need) {
