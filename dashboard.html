@@ -6,7 +6,7 @@
 <title>Dashboard - BUNKERED</title>
 <meta name="description" content="Dashboard for BUNKERED players.">
 <link rel="icon" href="img/icon_small.png">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="cards.css?v=1">
 </head>
@@ -24,12 +24,12 @@
     </div>
   </div>
 </header>
-<script src="/header.js?v=1"></script>
+<script src="/header.js?v=2"></script>
 <main id="main">
 <section style="padding-top:44px"><div class="wrap">
 <div id="pl-wait"><p id="pl-msg" role="status">Loading your dashboard.</p><noscript><p>This page needs JavaScript.</p></noscript><a class="btn small" href="signin.html">Sign-in page</a></div>
 <div id="pl-body" hidden>
-  <div class="cctop"><div class="eyebrow">Player profile</div><a class="btn small" id="pl-staff" href="admin.html" hidden>Approvals</a><a class="btn small" href="#pl-cards">Calling cards</a><button class="btn small" id="pl-out" type="button">Log out</button></div>
+  <div class="cctop"><div class="eyebrow">Player profile</div><a class="btn small" id="pl-staff" href="admin.html" hidden>Approvals</a><a class="btn small" id="pl-friends" href="friends.html" hidden>Friends</a><a class="btn small" href="#pl-cards">Calling cards</a><button class="btn small" id="pl-out" type="button">Log out</button></div>
   <div class="ccban"><div class="art" id="pl-art"></div><div class="in"><div class="tlogo-big"><img id="pl-logo" src="img/icon_small.png" alt=""></div><div><h1><span id="pl-name"></span> <small id="pl-tag"></small></h1><p class="tmute" id="pl-sub" style="margin:0"></p></div></div></div>
   <div class="card tbox"><div class="plrank"><div class="plbadge" id="pl-rank"></div>
       <div><div class="eyebrow">Division rank</div><h2 id="pl-points"></h2><p class="tmute" id="pl-best" style="margin:6px 0 0"></p></div>
@@ -55,5 +55,6 @@
 </footer>
 <script src="cards.js?v=1"></script>
 <script src="player.js?v=7"></script>
+<script src="friends.js?v=1"></script>
 </body>
 </html>

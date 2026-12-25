@@ -1,0 +1,10 @@
+/* friends.html; the message bubbles come from schedule.css */
+#fr-body button.btn{cursor:pointer;color:var(--ink);background:transparent}#fr-body button.btn.primary{background:var(--red)}#fr-body button.btn.mini{padding:2px 6px;border:0;font-size:12px;letter-spacing:.04em;color:#a9b0bb;text-decoration:underline;clip-path:none}
+.frgrid{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:22px;align-items:start}
+.frside{min-width:0}.frside .eyebrow{margin:22px 0 8px}.frfind{display:flex;gap:10px}.frfind input{flex:1;min-width:0;font:inherit;color:var(--ink);background:#0c0e13;border:1px solid var(--line);padding:10px 12px}
+.frrow{display:flex;gap:10px;align-items:center;width:100%;min-width:0;padding:12px;margin-bottom:8px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:inherit;text-align:left}
+.frrow .grow{min-width:0;flex:1}.frrow b,.frrow small{display:block;overflow-wrap:anywhere}.frrow small{font-size:13px}.frpick{cursor:pointer}.frpick:hover{border-color:#3a4154}.frpick.on{border-color:var(--red)}
+.frdot{width:10px;height:10px;border-radius:50%;background:#4a5162;flex:none}.frdot.on{background:#3ecf6b}.frnew{background:var(--red);color:#fff;font:700 12px var(--head);padding:3px 8px;white-space:nowrap}
+.frtalk{min-width:0;padding:18px 20px}.frhead{display:flex;gap:10px;align-items:center;margin-bottom:12px}.frhead .grow{min-width:0;flex:1}.frhead h2{margin:0;font-size:28px;overflow-wrap:anywhere}.frtalk .mmlist{max-height:440px;min-height:180px}.frtalk .tiny{margin:10px 0 0}.frtalk .bad{color:#ff9a9d}
+.frback{display:none}.mtdialog textarea{box-sizing:border-box}
+@media(max-width:860px){.frgrid{grid-template-columns:minmax(0,1fr)}.frtalk{display:none;scroll-margin-top:120px}.talking .frside{display:none}.talking .frtalk{display:block}.frback{display:inline-block}.frhead{flex-wrap:wrap}.frhead .grow{flex:1 0 100%;order:5}.frback{margin-right:auto}}
