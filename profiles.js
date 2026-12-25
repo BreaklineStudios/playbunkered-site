@@ -28,7 +28,7 @@
       if (x.status !== 200) { $("pp-msg").textContent = x.status === 404 ? "There is no public profile with that name. Players choose whether to show theirs." : x.j.error || "This profile could not be loaded."; return; }
       var p = x.j, r = p.rank, stats = $("pp-stats"); document.title = p.name + " - BUNKERED"; $("pp-name").textContent = p.name; $("pp-tag").textContent = p.team ? "[" + p.team.tag + "]" : ""; logo($("pp-logo"), p.team && p.team.logo);
       if (p.team) $("pp-sub").append(teamLink(p.team), document.createTextNode(" \u00b7 " + p.team.role));
-      $("pp-rank").textContent = r.ranked ? r.rank : "-"; $("pp-points").textContent = r.ranked ? n(r.points) + " points" : "Not ranked yet"; $("pp-best").textContent = r.ranked ? "Best rank: " + r.best : ""; $("pp-place").textContent = r.place ? "#" + r.place : "-"; $("pp-of").textContent = "of " + r.of + " ranked players";
+      $("pp-rank").textContent = r.ranked ? r.rank : "-"; $("pp-points").textContent = r.ranked ? n(r.points) + " points" : "Not ranked yet"; $("pp-best").textContent = r.ranked ? "Best rank: " + r.best : ""; $("pp-place").textContent = r.place ? "#" + r.place : "-"; $("pp-of").textContent = r.place ? "on the public ladder" : "";
       function tile(k, v) { var d = el("div"); d.append(el("span", "", k), el("b", "", v)); stats.append(d); }
       if (p.career) { tile("Wins - losses", p.career.wins + " - " + p.career.losses); tile("Matches", n(p.career.matches)); tile("Eliminations", n(p.career.eliminations)); }
       if (p.hours != null) tile("Time played", n(p.hours) + " h");
