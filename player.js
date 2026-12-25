@@ -30,6 +30,31 @@
   $("pl-out").onclick = function () { out(false); };
   $("pl-all").onclick = function () { out(true); };
 
+  // Public profile: off until the player turns it on. The switches always show what the server has saved.
+  function switches(m) {
+    var p = m.profile, wait = false, box = $("pl-switches"), list = [["public", "Public profile", "Anyone can see your name, division rank, points and best rank, on your profile and on the ladder."],
+      ["stats", "Show my record", "Wins, losses, matches and eliminations."], ["team", "Show my team", "Your team and your role on it."], ["time", "Show my time played", "Total hours."]];
+    function draw() {
+      box.textContent = "";
+      $("pl-pubsub").textContent = !m.public_name ? "Your profile is not visible. Open BUNKERED and pick or confirm your player name first." : p.public ? "Your profile is public. People see you as " + m.public_name + ". If you change your name in the game, the new one shows here." : "Your profile is private: this website does not show your name. If you turn it on, people will see you as " + m.public_name + ".";
+      list.forEach(function (x, i) {
+        var l = document.createElement("label"), t = document.createElement("span"), b = document.createElement("b"), s = document.createElement("small"), c = document.createElement("input");
+        l.className = "plswitch"; b.textContent = x[1]; s.textContent = x[2]; c.type = "checkbox"; c.setAttribute("role", "switch"); c.checked = p[x[0]]; c.disabled = i > 0 && !p.public; c.onchange = function () { save(x[0], c.checked); }; t.append(b, s); l.append(t, c); box.append(l);
+      });
+      $("pl-publink").hidden = !p.public || !m.public_name; $("pl-publink").firstChild.href = "player.html?n=" + encodeURIComponent(m.public_name || "");
+    }
+    function save(key, on) {
+      if (wait) { draw(); return; } wait = true; var send = {}; send[key] = on; set("pl-pubmsg", "Saving.");
+      fetch(API + "/web/profile", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(send) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j.error || "That was not saved. Please try again."; p = j.profile; set("pl-pubmsg", "Saved."); }); })
+        .catch(function (why) {                                            // no clear answer: ask the server what is really saved, and never guess
+          return me().then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (now) { p = now.profile; m.public_name = now.public_name; set("pl-pubmsg", typeof why === "string" ? why : "Please check: this is what is saved now."); })
+            .catch(function () { p = null; box.textContent = ""; $("pl-publink").hidden = true; set("pl-pubsub", ""); set("pl-pubmsg", "We could not confirm that. Reload the page to see what is saved."); });
+        }).then(function () { wait = false; if (p) draw(); });
+    }
+    draw(); $("pl-public").hidden = false;
+  }
+
   me().then(function (r) {
     if (r.status === 401) { remember(0); location.replace("signin.html"); return null; }
     if (r.ok) return r.json();
@@ -55,6 +80,7 @@
     row("pl-acct", "In-game name", m.game_name || "Not set yet"); row("pl-acct", "Epic Games name", m.epic_name); row("pl-acct", "Items owned", n(m.items_owned));
     if (m.play) row("pl-acct", "Play time counted since", day(m.play.since));
     row("pl-acct", "Signed in until", day(m.signed_in_until));
+    if ($("pl-public") && m.profile) switches(m);
     $("pl-wait").hidden = true; $("pl-body").hidden = false;
     // League staff get a link to the approvals page. Only a shortcut: the page itself is checked on the server.
     if ($("pl-staff")) fetch(API + "/web/staff", { credentials: "include", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (s) { $("pl-staff").hidden = !s.staff; }).catch(function () {});
