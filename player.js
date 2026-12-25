@@ -30,6 +30,27 @@
   $("pl-out").onclick = function () { out(false); };
   $("pl-all").onclick = function () { out(true); };
 
+  // The place is the one on the public ladder, so a private profile has none.
+  function standing(r, profile) {
+    set("pl-place", r.place ? "#" + r.place : "-");
+    set("pl-of", r.place ? "on the public ladder" : r.of ? "of " + r.of + " ranked players" : profile && profile.public ? "Play a ranked match to join the ladder" : "Not on the ladder: your profile is private");
+  }
+  // Offered once per sign-in to players who are private, until they go public or tick "Do not show this again".
+  function offer(m, save) {
+    var key = "bk_ladder_asked", mark = String(m.signed_in_until), seen = "";
+    try { seen = localStorage.getItem(key); } catch (e) {}
+    if (!m.profile.ask || m.profile.public || !m.public_name || seen === mark || !window.HTMLDialogElement) return;
+    try { localStorage.setItem(key, mark); } catch (e) {}
+    var d = document.createElement("dialog"), h = document.createElement("h3"), p = document.createElement("p"), l = document.createElement("label"), c = document.createElement("input"), r = document.createElement("div"), yes = document.createElement("button"), no = document.createElement("button"), on = false;
+    d.className = "mtdialog"; r.className = "mtrow"; l.className = "ploffer"; yes.className = "btn small primary"; no.className = "btn small"; yes.type = no.type = "button"; c.type = "checkbox";
+    h.textContent = "Want to be on the ladder?"; p.textContent = "Turn on your public profile and people will see you as " + m.public_name + ", with your division rank, points, record and team. You can change what shows, or turn it off, at any time.";
+    yes.textContent = "Turn on public profile"; no.textContent = "Not now"; l.append(c, document.createTextNode("Do not show this again")); r.append(yes, no); d.append(h, p, l, r);
+    h.id = "pl-offer"; d.setAttribute("aria-labelledby", "pl-offer");
+    yes.onclick = function () { on = true; d.close(); }; no.onclick = function () { d.close(); };
+    d.onclose = function () { d.remove(); if (on) { $("pl-public").scrollIntoView({ block: "center" }); save("public", true); } else if (c.checked) save("ask", false, true); };
+    document.body.append(d); d.showModal();
+  }
+
   // Public profile: off until the player turns it on. The switches always show what the server has saved.
   function switches(m) {
     var p = m.profile, wait = false, box = $("pl-switches"), list = [["public", "Public profile", "Anyone can see your name, division rank, points and best rank, on your profile and on the ladder."],
@@ -43,16 +64,18 @@
       });
       $("pl-publink").hidden = !p.public || !m.public_name; $("pl-publink").firstChild.href = "player.html?n=" + encodeURIComponent(m.public_name || "");
     }
-    function save(key, on) {
-      if (wait) { draw(); return; } wait = true; var send = {}; send[key] = on; set("pl-pubmsg", "Saving.");
+    function save(key, on, quiet) {
+      if (wait) { draw(); return; } wait = true; var send = {}; send[key] = on; if (!quiet) set("pl-pubmsg", "Saving.");
       fetch(API + "/web/profile", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(send) })
-        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j.error || "That was not saved. Please try again."; p = j.profile; set("pl-pubmsg", "Saved."); }); })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j.error || "That was not saved. Please try again."; p = j.profile; if (!quiet) set("pl-pubmsg", "Saved."); if (key === "public") place(); }); })
         .catch(function (why) {                                            // no clear answer: ask the server what is really saved, and never guess
-          return me().then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (now) { p = now.profile; m.public_name = now.public_name; set("pl-pubmsg", typeof why === "string" ? why : "Please check: this is what is saved now."); })
+          return me().then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (now) { p = now.profile; m.public_name = now.public_name; standing(now.rank, p); set("pl-pubmsg", typeof why === "string" ? why : "Please check: this is what is saved now."); })
             .catch(function () { p = null; box.textContent = ""; $("pl-publink").hidden = true; set("pl-pubsub", ""); set("pl-pubmsg", "We could not confirm that. Reload the page to see what is saved."); });
         }).then(function () { wait = false; if (p) draw(); });
     }
-    draw(); $("pl-public").hidden = false;
+    // The new place comes from the server; if that fails the page shows it after the next reload.
+    function place() { me().then(function (r) { return r.ok ? r.json() : null; }).then(function (now) { if (now) standing(now.rank, now.profile); }).catch(function () {}); }
+    draw(); $("pl-public").hidden = false; offer(m, save);
   }
 
   me().then(function (r) {
@@ -68,7 +91,7 @@
     if (t && /^[0-9a-f]{16}$/.test(t.logo)) $("pl-logo").src = API + "/v1/teams/logo/" + t.logo + ".png";
     set("pl-rank", r.ranked ? r.rank : "-"); set("pl-points", r.ranked ? n(r.points) + " points" : "Not ranked yet");
     set("pl-best", r.ranked ? "Best rank: " + r.best : "Play a ranked match to get on the ladder.");
-    set("pl-place", r.place ? "#" + r.place : "-"); set("pl-of", "of " + r.of + " ranked players");
+    standing(r, m.profile);
     if (r.ranked && r.next && r.need) {
       set("pl-next", "Road to " + r.next); set("pl-need", n(r.points) + " / " + n(r.need) + " points");
       $("pl-fill").style.width = Math.max(0, Math.min(100, 100 * r.points / r.need)) + "%";
