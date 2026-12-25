@@ -29,16 +29,37 @@
     var last = "";
     list.forEach(function (m) { var d = day(m.time); if (d !== last) { box.append(el("h3", "scday", d)); last = d; } box.append(match(m)); });
   }
+  // ---- the live countdown: to the first thing still ahead, by the league server's clock, so a wrong PC clock does not matter
+  var ticker = 0, again = 0, shown = -1;
+  function left(s) { var p = function (n) { return (n < 10 ? "0" : "") + n; }, dd = Math.floor(s / 86400), hh = Math.floor(s / 3600) % 24, mm = Math.floor(s / 60) % 60; return (dd ? dd + "d " : "") + (dd || hh ? (dd ? p(hh) : hh) + "h " : "") + p(mm) + "m " + p(s % 60) + "s"; }
+  function countdown(d, state) {
+    var skew = d.now - Date.now() / 1000, items = d.countdown || [], b = el("div", "sccount"), head = el("span"), num = el("b", "sm"), small = el("small"), last = null;
+    num.setAttribute("role", "timer"); b.append(head, num, small);
+    function tick() {
+      var now = Date.now() / 1000 + skew, it = items.filter(function (x) { return x.at > now; })[0];
+      if (it !== last) {
+        if (last && last.what === "signups_close") state = "Sign-ups closed";   // at once, not only after the reload
+        if (last) { clearTimeout(again); again = setTimeout(load, 16000 + Math.random() * 9000); }   // something was just released; spread out, and past the server's 15-second memory
+        last = it; var name = it ? it.label : "";
+        head.textContent = !it ? "Status" : it.what === "signups_close" ? "Sign-ups close in" : it.what === "schedule" ? name + " schedule out in" : it.what === "maps" ? name + " map out in" : name + (name === "Semi-finals" ? " start in" : " starts in");
+        small.textContent = !it ? "" : (state ? state + ". " : "") + at(it.at, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + (it.what === "maps" ? ". Reschedules close at the same time." : "");
+        if (!it) { num.textContent = state || "Season under way"; clearInterval(ticker); return; }
+      }
+      num.textContent = left(Math.max(0, Math.ceil(it.at - now)));
+    }
+    clearInterval(ticker); ticker = setInterval(tick, 1000); tick(); return b;
+  }
   function weeks(d) {
     var reg = d.matches.filter(function (m) { return m.stage === "regular"; }), tabs = el("div", "sctabs"), box = el("div"), n, wrap = el("div"), open = 0;
-    for (n = 0; n < d.weeks; n++) { if (reg.some(function (m) { return m.week === n && !m.result; })) { open = n; break; } open = n; }   // the first week with a match still to play
+    for (n = 0; n < d.weeks; n++) { open = n; if (reg.some(function (m) { return m.week === n && !m.result; }) || !reg.some(function (m) { return m.week === n; })) break; }   // the first week with a match still to play, or not out yet
     function show(w) {
+      shown = w;
       Array.prototype.forEach.call(tabs.children, function (b, i) { b.setAttribute("aria-pressed", String(i === w)); }); box.textContent = "";
       days(box, reg.filter(function (m) { return m.week === w; }));
-      var off = d.byes.filter(function (b) { return b.week === w; }).map(function (b) { return b.team; }); if (off.length) box.append(el("p", "tmute", "Week off: " + off.join(", ")));
+      var none = !reg.some(function (m) { return m.week === w; }), off = d.byes.filter(function (b) { return b.week === w; }).map(function (b) { return b.team; }); if (none) box.append(el("p", "tmute", d.next_release ? "Week " + (w + 1) + " isn't out yet. Each week comes out Monday at 9 AM Eastern. The next one is " + day(d.next_release) + " at " + clock(d.next_release) + " your time." : "No matches this week.")); if (off.length) box.append(el("p", "tmute", "Week off: " + off.join(", ")));
     }
     for (n = 0; n < d.weeks; n++) (function (w) { var b = el("button", "", "Week " + (w + 1)); b.type = "button"; b.onclick = function () { show(w); }; tabs.append(b); })(n);
-    wrap.append(title("Regular season", "Matches"), tabs, box); show(open); return wrap;
+    wrap.append(title("Regular season", "Matches"), tabs, box); show(shown >= 0 && shown < d.weeks ? shown : open); return wrap;
   }
   function table(d) {
     var wrap = el("div"), card = el("div", "card tablewrap"), t = el("table", "teams"), h = el("tr"), body = el("tbody"), head = el("thead");
@@ -65,19 +86,21 @@
     wrap.append(title("Season sign-ups", su.needed ? su.needed + (su.needed === 1 ? " more team needed" : " more teams needed") : "Enough teams to start"), bar);
     su.teams.forEach(function (t) { var c = el("div", "card"); c.append(team(t)); grid.append(c); });
     for (i = 0; i < su.needed; i++) grid.append(el("div", "card scopen", "Open spot"));
-    wrap.append(grid, el("p", "tmute", "A season needs at least " + d.min_teams + " teams. Team owners sign up on the League page in the game. The match schedule shows up here once sign-ups close.")); return wrap;
+    wrap.append(grid, el("p", "tmute", "A season needs at least " + d.min_teams + " teams. " + (su.closed ? "Sign-ups are closed. The match schedule shows up here when week 1 comes out." : "Team owners sign up on My matches or on the League page in the game. The match schedule shows up here once sign-ups close."))); return wrap;
   }
   function draw(d) {
-    var main = $("sc-main"), size = d.size + "v" + d.size;
-    if (d.signups) { stats([["Season", d.season_name], ["Format", size], ["Teams signed up", d.signups.teams.length + " of " + d.min_teams + " needed"], ["Status", "Sign-ups open"]]); main.append(signups(d)); }
-    else if (d.matches.length) {
-      var next = d.matches.filter(function (m) { return !m.result && m.time > d.now; })[0], done = d.matches.filter(function (m) { return m.result; }).length;
-      stats([["Season", d.season_name], ["Format", size], ["Matches played", done + " of " + d.matches.length], ["Next match", next ? short(next.time) + ", " + clock(next.time) : "None left"]]);
+    var main = $("sc-main"); main.textContent = ""; $("sc-stats").textContent = ""; var size = d.size + "v" + d.size;
+    if (d.signups) { stats([["Season", d.season_name], ["Format", size], ["Teams signed up", d.signups.teams.length + " of " + d.min_teams + " needed"]]); $("sc-stats").append(countdown(d, d.signups.closed ? "Sign-ups closed" : "Sign-ups open")); main.append(signups(d)); }
+    else if (d.matches.length || d.total) {
+      var next = d.matches.filter(function (m) { return !m.result && m.time > d.now; })[0], done = d.matches.filter(function (m) { return m.result; }).length, all = Math.max(d.matches.length, (d.total || 0) + d.matches.filter(function (m) { return m.stage !== "regular"; }).length);
+      stats([["Season", d.season_name], ["Format", size], ["Matches played", done + " of " + all]]);
+      if ((d.countdown || []).length) $("sc-stats").append(countdown(d, "")); else stats([["Next match", next ? short(next.time) + ", " + clock(next.time) : d.playoffs && d.playoffs.champion ? "Season finished" : "None left"]]);
       main.append(el("p", "tmute", "Times are shown in " + zone() + "."));
       if (d.playoffs) main.append(playoffs(d)); main.append(weeks(d)); if (d.table.length) main.append(table(d));
     } else { $("sc-msg").textContent = "No season is scheduled right now. Check back soon, or follow the news on Discord."; return; }
     $("sc-msg").hidden = true; $("sc-body").hidden = false;
   }
-  fetch(API + "/web/schedule", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(draw)
-    .catch(function () { $("sc-msg").textContent = "The schedule could not be loaded. Please try again in a moment."; });
+  function load() { fetch(API + "/web/schedule", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(draw)
+    .catch(function () { if (!$("sc-body").hidden) return; $("sc-msg").textContent = "The schedule could not be loaded. Please try again in a moment."; }); }
+  load();
 })();

@@ -35,3 +35,16 @@
 .mmwide{flex:1 0 100%;margin:0}.mmwarn{color:#f0a828}
 #mm-msg{scroll-margin-top:150px}
 #mm-body h2+.btn,#mm-body p+.btn,.mtdialog .mtfield+.mtrow{margin-top:16px}
+/* match chat (mymatches.js, admin.js) */
+#mm-body button.btn,#ad-chats button.btn{cursor:pointer;color:var(--ink);background:transparent}#mm-body button.btn.primary{background:var(--red)}#mm-body button.danger{border-color:#7a2225;color:#ff9a9d}
+.mmside{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mmchat{flex:1 0 100%;min-width:0;background:#0a0d13;border:1px solid rgba(255,255,255,.12);padding:14px 16px}
+.mmlist{scrollbar-color:#3a4152 #0a0d13;max-height:340px;overflow-y:auto;margin:10px 0;display:grid;gap:10px;align-content:start}
+.mmsay{background:#141924;padding:10px 12px;max-width:85%;justify-self:start;min-width:0;overflow-wrap:anywhere}.mmsay.us{justify-self:end;background:#2a1417}.mmsay.hid{background:none;border:1px dashed rgba(255,255,255,.16)}
+.mmsay p{margin:4px 0 0;white-space:pre-wrap}.mmwho{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14px}
+.mmevent{justify-self:center;text-align:center;color:#f0c070;font-size:14px;padding:2px 10px}
+#mm-body button.btn.mini{padding:2px 6px;border:0;font-size:12px;letter-spacing:.04em;color:#a9b0bb;text-decoration:underline;clip-path:none}
+.mmwrite{display:flex;gap:10px;align-items:stretch}.mmwrite textarea,.mtfield textarea{flex:1;width:100%;min-width:0;font:inherit;color:var(--ink);background:#0c0e13;border:1px solid var(--line);padding:10px 12px;resize:vertical}
+.mmchat .bad{color:#ff9a9d}.mmchat .tiny{margin:0}.adchat{max-width:640px;width:calc(100% - 32px)}
+.sccount b{font-variant-numeric:tabular-nums}.sccount small{display:block;color:#a9b0bb;margin-top:6px;font-size:14px;line-height:1.4}
+@media(max-width:700px){#sc-stats .sccount{grid-column:1/-1}}

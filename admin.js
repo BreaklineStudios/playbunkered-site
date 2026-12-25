@@ -60,5 +60,23 @@
     section("Jersey requests", open, "No jersey requests are waiting.", jersey);
     if (building.length) section("Jerseys being built", building, "", jersey);
   }
+  // Match chats: only opened when there is a problem, and every opening is written to the league log.
+  var chats = document.getElementById("ad-chats");
+  function when(t) { return new Date(t * 1000).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+  function told(m) { var t = when(m.when); return { asked: m.team + " asked to move to " + t, agreed: m.team + " accepted " + t, declined: m.team + " declined " + t, moved: "Staff moved the match to " + t, refused: "Staff turned down " + t }[m.event] || ""; }
+  if (chats) fetch(API + "/web/admin/chats", { credentials: "include", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j) return; var s = el("div", "card tbox"); add(s, el("div", "eyebrow", "Match chats"), el("p", "tmute", j.chats.length ? "Open one only if there's a problem. Each time you open a chat, it's written to the league log." : "No match chats yet."));
+    j.chats.forEach(function (c) {
+      var line = el("div", "mtline"), b = button("Read chat", "", function () {
+        b.disabled = true; fetch(API + "/web/admin/chat", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ match: c.match }) }).then(read).then(function (x) {
+          b.disabled = false; if (!x.ok) { say(x.j.error, true); return; }
+          var d = el("dialog", "mtdialog adchat"), list = el("div", "mmlist"); x.j.messages.forEach(function (m) {
+            add(list, m.event ? el("div", "mmevent", told(m)) : add(el("div", "mmsay"), add(el("div", "mmwho"), el("b", "", m.name), el("span", "tmute", m.team + ", " + when(m.time))), el("p", "", m.text))); });
+          add(d, el("h3", "", x.j.home + " vs " + x.j.away), list, add(el("div", "mtrow"), button("Close", "", function () { d.close(); }))); d.onclose = function () { d.remove(); }; document.body.append(d); d.showModal();
+        }).catch(function (e) { b.disabled = false; if (e !== 0) say("That chat could not be loaded. Please try again.", true); });
+      });
+      add(s, add(line, add(el("div", "grow"), el("b", "", c.home + " vs " + c.away), el("div", "tmute", c.messages + (c.messages === 1 ? " message" : " messages") + ", last " + when(c.last))), b));
+    }); add(chats, s);
+  }).catch(function () {});
   load().catch(function (e) { if (e !== 0) say("This page could not be loaded. Please try again in a moment.", true); });
 })();
