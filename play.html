@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://api.playbunkered.com https://servers.breaklinegaming.com; connect-src https://api.playbunkered.com https://servers.breaklinegaming.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to play - BUNKERED</title>
+<meta name="description" content="How to get BUNKERED, what your PC needs, how a point works, and the controls.">
+<link rel="icon" href="img/icon_small.png">
+<link rel="stylesheet" href="style.css?v=23">
+<style>
+.pl-spec { padding: 26px 28px; } .pl-spec dl { margin: 16px 0 0; } .pl-spec dl div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); } .pl-spec dt { font-family: var(--head); font-weight: 700; } .pl-spec dd { margin: 0; color: #cfd3dc; }
+.pl-point { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+.pl-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; } .pl-sw { display: flex; border: 1px solid var(--line); } .pl-sw button { border: 0; background: none; color: #cfd3dc; font: 700 15px var(--head); letter-spacing: .08em; text-transform: uppercase; padding: 13px 20px; cursor: pointer; } .pl-sw button[aria-pressed=true] { background: var(--red); color: #fff; }
+.pl-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; } .pl-keys[hidden] { display: none; } .pl-keys .card { padding: 22px 24px; } .pl-keys h3 { margin: 0 0 8px; font-size: 21px; } .pl-keys ul { list-style: none; margin: 0; padding: 0; }
+.pl-keys li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); color: #cfd3dc; } .pl-keys li:first-child { border-top: 0; } .pl-keys kbd { flex: none; min-width: 38px; text-align: center; font: 700 14px var(--head); letter-spacing: .03em; color: #fff; background: #1b202b; border: 1px solid #3a4252; border-bottom-width: 3px; border-radius: 5px; padding: 4px 10px; }
+.pl-note { color: var(--mute); margin: 18px 0 0; }
+.pl-faq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin-top: 26px; align-items: start; } .pl-faq details { border: 1px solid var(--line); background: #0f1218; } .pl-faq summary { cursor: pointer; padding: 17px 20px; font: 700 18px var(--head); } .pl-faq summary:hover { color: var(--red-hi); } .pl-faq details p { margin: 0; padding: 0 20px 18px; color: #cfd3dc; }
+@media (max-width: 980px) { .pl-point { grid-template-columns: 1fr 1fr; } .pl-keys { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) { .pl-point, .pl-keys, .pl-faq { grid-template-columns: 1fr; } .pl-spec, .pl-keys .card { padding: 18px; } .pl-spec dl div { grid-template-columns: 96px 1fr; } .pl-sw { width: 100%; } .pl-sw button { flex: 1; padding: 13px 8px; } }
+</style>
+<!-- share -->
+<link rel="canonical" href="https://playbunkered.com/play.html">
+<meta property="og:url" content="https://playbunkered.com/play.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BUNKERED">
+<meta property="og:title" content="How to play BUNKERED">
+<meta property="og:description" content="How to get the game, how a point works, and which buttons to press. Free on Windows PC during the open alpha.">
+<meta property="og:image" content="https://playbunkered.com/img/share/play.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An indoor paintball field, with the words Learn to play">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e3161b">
+<!-- /share -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BUNKERED home"><img src="img/title.png" alt="BUNKERED"></a>
+    <nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="news.html">News</a><a href="league.html">League</a><a href="ladder.html">Ladder</a><a href="roadmap.html">Roadmap</a><a href="about.html">About</a></nav>
+    <div class="hdr-cta">
+      <a class="btn small signin" href="signin.html">Sign in</a>
+      <a class="btn small" href="https://discord.gg/wav4fdtU4m">Discord</a>
+      <a class="btn small primary" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a>
+    </div>
+  </div>
+</header>
+<script src="/header.js?v=2"></script>
+<main id="main">
+<section class="pagehero">
+  <div class="wrap">
+    <div class="eyebrow">New players</div>
+    <h1>Learn<br><span class="red">to play</span></h1>
+    <p class="lead" style="margin-top:18px">Everything you need for your first match: how to get the game, how a point works, and which buttons to press.</p>
+  </div>
+</section>
+<section style="padding-top:44px" id="install"><div class="wrap split top">
+  <div>
+    <div class="eyebrow">Get the game</div>
+    <h2>From download to <span class="red">first match</span></h2>
+    <ol class="steps" style="margin-top:22px">
+      <li><b>Get the Breakline Client</b><span>It's our launcher, and it keeps the game up to date. Download it, then run the installer.</span></li>
+      <li><b>Sign in with Epic Games</b><span>A free account is all you need. You sign in on Epic's own page.</span></li>
+      <li><b>Install BUNKERED</b><span>Open BUNKERED in your Library and press Play. The first time, it downloads the game. That's about 3.4 GB.</span></li>
+      <li><b>Play the tutorial</b><span>The game helps you set your aim, keys and graphics, then offers a three-minute tutorial.</span></li>
+    </ol>
+    <a class="btn primary" style="margin-top:26px" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download for Windows</a>
+  </div>
+  <div class="card pl-spec">
+    <div class="eyebrow">What your PC needs</div>
+    <dl>
+      <div><dt>Windows</dt><dd>Windows 10 or 11, 64-bit</dd></div>
+      <div><dt>Graphics</dt><dd>A card that supports DirectX 12</dd></div>
+      <div><dt>Storage</dt><dd>8 GB free</dd></div>
+      <div><dt>Internet</dt><dd>Broadband</dd></div>
+    </dl>
+    <p class="pl-note" style="margin-top:8px">The game picks a graphics level for your PC the first time you play, and you can lower it in Settings.</p>
+  </div>
+</div></section>
+
+<section style="padding-top:20px" id="rules"><div class="wrap">
+  <div class="eyebrow">How to play</div>
+  <h2>One hit and <span class="red">you're out</span></h2>
+  <div class="pl-point">
+    <div class="feat"><span class="num">01</span><h3>Pick a spot</h3><p>Choose where you start in the box, and which bunker you'll run to.</p></div>
+    <div class="feat"><span class="num">02</span><h3>Break</h3><p>When the horn sounds, sprint, slide or dive into cover before you get shot.</p></div>
+    <div class="feat"><span class="num">03</span><h3>Work the field</h3><p>Lean out, shoot, and move up with your team. One hit puts a player out for the point.</p></div>
+    <div class="feat"><span class="num">04</span><h3>Hit the buzzer</h3><p>Press the other team's buzzer to win the point. The team with the most points wins the match.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px" id="controls"><div class="wrap">
+  <div class="pl-head"><div><div class="eyebrow">Controls</div><h2>Know your <span class="red">buttons</span></h2></div>
+  <div class="pl-sw"><button type="button" id="pl-kb" aria-pressed="true">Keyboard</button><button type="button" id="pl-pad" aria-pressed="false">Controller</button></div></div>
+  <div class="pl-keys" id="pl-kbkeys"><div class="card"><h3>Move</h3><ul><li><span>Move</span><kbd>W A S D</kbd></li><li><span>Sprint</span><kbd>Hold Shift</kbd></li><li><span>Jump</span><kbd>Space</kbd></li><li><span>Crouch</span><kbd>C</kbd></li><li><span>Slide</span><kbd>Shift + C</kbd></li><li><span>Dive / go prone</span><kbd>Ctrl</kbd></li></ul></div><div class="card"><h3>Shoot</h3><ul><li><span>Fire</span><kbd>Left click</kbd></li><li><span>Aim</span><kbd>Right click</kbd></li><li><span>Reload from a pod</span><kbd>R</kbd></li><li><span>Lean left</span><kbd>Q</kbd></li><li><span>Lean right</span><kbd>E</kbd></li><li><span>Snap out of cover</span><kbd>Hold Z</kbd></li><li><span>Swap hands</span><kbd>X</kbd></li></ul></div><div class="card"><h3>Play with your team</h3><ul><li><span>Hit the buzzer</span><kbd>F</kbd></li><li><span>Ping a spot or an enemy</span><kbd>Middle mouse</kbd></li><li><span>Pick your start spot</span><kbd>F1</kbd></li><li><span>Scoreboard</span><kbd>Hold Tab</kbd></li><li><span>Look around freely</span><kbd>Hold Alt</kbd></li><li><span>Match chat</span><kbd>Enter</kbd></li></ul></div></div>
+  <div class="pl-keys" id="pl-padkeys" hidden><div class="card"><h3>Move</h3><ul><li><span>Move</span><kbd>Left stick</kbd></li><li><span>Sprint</span><kbd>Left stick click</kbd></li><li><span>Jump</span><kbd>A / Cross</kbd></li><li><span>Crouch, or slide while sprinting</span><kbd>B / Circle</kbd></li><li><span>Dive / go prone</span><kbd>Right stick click</kbd></li></ul></div><div class="card"><h3>Shoot</h3><ul><li><span>Fire</span><kbd>Right trigger</kbd></li><li><span>Aim</span><kbd>Left trigger</kbd></li><li><span>Reload from a pod</span><kbd>X / Square</kbd></li><li><span>Lean left</span><kbd>LB / L1</kbd></li><li><span>Lean right</span><kbd>RB / R1</kbd></li><li><span>Swap hands</span><kbd>Y / Triangle</kbd></li></ul></div><div class="card"><h3>Play with your team</h3><ul><li><span>Hit the buzzer</span><kbd>D-pad down</kbd></li><li><span>Pick your start spot</span><kbd>D-pad left</kbd></li><li><span>Scoreboard</span><kbd>Hold View / Create</kbd></li><li><span>Look around freely</span><kbd>Hold D-pad up</kbd></li></ul></div></div>
+  <p class="pl-note">These are the default controls. You can change most of them in Settings.</p>
+</div></section>
+
+<section style="padding-top:20px" id="faq"><div class="wrap">
+  <div class="eyebrow">Questions</div>
+  <h2>Before you <span class="red">play</span></h2>
+  <div class="pl-faq"><details open><summary>Is BUNKERED free?</summary><p>Yes. It's free to play during the open alpha.</p></details><details open><summary>Can I play on Xbox, PlayStation or Mac?</summary><p>Not right now. BUNKERED is only on Windows PC.</p></details><details><summary>Can I use a controller?</summary><p>Yes. Xbox and PlayStation controllers both work, and you can change the buttons in Settings.</p></details><details><summary>Why do I need an Epic Games account?</summary><p>It's how you sign in, and it keeps your rank, team and gear. The account is free. You sign in on Epic's own page, so we never see your password.</p></details><details><summary>What if nobody is online?</summary><p>Bots fill the empty spots in open play, and you can practice against bots any time.</p></details><details><summary>Windows warned me about the download. Is that normal?</summary><p>It can happen with a new download. Check that the publisher is Breakline Studios LLC before you carry on. If it says anything else, don't open it, and email support@breaklinegaming.com.</p></details><details><summary>Do I need to know paintball?</summary><p>No. The tutorial takes about three minutes and ends with a point against an easy bot.</p></details><details><summary>The game runs slowly. What can I do?</summary><p>Open Settings, then Graphics, and pick a lower quality level. If that doesn't help, tell us your graphics card in the Discord.</p></details></div>
+</div></section>
+
+<section class="tight"><div class="wrap cta2">
+  <div class="box hot"><h3>Ready to play?</h3><p>Download the Breakline Client and jump into your first match.</p><a class="btn primary" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download for Windows</a></div>
+  <div class="box"><h3>Need a hand?</h3><p>Ask in the Discord. The team and other players are there to help.</p><a class="btn" href="https://discord.gg/wav4fdtU4m">Join the Discord</a></div>
+</div></section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><img class="logo" src="img/title_plain.png" alt="BUNKERED"><p style="max-width:44ch;margin:0">Competitive paintball on PC, in open alpha. Made by Breakline Studios.</p></div>
+      <div><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="news.html">News</a></li><li><a href="league.html">League</a></li><li><a href="ladder.html">Ladder</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div><h4>Useful links</h4><ul><li><a href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a></li><li><a href="play.html">How to play</a></li><li><a href="https://discord.gg/wav4fdtU4m">Discord</a></li><li><a href="https://gofund.me/b72b1cff3">GoFundMe</a></li><li><a href="mailto:support@breaklinegaming.com">Support</a></li><li><a href="press.html">Press</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="fine"><span>&copy; 2026 Breakline Studios. All rights reserved.</span><span>Other brand names belong to their owners.</span></div>
+  </div>
+</footer>
+<script src="play.js?v=1"></script>
+</body>
+</html>
