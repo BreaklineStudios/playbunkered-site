@@ -44,7 +44,7 @@
     switch (s.at) {
       case "none": return null;
       case "done": return [s.champion ? s.champion + " are the champions" : s.name + " is finished", "Thanks to every team that played", "See the results"];
-      case "open": return [starts(s, s.name, day), "Team sign-ups close " + closing(s), "See the schedule"];
+      case "open": return [starts(s, s.name, day), "Team sign-ups close " + closing(s), "Join the season"];
       case "unknown": return [s.name + " of the BUNKERED league", "Matches, results and standings", "See the schedule"];
       case "short": return [s.name + " sign-ups are closed", "News on the start date is coming", "See the teams"];
       case "wait": return [starts(s, s.name, day), release(s), s.have ? "See the teams" : "See the schedule"];
@@ -97,7 +97,7 @@
   };
   function draw() {
     var s = stand(data, Date.now() / 1000 + skew), w;
-    if (bar) { w = barWords(s); bar.hidden = !w; if (w) { var link = bar.querySelector("i"); bar.querySelector("b").textContent = w[0]; link.textContent = w[2]; link.parentNode.firstChild.nodeValue = w[1]; } }
+    if (bar) { w = barWords(s); bar.hidden = !w; bar.setAttribute("href", s.at === "open" ? "join.html" : "schedule.html"); if (w) { var link = bar.querySelector("i"); bar.querySelector("b").textContent = w[0]; link.textContent = w[2]; link.parentNode.firstChild.nodeValue = w[1]; } }
     if (!data && !failed && s.at === "open") return;   // the page's own text is right until the server answers, so nothing flickers
     Array.prototype.forEach.call(spots, function (e) {
       var k = e.getAttribute("data-season"); if (k === "post-join") { e.hidden = s.at !== "open" || !s.inaugural; return; }
