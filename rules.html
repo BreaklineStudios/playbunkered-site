@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://api.playbunkered.com https://servers.breaklinegaming.com; connect-src https://api.playbunkered.com https://servers.breaklinegaming.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>League rules - BUNKERED</title>
+<meta name="description" content="The rules of the BUNKERED league: rosters, match day, forfeits, standings and playoffs.">
+<link rel="icon" href="img/icon_small.png">
+<link rel="stylesheet" href="style.css?v=23">
+<style>
+.ru-facts { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); } .ru-facts div { background: #0f1218; padding: 20px 14px; text-align: center; } .ru-facts b { display: block; font: 700 32px/1.05 var(--head); } .ru-facts span { display: block; margin-top: 7px; color: var(--mute); font-size: 14px; line-height: 1.3; }
+.ru { display: grid; grid-template-columns: 220px 1fr; gap: 56px; align-items: start; margin-top: 44px; }
+.ru-nav { position: sticky; top: 110px; display: grid; } .ru-nav a { padding: 9px 0 9px 14px; border-left: 2px solid var(--line); color: #c3c8d4; text-decoration: none; font: 700 16px var(--head); } .ru-nav a:hover { color: #fff; border-left-color: var(--red); }
+.ru-sec { scroll-margin-top: 110px; padding-bottom: 38px; } .ru-sec h2 { font-size: clamp(27px, 3vw, 36px); margin: 0 0 14px; display: flex; gap: 14px; align-items: baseline; } .ru-sec h2 i { font-style: normal; color: var(--red-hi); font-size: .7em; }
+.ru-sec ul { list-style: none; margin: 0; padding: 0; } .ru-sec li { display: grid; grid-template-columns: 190px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); } .ru-sec li b { font-family: var(--head); font-size: 17px; line-height: 1.3; } .ru-sec li span { color: #cfd3dc; }
+@media (max-width: 980px) { .ru-facts { grid-template-columns: repeat(3, 1fr); } .ru { grid-template-columns: 1fr; gap: 26px; margin-top: 28px; } .ru-nav { position: static; grid-template-columns: 1fr 1fr; gap: 0 14px; } .ru-sec { scroll-margin-top: 150px; } }
+@media (max-width: 560px) { .ru-facts { grid-template-columns: 1fr 1fr; } .ru-sec li { grid-template-columns: 1fr; gap: 4px; } }
+</style>
+<!-- share -->
+<link rel="canonical" href="https://playbunkered.com/rules.html">
+<meta property="og:url" content="https://playbunkered.com/rules.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BUNKERED">
+<meta property="og:title" content="BUNKERED league rules">
+<meta property="og:description" content="Rosters, match day, forfeits, cheating, standings and playoffs. The rules of the BUNKERED league in one place.">
+<meta property="og:image" content="https://playbunkered.com/img/share/rules.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Paintball players on a field, with the words League rules">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e3161b">
+<!-- /share -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BUNKERED home"><img src="img/title_small.webp" alt="BUNKERED"></a>
+    <nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="news.html">News</a><a href="league.html" aria-current="page">League</a><a href="ladder.html">Ladder</a><a href="roadmap.html">Roadmap</a><a href="about.html">About</a></nav>
+    <div class="hdr-cta">
+      <a class="btn small signin" href="signin.html">Sign in</a>
+      <a class="btn small" href="https://discord.gg/wav4fdtU4m">Discord</a>
+      <a class="btn small primary" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a>
+    </div>
+  </div>
+</header>
+<script src="/header.js?v=2"></script>
+<main id="main">
+<nav class="subtabs" aria-label="League"><div class="wrap"><a href="league.html">Overview</a><a href="schedule.html">Schedule</a><a href="mymatches.html">My matches</a><a href="rules.html" aria-current="page">Rules</a><a href="join.html">Join</a></div></nav>
+<section class="pagehero">
+  <div class="wrap">
+    <div class="eyebrow">Season 1</div>
+    <h1>League<br><span class="red">rules</span></h1>
+    <p class="lead" style="margin-top:18px">What your team needs to know before match day.</p>
+  </div>
+</section>
+<section style="padding-top:10px"><div class="wrap"><div class="ru-facts"><div><b>5v5</b><span>one sub allowed</span></div><div><b>5 min</b><span>match clock</span></div><div><b>5 points</b><span>ahead ends it early</span></div><div><b>10 min</b><span>check in before start</span></div><div><b>Wed 9 PM</b><span>Eastern, last call to move</span></div><div><b>Top 4</b><span>make the playoffs</span></div></div>
+<div class="ru"><nav class="ru-nav" aria-label="Rules on this page"><a href="#teams">Teams and players</a><a href="#signups">Signing up</a><a href="#schedule">The schedule</a><a href="#matchday">Match day</a><a href="#match">How a match is won</a><a href="#subs">Subs and lost connections</a><a href="#comms">Talking after you're out</a><a href="#conduct">Conduct and cheating</a><a href="#disputes">Disputes</a><a href="#forfeits">Forfeits</a><a href="#standings">Standings and playoffs</a><a href="#status">Team status and ranks</a><a href="#staff">Referees and results</a></nav>
+<div><div class="ru-sec" id="teams"><h2><i>1</i>Teams and players</h2><ul><li><b>Roster size</b><span>Five to ten players, with one owner and one captain. You need at least five to sign up.</span></li><li><b>One team each</b><span>A player can only be on one team at a time.</span></li><li><b>Leaving as owner</b><span>The owner has to hand the team to someone else before leaving.</span></li><li><b>24-hour wait</b><span>A player must be on your roster for 24 hours before playing a league match.</span></li><li><b>Changing teams</b><span>A player who leaves a team, or is removed from one, can join another right away. They can't play a league match for 7 days after leaving.</span></li><li><b>Falling under five</b><span>You keep your spot. You can add players during the season, or play short.</span></li><li><b>Roster lock</b><span>When the playoffs are set, the four playoff teams' rosters lock until the playoffs are over.</span></li></ul></div>
+<div class="ru-sec" id="signups"><h2><i>2</i>Signing up</h2><ul><li><b>Who signs up</b><span>Only the team owner. It's free to enter.</span></li><li><b>Sign-ups close</b><span>Sunday at 9 PM Eastern, the night before the first schedule comes out. For Season 1 that's January 17.</span></li><li><b>Pulling out</b><span>The owner can pull the team out any time before the schedule is made. After that, matches you can't play are forfeits.</span></li></ul></div>
+<div class="ru-sec" id="schedule"><h2><i>3</i>The schedule</h2><ul><li><b>Season format</b><span>Every team plays each of the others once, one match a week. If the number of teams is odd, one team has the week off.</span></li><li><b>Match nights</b><span>Friday, Saturday or Sunday. Only one match is played at a time.</span></li><li><b>New matches</b><span>Each week's matches come out Monday at 9 AM Eastern.</span></li><li><b>Fields</b><span>All of a week's matches are on the same field. It's announced Wednesday at 9 PM Eastern.</span></li><li><b>Moving a match</b><span>The owner or captain can ask for a new time until Wednesday at 9 PM Eastern that week. The other team has to agree, then the league approves it.</span></li><li><b>After the deadline</b><span>The time is locked. A team that doesn't show up forfeits. League staff can still move a match if something goes wrong.</span></li></ul></div>
+<div class="ru-sec" id="matchday"><h2><i>4</i>Match day</h2><ul><li><b>Check-in</b><span>Be on the field 10 minutes before the start time. If you aren't, the referee can call a forfeit.</span></li><li><b>Discord call</b><span>Every player must be in their team's Discord call with the referee. If you're in the game but not in the call, the referee keeps you off the field.</span></li><li><b>Starting</b><span>A referee starts each match.</span></li><li><b>Fewest players</b><span>You can start with three. A team with two or fewer can't play the match.</span></li><li><b>Who can join</b><span>Only players on the two rosters, on the league server. The first five to join play, and the sixth is the sub.</span></li><li><b>No referee</b><span>If no referee is available, nobody forfeits. The league moves the match.</span></li></ul></div>
+<div class="ru-sec" id="match"><h2><i>5</i>How a match is won</h2><ul><li><b>The clock</b><span>Five minutes, and it stops between points. The team with more points when it runs out wins, even if a point is still being played.</span></li><li><b>Five ahead</b><span>A team that gets five points ahead wins right away.</span></li><li><b>Overtime</b><span>If it's tied, the next point wins. Each overtime point can last two minutes. If nobody scores, you play another one.</span></li><li><b>Penalties</b><span>The referee can make a player sit out one or more points.</span></li></ul></div>
+<div class="ru-sec" id="subs"><h2><i>6</i>Subs and lost connections</h2><ul><li><b>Subs</b><span>One per team, and only between points. The player who comes off can't return in that match. Swaps before the first point don't count.</span></li><li><b>Lost connection</b><span>Your spot is held and you can rejoin. The referee can hold the next point while waiting. If you come back during a point, you wait for the next one.</span></li><li><b>If they don't return</b><span>The referee decides whether the team plays short or uses its sub. Once the sub is in, the missing player can't come back.</span></li></ul></div>
+<div class="ru-sec" id="comms"><h2><i>7</i>Talking after you're out</h2><ul><li><b>The rule</b><span>Once you're out, you can't give your team information. Offenses count per match.</span></li><li><b>First time</b><span>Minor: you sit out the next point.</span></li><li><b>Second time</b><span>Major: you and the player below you on the scoreboard sit out the next point.</span></li><li><b>Third time</b><span>Major: the same penalty again. After a second major, the referee can pull you for the rest of the match.</span></li></ul></div>
+<div class="ru-sec" id="conduct"><h2><i>8</i>Conduct and cheating</h2><ul><li><b>Respect</b><span>Toxicity isn't tolerated. Slurs and harassment can get you banned from the whole game. Trash talk within reason is fine. Everyone here is competitive.</span></li><li><b>Cheating</b><span>Cheating software and exploits will get you banned. If a player is caught cheating in a league match, their team forfeits it.</span></li><li><b>Playing for someone</b><span>Play on your own account. Letting someone else use it counts as cheating.</span></li><li><b>Fixing a match</b><span>Don't lose on purpose or agree on a result.</span></li><li><b>Streaming</b><span>You can stream your matches with a delay. Don't watch the other team's stream or the broadcast while you play.</span></li></ul></div>
+<div class="ru-sec" id="disputes"><h2><i>9</i>Disputes</h2><ul><li><b>How</b><span>Tell a referee. They take it to the league owner.</span></li><li><b>Results</b><span>League staff can correct a result. Every staff action is logged.</span></li></ul></div>
+<div class="ru-sec" id="forfeits"><h2><i>10</i>Forfeits</h2><ul><li><b>Score</b><span>A forfeit counts as a 5-0 loss.</span></li><li><b>Calling it yourself</b><span>The owner or captain can forfeit a match from the team's schedule.</span></li><li><b>Both teams miss</b><span>Both take a loss, and nobody gets the win.</span></li><li><b>Three forfeits</b><span>Your season is over. Your remaining matches become 5-0 wins for the other teams, you can't make the playoffs, and you lose Semi-Pro or Pro status.</span></li></ul></div>
+<div class="ru-sec" id="standings"><h2><i>11</i>Standings and playoffs</h2><ul><li><b>Order</b><span>Most wins first. If teams are tied, the better point difference over the season goes ahead.</span></li><li><b>Still tied</b><span>Two teams: who won when they played each other, then fewer forfeits. If the last playoff spot is still tied, one extra match decides it.</span></li><li><b>Playoffs</b><span>First plays fourth, and second plays third. The winners meet in the final.</span></li><li><b>Best of three</b><span>Each playoff round is first to two wins, all in one night, on three different fields.</span></li><li><b>Missing a playoff night</b><span>You lose the whole round. If both teams miss it, the higher seed goes through.</span></li></ul></div>
+<div class="ru-sec" id="status"><h2><i>12</i>Team status and ranks</h2><ul><li><b>Semi-Pro</b><span>Win three league matches. You keep it from season to season.</span></li><li><b>Pro</b><span>By invitation from the league.</span></li><li><b>New players</b><span>A player shows the team's status after playing three league matches with that team.</span></li><li><b>Losing it</b><span>A team loses its status if it forfeits a season or sits one out. Wins from earlier seasons then stop counting toward Semi-Pro.</span></li><li><b>Player ranks</b><span>Players earn D5 to D1 in ranked public matches, not in the league. A win is worth 35 points. A loss, or leaving early, costs 10.</span></li></ul></div>
+<div class="ru-sec" id="staff"><h2><i>13</i>Referees and results</h2><ul><li><b>Results</b><span>Scores and stats save by themselves when a match ends.</span></li><li><b>Fair staff</b><span>Referees and admins can't enter a result for a match their own team played, and a referee can't run one.</span></li><li><b>Suspensions</b><span>Only the league owner can suspend a player from league matches.</span></li></ul></div>
+</div></div></div></section>
+<section class="tight"><div class="wrap cta2"><div class="box hot"><h3>Ready to enter?</h3><p>See which teams are in and sign up yours.</p><a class="btn primary" href="join.html">Join the season</a></div>
+<div class="box"><h3>Not sure about a rule?</h3><p>Ask in the Discord before match day.</p><a class="btn" href="https://discord.gg/wav4fdtU4m">Join the Discord</a></div></div></section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><img class="logo" src="img/title_plain_small.webp" alt="BUNKERED"><p style="max-width:44ch;margin:0">Competitive paintball on PC, in open alpha. Made by Breakline Studios.</p></div>
+      <div><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="news.html">News</a></li><li><a href="league.html">League</a></li><li><a href="ladder.html">Ladder</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div><h4>Useful links</h4><ul><li><a href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a></li><li><a href="play.html">How to play</a></li><li><a href="https://discord.gg/wav4fdtU4m">Discord</a></li><li><a href="https://gofund.me/b72b1cff3">GoFundMe</a></li><li><a href="mailto:support@breaklinegaming.com">Support</a></li><li><a href="press.html">Press</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="fine"><span>&copy; 2026 Breakline Studios. All rights reserved.</span><span>Other brand names belong to their owners.</span></div>
+  </div>
+</footer>
+</body>
+</html>
