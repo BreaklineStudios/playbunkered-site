@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://api.playbunkered.com https://servers.breaklinegaming.com; connect-src https://api.playbunkered.com https://servers.breaklinegaming.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roadmap - BUNKERED</title>
 <meta name="description" content="What has shipped in BUNKERED and what is coming next, phase by phase.">
@@ -108,17 +109,6 @@
   </div>
 </footer>
 
-<script>
-// Count the roadmap items so the totals always match the lists above.
-(function () {
-  var all = document.querySelectorAll(".phase li"), done = document.querySelectorAll(".phase li.ok").length, wip = document.querySelectorAll(".phase li.wip").length;
-  var pct = Math.round(100 * done / all.length);
-  document.getElementById("pct").textContent = pct + "%";
-  document.getElementById("bar").style.width = pct + "%";
-  document.getElementById("nDone").textContent = done;
-  document.getElementById("nWip").textContent = wip;
-  document.getElementById("nPlan").textContent = all.length - done - wip;
-})();
-</script>
+<script src="roadmap.js?v=1"></script>
 </body>
 </html>
