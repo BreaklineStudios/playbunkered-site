@@ -52,7 +52,7 @@
         <li><b>Play ranked matches</b><span>A match on our open play servers counts when it starts with at least three real players on each side. Player-hosted matches earn no rank points.</span></li>
         <li><b>Earn division points</b><span>A win is worth 35 points. A loss, or leaving early, costs 10.</span></li>
         <li><b>Build a team</b><span>Create a team, invite players, pick colours and a tag, and apply for your own kit.</span></li>
-        <li><b>Get ready for the season</b><span>The first league season has not started yet. When it does, matches will be scheduled and played on the league server with a referee.</span></li>
+        <li><b data-season="step-title">Sign up for the season</b><span data-season="step-text">Season 1 starts Friday, January 22. Team owners sign up on My matches, and sign-ups close Sunday, January 17. You need at least five players. Matches are played on the league server with a referee.</span></li>
       </ol>
     </div>
     <div class="card ranks">
@@ -167,5 +167,6 @@
   load(); ranks(); setInterval(function () { if (!document.hidden) { load(); ranks(); } }, 60000);
 })();
 </script>
+<script src="season.js?v=2"></script>
 </body>
 </html>

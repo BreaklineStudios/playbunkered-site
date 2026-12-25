@@ -166,7 +166,7 @@
       li.appendChild(el("span", "", "vs " + (won ? m.loser : m.winner) + (m.forfeit ? " (forfeit)" : "")));
       li.appendChild(el("em", "", Array.isArray(m.score) ? m.score.join(" - ") : "")); rb.appendChild(li);
     });
-    if (!rs.length) rb.appendChild(el("li", "none", "No league results yet. The first season is coming."));
+    if (!rs.length) rb.appendChild(el("li", "none", "No league results yet."));
     $("tm-body").hidden = false; $("tm-miss").hidden = true;
   }).catch(function () { fail("Team", "The league server could not be reached. Please try again in a moment."); });
   var share = $("tm-share");
