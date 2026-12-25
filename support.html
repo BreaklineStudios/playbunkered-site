@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://api.playbunkered.com https://servers.breaklinegaming.com; connect-src https://api.playbunkered.com https://servers.breaklinegaming.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support - BUNKERED</title>
+<meta name="description" content="Help with BUNKERED: common fixes, how to report a bug and how to reach us.">
+<link rel="icon" href="img/icon_small.png">
+<link rel="stylesheet" href="style.css?v=23">
+<style>
+.su-top { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; } .su-top .card { padding: 24px 26px; display: flex; flex-direction: column; align-items: flex-start; } .su-top h3 { margin: 0 0 8px; font-size: 22px; } .su-top p { margin: 0 0 18px; color: #cfd3dc; } .su-top .btn { margin-top: auto; }
+.su-stat { display: flex; align-items: center; gap: 10px; } .su-stat i { width: 11px; height: 11px; border-radius: 50%; background: #7d8594; flex: none; } .su-stat.up i { background: #3fce74; } .su-stat.down i { background: #ffb02e; }
+.su-first { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .su-first li { border: 1px solid var(--line); background: #0f1218; padding: 20px 22px; } .su-first b { display: block; font: 700 19px var(--head); margin-bottom: 6px; } .su-first span { color: #cfd3dc; }
+.su-group { margin-top: 34px; } .su-group h3 { font-size: 23px; margin: 0 0 12px; } .su-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; align-items: start; }
+.su-list details { border: 1px solid var(--line); background: #0f1218; } .su-list summary { cursor: pointer; padding: 16px 20px; font: 700 18px var(--head); } .su-list summary:hover { color: var(--red-hi); } .su-list p { margin: 0; padding: 0 20px 17px; color: #cfd3dc; }
+.su-send { padding: 26px 28px; } .su-send ul { list-style: none; margin: 14px 0 0; padding: 0; } .su-send li { padding: 11px 0; border-top: 1px solid var(--line); color: #cfd3dc; } .su-send li b { color: #fff; } .su-path { display: block; margin-top: 8px; padding: 10px 12px; background: #07080c; border: 1px solid var(--line); font: 14px/1.5 Consolas, monospace; color: #fff; overflow-wrap: anywhere; }
+@media (max-width: 980px) { .su-top, .su-first { grid-template-columns: 1fr; } .su-list { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .su-top .card, .su-send { padding: 18px; } }
+</style>
+<!-- share -->
+<link rel="canonical" href="https://playbunkered.com/support.html">
+<meta property="og:url" content="https://playbunkered.com/support.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BUNKERED">
+<meta property="og:title" content="BUNKERED support">
+<meta property="og:description" content="Common fixes, live server status, and how to report a bug or reach us.">
+<meta property="og:image" content="https://playbunkered.com/img/share/support.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paintball field, with the words Get help">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e3161b">
+<!-- /share -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BUNKERED home"><img src="img/title_small.webp" alt="BUNKERED"></a>
+    <nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="news.html">News</a><a href="league.html">League</a><a href="ladder.html">Ladder</a><a href="roadmap.html">Roadmap</a><a href="about.html">About</a></nav>
+    <div class="hdr-cta">
+      <a class="btn small signin" href="signin.html">Sign in</a>
+      <a class="btn small" href="https://discord.gg/wav4fdtU4m">Discord</a>
+      <a class="btn small primary" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a>
+    </div>
+  </div>
+</header>
+<script src="/header.js?v=2"></script>
+<main id="main">
+<section class="pagehero">
+  <div class="wrap">
+    <div class="eyebrow">Support</div>
+    <h1>Get<br><span class="red">help</span></h1>
+    <p class="lead" style="margin-top:18px">Quick fixes for common problems, and how to reach us when they don't work.</p>
+  </div>
+</section>
+<section style="padding-top:10px"><div class="wrap">
+<div class="su-top">
+  <div class="card"><h3>Game servers</h3><p class="su-stat" id="su-stat" role="status"><i></i><span>Checking the servers.</span></p><p id="su-build" style="margin-top:-8px"></p><a class="btn small" href="news.html">Latest news</a></div>
+  <div class="card"><h3>Ask in the Discord</h3><p>The fastest way to get an answer. Other players may have had the same problem.</p><a class="btn small" href="https://discord.gg/wav4fdtU4m">Join the Discord</a></div>
+  <div class="card"><h3>Email us</h3><p>Best for account problems, or anything private.</p><a class="btn small" href="mailto:support@breaklinegaming.com">support@breaklinegaming.com</a></div>
+</div></div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="eyebrow">Try this first</div><h2>Three things that <span class="red">fix most problems</span></h2>
+  <ol class="su-first"><li><b>1. Restart the launcher</b><span>Close the game and the launcher, then open the launcher again.</span></li><li><b>2. Update or repair</b><span>If the button says Update or Repair, press it and let it finish.</span></li><li><b>3. Press Play in the launcher</b><span>Always start the game from there, so sign-in and anti-cheat work.</span></li></ol>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="eyebrow">Common problems</div><h2>Find <span class="red">your fix</span></h2>
+  <div class="su-group"><h3>Launcher and updates</h3><div class="su-list"><details><summary>The launcher says files are missing</summary><p>Press Repair. It checks the game and downloads only what's missing or damaged. Antivirus programs sometimes remove a new game file, so check yours if it keeps happening.</p></details><details><summary>My download is slow or stuck</summary><p>Give it a minute. The launcher reconnects by itself and carries on from where it stopped. If it doesn't move, close the launcher, open it again and press Install or Update.</p></details><details><summary>It says an update is going live</summary><p>Play unlocks by itself when the update is ready. You don't need to restart anything.</p></details><details><summary>Where do I update the launcher?</summary><p>Press Check for updates in the launcher. It also looks for a new version when it starts.</p></details></div></div>
+<div class="su-group"><h3>Starting the game</h3><div class="su-list"><details><summary>The game won't start, or anti-cheat shows an error</summary><p>Close BUNKERED, then start it with Play in the launcher. Starting the game file directly doesn't work. If you still get the error, restart your PC and try once more.</p></details><details><summary>Windows warned me about the download</summary><p>That can happen with a new version. Check that the publisher is Breakline Studios LLC. If it says anything else, don't open it, and email us.</p></details><details><summary>The game crashed</summary><p>Start it again. A crash report is sent to us the next time you open the game. If it keeps crashing, tell us what you were doing when it happened.</p></details></div></div>
+<div class="su-group"><h3>Playing online</h3><div class="su-list"><details><summary>Store, teams or friends ask me to sign in</summary><p>Close the game, sign in with Epic Games in the launcher, then press Play.</p></details><details><summary>It says my game is out of date</summary><p>Close the game and press Update in the launcher. Everyone needs the same version to play together.</p></details><details><summary>Nobody can hear me, or I can't hear them</summary><p>Hold V to talk, or choose Open Mic in Settings, under Audio. Make sure Windows is using the right microphone. If you can't hear a teammate, turn up Voice Volume and check that you haven't muted them on the scoreboard. We're also working on making voice chat better.</p></details></div></div>
+<div class="su-group"><h3>Speed and settings</h3><div class="su-list"><details><summary>The game runs slowly</summary><p>Press Esc, open Settings, then Graphics, and lower Graphics Quality. Lowering Resolution Scale helps the most. Update your graphics card driver too.</p></details><details><summary>It's slow only in the menus</summary><p>Switch between Fullscreen and Windowed Fullscreen in Settings, then restart the game.</p></details><details><summary>I changed something and want it back</summary><p>Open Settings and choose Reset to Defaults.</p></details></div></div>
+</div></section>
+
+<section style="padding-top:20px" id="bug"><div class="wrap split top">
+  <div><div class="eyebrow">Report a bug</div><h2>Tell us <span class="red">what broke</span></h2>
+    <ol class="steps" style="margin-top:22px">
+      <li><b>Write down what happened</b><span>What you were doing, what you expected, and what the game did instead.</span></li>
+      <li><b>Add a picture or clip</b><span>Even a phone photo of the screen helps.</span></li>
+      <li><b>Send it to us</b><span>Post it in the Discord, or email support@breaklinegaming.com.</span></li>
+    </ol></div>
+  <div class="card su-send"><div class="eyebrow">What to include</div><ul>
+    <li><b>Your player name</b> in BUNKERED.</li>
+    <li><b>The version.</b> It's at the bottom of the game's main menu.</li>
+    <li><b>The date and time,</b> and which field you were on.</li>
+    <li><b>Your graphics card,</b> if it's about speed or how things look.</li>
+    <li><b>The log file,</b> by email only, if we ask for it. Copy this into the File Explorer address bar and send us BreaklineUE5.log:<span class="su-path">%LOCALAPPDATA%\Breakline Studios\Unreal Public\Saved\Logs</span></li>
+  </ul></div>
+</div></section>
+
+<section class="tight"><div class="wrap cta2">
+  <div class="box hot"><h3>Report a player</h3><p>Cheating or abuse? In a match, hold Tab, right-click, and click the flag next to their name. Reports are private.</p><a class="btn" href="terms.html">Read the conduct rules</a></div>
+  <div class="box"><h3>New to the game?</h3><p>See how to install it, how a point works, and the controls.</p><a class="btn" href="play.html">How to play</a></div>
+</div></section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><img class="logo" src="img/title_plain_small.webp" alt="BUNKERED"><p style="max-width:44ch;margin:0">Competitive paintball on PC, in open alpha. Made by Breakline Studios.</p></div>
+      <div><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="news.html">News</a></li><li><a href="league.html">League</a></li><li><a href="ladder.html">Ladder</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div><h4>Useful links</h4><ul><li><a href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a></li><li><a href="play.html">How to play</a></li><li><a href="https://discord.gg/wav4fdtU4m">Discord</a></li><li><a href="https://gofund.me/b72b1cff3">GoFundMe</a></li><li><a href="support.html">Support</a></li><li><a href="press.html">Press</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="fine"><span>&copy; 2026 Breakline Studios. All rights reserved.</span><span>Other brand names belong to their owners.</span></div>
+  </div>
+</footer>
+<script src="support.js?v=1"></script>
+</body>
+</html>
