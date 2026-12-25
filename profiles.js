@@ -1,4 +1,4 @@
-/* Division ladder and public player profiles. Players are hidden unless they chose to be seen; the server sends nothing about hidden players but their place. */
+/* Division ladder and public player profiles. Only players who chose to be seen are ever sent by the server. */
 (function () {
   "use strict";
   var API = "https://api.playbunkered.com", LOGO = API + "/v1/teams/logo/";
@@ -11,14 +11,15 @@
 
   if ($("ld-rows")) get("/web/ladder").then(function (x) {
     if (x.status !== 200) { $("ld-msg").textContent = x.j.error || "The ladder could not be loaded."; return; }
-    var rows = $("ld-rows"), seen = 0;
+    if (!x.j.players.length) { $("ld-msg").textContent = "No one is on the ladder yet. Sign in and turn on your public profile on your dashboard to be the first."; return; }
+    var rows = $("ld-rows");
     x.j.players.forEach(function (p) {
       var tr = el("tr"), who = el("td"), team = el("td", "ldteam");
-      if (p.name) { seen++; var a = el("a", "ldname", p.name); a.href = "player.html?n=" + encodeURIComponent(p.name); who.append(a); } else who.append(el("span", "tmute", "Hidden player"));
+      var a = el("a", "ldname", p.name); a.href = "player.html?n=" + encodeURIComponent(p.name); who.append(a);
       if (p.team) team.append(teamLink(p.team));
-      tr.append(el("td", "ldplace", "#" + p.place), el("td", "ldrank", p.rank), who, team, el("td", "ldpoints", p.points == null ? "-" : n(p.points))); rows.append(tr);
+      tr.append(el("td", "ldplace", "#" + p.place), el("td", "ldrank", p.rank), who, team, el("td", "ldpoints", n(p.points))); rows.append(tr);
     });
-    $("ld-count").textContent = x.j.players.length + " ranked players, " + seen + " showing their name"; $("ld-msg").hidden = true; $("ld-body").hidden = false;
+    $("ld-count").textContent = x.j.players.length + (x.j.players.length === 1 ? " player" : " players") + " on the ladder"; $("ld-msg").hidden = true; $("ld-body").hidden = false;
   }).catch(function () { $("ld-msg").textContent = "The ladder could not be loaded. Please try again in a moment."; });
 
   if ($("pp-body")) {
