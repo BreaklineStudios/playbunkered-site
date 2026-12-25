@@ -6,13 +6,11 @@
 <title>BUNKERED - Competitive Paintball</title>
 <meta name="description" content="BUNKERED is fast 5v5 competitive paintball on PC. The open alpha is live: download and play.">
 <link rel="icon" href="img/icon_small.png">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="snow" aria-hidden="true"></canvas>
 
-<div class="announce">BUNKERED <span data-build>0.5.0-alpha.118</span> is live &nbsp;·&nbsp; <a href="#play">Play the open alpha</a></div>
 
 <header class="site">
   <div class="wrap">
@@ -39,8 +37,8 @@
   <div class="bg" role="img" aria-label="A BUNKERED player in a mask aiming a marker from behind a bunker"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow">Unreal Engine 5 · PC · Open alpha</div>
-      <h1>Fight for every<br><span class="swap" id="swap">lane</span></h1>
+      <div class="tagline">Open alpha on PC</div>
+      <h1>Fight for every<br><span class="red">lane</span></h1>
       <p class="lead">Fast 5v5 tournament paintball built around movement, positioning and teamwork. Dive, slide, lean, and take the field one bunker at a time.</p>
       <div class="row">
         <a class="btn primary" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download and play</a>
@@ -65,17 +63,12 @@
   </div>
 </section>
 
-<div class="band" aria-hidden="true">
-  <div class="track">
-    <span>Free open alpha</span><span>Play today</span><span>5v5 and 3v3</span><span>League play</span><span>Real gear</span><span>Free open alpha</span><span>Play today</span><span>5v5 and 3v3</span><span>League play</span><span>Real gear</span>
-    <span>Free open alpha</span><span>Play today</span><span>5v5 and 3v3</span><span>League play</span><span>Real gear</span><span>Free open alpha</span><span>Play today</span><span>5v5 and 3v3</span><span>League play</span><span>Real gear</span>
-  </div>
-</div>
+<a class="season" href="schedule.html"><span class="wrap"><b>Season 1 starts Friday, January 22</b><span>Team sign-ups close Sunday, January 17<i>See the schedule</i></span></span></a>
 
 <section class="center" id="about">
   <div class="wrap">
-    <h2>By players, <span class="red">for players</span></h2>
-    <p class="lead" style="margin-top:16px">BUNKERED is built by a three-person team that loves tournament paintball. The goal is simple: capture the speed, intensity and strategy of the real sport, and keep improving it with the people who play.</p>
+    <h2>Made by people who <span class="red">love paintball</span></h2>
+    <p class="lead" style="margin-top:16px">BUNKERED is built by a team of three. The goal is simple: capture the speed, intensity and strategy of the real sport, and keep improving it with the people who play.</p>
     <div class="stats">
       <div><b data-teams>21</b><span>Teams formed</span></div>
       <div><b data-ranked>51</b><span>Ranked players</span></div>
@@ -186,22 +179,8 @@
   </div>
 </footer>
 
-<button class="snowbtn" id="snowbtn" type="button" aria-pressed="true">Stop the snow</button>
 
 <script>
-// Rotating headline word
-(function () {
-  var words = ["lane", "point", "bunker", "buzzer"], el = document.getElementById("swap"), i = 0;
-  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var txt = words[0], del = false;
-  (function tick() {
-    var w = words[i];
-    if (!del) { txt = w.slice(0, txt.length + 1); if (txt === w) { del = true; el.textContent = txt; return setTimeout(tick, 1700); } }
-    else { txt = w.slice(0, txt.length - 1); if (!txt) { del = false; i = (i + 1) % words.length; } }
-    el.textContent = txt || "\u00a0";
-    setTimeout(tick, del ? 55 : 110);
-  })();
-})();
 
 // Live numbers from the game server. The page already holds a snapshot, so it still
 // reads correctly if the server cannot be reached (as in this local preview).
@@ -241,21 +220,6 @@
   }).catch(function () {});
 })();
 
-// Seasonal snow, matching the holiday event in the game. Off for reduced-motion users.
-(function () {
-  var c = document.getElementById("snow"), btn = document.getElementById("snowbtn");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { btn.remove(); c.remove(); return; }
-  var x = c.getContext("2d"), on = true, flakes = [], W, H;
-  function size() { W = c.width = innerWidth; H = c.height = innerHeight; }
-  size(); addEventListener("resize", size);
-  for (var i = 0; i < 70; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .6, s: Math.random() * .6 + .25, d: Math.random() * 6.28 });
-  (function draw() {
-    x.clearRect(0, 0, W, H);
-    if (on) { x.fillStyle = "rgba(255,255,255,.75)"; flakes.forEach(function (f) { f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .3; if (f.y > H) { f.y = -4; f.x = Math.random() * W; } x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.28); x.fill(); }); }
-    requestAnimationFrame(draw);
-  })();
-  btn.addEventListener("click", function () { on = !on; btn.textContent = on ? "Stop the snow" : "Let it snow"; btn.setAttribute("aria-pressed", on); });
-})();
 </script>
 </body>
 </html>
