@@ -43,7 +43,7 @@
     try { localStorage.setItem(key, mark); } catch (e) {}
     var d = document.createElement("dialog"), h = document.createElement("h3"), p = document.createElement("p"), l = document.createElement("label"), c = document.createElement("input"), r = document.createElement("div"), yes = document.createElement("button"), no = document.createElement("button"), on = false;
     d.className = "mtdialog"; r.className = "mtrow"; l.className = "ploffer"; yes.className = "btn small primary"; no.className = "btn small"; yes.type = no.type = "button"; c.type = "checkbox";
-    h.textContent = "Want to be on the ladder?"; p.textContent = "Turn on your public profile and people will see you as " + m.public_name + ", with your division rank, points, record and team. You can change what shows, or turn it off, at any time.";
+    h.textContent = "Want to be on the ladder?"; p.textContent = "Turn on your public profile and people will see you as " + m.public_name + ", with your division rank, points, record" + (window.BKCards ? ", team and calling card" : " and team") + ". You can change what shows, or turn it off, at any time.";
     yes.textContent = "Turn on public profile"; no.textContent = "Not now"; l.append(c, document.createTextNode("Do not show this again")); r.append(yes, no); d.append(h, p, l, r);
     h.id = "pl-offer"; d.setAttribute("aria-labelledby", "pl-offer");
     yes.onclick = function () { on = true; d.close(); }; no.onclick = function () { d.close(); };
@@ -53,7 +53,7 @@
 
   // Public profile: off until the player turns it on. The switches always show what the server has saved.
   function switches(m) {
-    var p = m.profile, wait = false, box = $("pl-switches"), list = [["public", "Public profile", "Anyone can see your name, division rank, points and best rank, on your profile and on the ladder."],
+    var p = m.profile, wait = false, box = $("pl-switches"), list = [["public", "Public profile", "Anyone can see your name, " + (window.BKCards ? "calling card, " : "") + "division rank, points and best rank, on your profile and on the ladder."],
       ["stats", "Show my record", "Wins, losses, matches and eliminations."], ["team", "Show my team", "Your team and your role on it."], ["time", "Show my time played", "Total hours."]];
     function draw() {
       box.textContent = "";
@@ -104,6 +104,7 @@
     if (m.play) row("pl-acct", "Play time counted since", day(m.play.since));
     row("pl-acct", "Signed in until", day(m.signed_in_until));
     if ($("pl-public") && m.profile) switches(m);
+    if (window.BKCards && $("pl-cards")) BKCards.collection(m.card, m.look);
     $("pl-wait").hidden = true; $("pl-body").hidden = false;
     // League staff get a link to the approvals page. Only a shortcut: the page itself is checked on the server.
     if ($("pl-staff")) fetch(API + "/web/staff", { credentials: "include", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (s) { $("pl-staff").hidden = !s.staff; }).catch(function () {});
