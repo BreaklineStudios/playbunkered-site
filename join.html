@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://api.playbunkered.com https://servers.breaklinegaming.com; connect-src https://api.playbunkered.com https://servers.breaklinegaming.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the season - BUNKERED</title>
+<meta name="description" content="Bring your team to the BUNKERED league season. 5v5, free to play and free to enter.">
+<link rel="icon" href="img/icon_small.png">
+<link rel="stylesheet" href="style.css?v=23">
+<style>
+.jn { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding-top: 56px; padding-bottom: 44px; }
+.jn h1 { font-size: clamp(42px, 5.6vw, 84px); } .jn .lead { margin: 18px 0 26px; } .jn .row { display: flex; gap: 12px; flex-wrap: wrap; }
+.jncard { padding: 24px; } .jntop { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 16px; } .jntop b { font-family: var(--head); font-size: 22px; } .jntop span { color: var(--mute); font-size: 14px; }
+.jnteams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.jnteams > * { min-height: 128px; border: 1px solid var(--line); background: #0b0e14; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px 8px; text-align: center; font-family: var(--head); font-size: 15px; line-height: 1.15; color: var(--ink); text-decoration: none; }
+.jnteams img { width: 56px; height: 56px; object-fit: contain; }
+.jnteams .open { border: 2px dashed var(--red-hi); background: rgba(227,22,27,.09); text-transform: uppercase; letter-spacing: .06em; } .jnteams .open i { font-style: normal; font-size: 34px; line-height: 1; color: var(--red-hi); } .jnteams .open:hover { background: rgba(227,22,27,.2); }
+.jnclock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; } .jnclock b { display: block; font-family: var(--head); font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; } .jnclock span { font-size: 13px; color: var(--mute); }
+.jnnote { margin: 14px 0 0; text-align: center; color: var(--mute); font-size: 14px; }
+.jndates { list-style: none; margin: 0; padding: 0; } .jndates li { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 15px 0; border-top: 1px solid var(--line); } .jndates b { font-family: var(--head); font-size: 17px; } .jndates span { color: #cfd3dc; }
+.jnneed { padding: 26px 28px; } .jnneed ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; } .jnneed li { padding-left: 30px; position: relative; color: #cfd3dc; } .jnneed li::before { content: "\2713"; position: absolute; left: 0; color: var(--red-hi); font-weight: 700; } .jnneed li b { color: #fff; }
+@media (max-width: 980px) { .jn { grid-template-columns: 1fr; gap: 30px; padding-top: 36px; padding-bottom: 30px; } }
+@media (max-width: 560px) { .jnteams { grid-template-columns: 1fr 1fr; } .jndates li { grid-template-columns: 1fr; gap: 3px; } .jncard, .jnneed { padding: 18px; } }
+</style>
+<!-- share -->
+<link rel="canonical" href="https://playbunkered.com/join.html">
+<meta property="og:url" content="https://playbunkered.com/join.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BUNKERED">
+<meta property="og:title" content="Bring your team">
+<meta property="og:description" content="Join the BUNKERED league season. 5v5, free to play and free to enter. Here is how to sign up.">
+<meta property="og:image" content="https://playbunkered.com/img/share/join.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A player aiming a marker, with the words Bring your team">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e3161b">
+<!-- /share -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BUNKERED home"><img src="img/title.png" alt="BUNKERED"></a>
+    <nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="news.html">News</a><a href="league.html" aria-current="page">League</a><a href="ladder.html">Ladder</a><a href="roadmap.html">Roadmap</a><a href="about.html">About</a></nav>
+    <div class="hdr-cta">
+      <a class="btn small signin" href="signin.html">Sign in</a>
+      <a class="btn small" href="https://discord.gg/wav4fdtU4m">Discord</a>
+      <a class="btn small primary" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a>
+    </div>
+  </div>
+</header>
+<script src="/header.js?v=2"></script>
+<main id="main">
+<nav class="subtabs" aria-label="League"><div class="wrap"><a href="league.html">Overview</a><a href="schedule.html">Schedule</a><a href="mymatches.html">My matches</a><a href="join.html" aria-current="page">Join</a></div></nav>
+<section style="padding:0"><div class="wrap jn">
+  <div>
+    <div class="eyebrow" id="jn-eye">Season 1 of the BUNKERED league</div>
+    <h1>Bring <span class="red">your team</span></h1>
+    <p class="lead" id="jn-lead">The first BUNKERED season starts Friday, January 22. It's 5v5, it's free to enter, and there's a spot for your team.</p>
+    <div class="row"><a class="btn primary" id="jn-go" href="mymatches.html">Sign up your team</a><a class="btn" href="https://discord.gg/wav4fdtU4m">Ask us on Discord</a></div>
+  </div>
+  <div class="card jncard">
+    <div class="jntop"><b id="jn-count">Season 1 sign-ups</b><span id="jn-need"></span></div>
+    <div class="jnteams" id="jn-teams"></div>
+    <div class="jnclock" id="jn-clock" hidden><div><b id="jn-d">0</b><span>days</span></div><div><b id="jn-h">0</b><span>hours</span></div><div><b id="jn-m">0</b><span>minutes</span></div></div>
+    <p class="jnnote" id="jn-note">Sign-ups close Sunday, January 17, at 9 PM Eastern.</p>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap split top">
+  <div>
+    <div class="eyebrow">How to join</div>
+    <h2>Three steps to <span class="red">get in</span></h2>
+    <ol class="steps" style="margin-top:22px">
+      <li><b>Start your team</b><span>Sign in with the Epic Games account you play with, then create your team on My team. You can do it in the game too.</span></li>
+      <li><b>Invite your players</b><span>Invite them by their BUNKERED name. Each player needs to have opened the game once and picked a name.</span></li>
+      <li><b>Sign up for the season</b><span id="jn-step">With five players on the roster, the team owner opens My matches and presses "Sign up team".</span></li>
+    </ol>
+    <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn small" href="myteam.html">Start a team</a><a class="btn small" href="index.html#play">Get the game</a></div>
+  </div>
+  <div class="card jnneed">
+    <div class="eyebrow">What you need</div>
+    <ul>
+      <li><b>Five players.</b> You can have up to ten, so you're covered when someone can't make it.</li>
+      <li><b>Windows PCs.</b> The game is free during the alpha, and it's free to enter the season.</li>
+      <li><b>An Epic Games account</b> for each player.</li>
+      <li><b>Players added a day early.</b> A player must be on your roster for 24 hours before a league match, or 7 days after leaving another team.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap split top">
+  <div>
+    <div class="eyebrow">How it works</div>
+    <h2>A real <span class="red">league season</span></h2>
+    <ol class="steps" style="margin-top:22px">
+      <li><b>Play every team</b><span>You play each of the other teams once, on the league server with a referee.</span></li>
+      <li><b>Can't make a match?</b><span>Your owner or captain can ask to move it, and talk with the other team in match chat.</span></li>
+      <li><b>Top four make the playoffs</b><span>Each playoff round is best of three.</span></li>
+    </ol>
+  </div>
+  <div id="jn-when">
+    <div class="eyebrow">Dates</div>
+    <ul class="jndates" id="jn-dates">
+      <li><b>Sun, January 17</b><span>Sign-ups close at 9 PM Eastern</span></li>
+      <li><b>Mon, January 18</b><span>Week 1 matches come out at 9 AM Eastern, then new ones every Monday</span></li>
+      <li><b>Wed, January 20</b><span>Week 1 fields are announced at 9 PM Eastern</span></li>
+      <li><b>Fri, January 22</b><span>First match night</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="tight"><div class="wrap cta2">
+  <div class="box hot"><h3 id="jn-endh">Ready to play?</h3><p id="jn-endp">Sign up now and your team shows on this page right away.</p><a class="btn primary" id="jn-end" href="mymatches.html">Sign up your team</a></div>
+  <div class="box"><h3>Don't have five yet?</h3><p>Come to the Discord. Look for players there, or find a team that needs you.</p><a class="btn" href="https://discord.gg/wav4fdtU4m">Join the Discord</a></div>
+</div></section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><img class="logo" src="img/title_plain.png" alt="BUNKERED"><p style="max-width:44ch;margin:0">Competitive paintball on PC, in open alpha. Made by Breakline Studios.</p></div>
+      <div><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="news.html">News</a></li><li><a href="league.html">League</a></li><li><a href="ladder.html">Ladder</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div><h4>Useful links</h4><ul><li><a href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a></li><li><a href="https://discord.gg/wav4fdtU4m">Discord</a></li><li><a href="https://gofund.me/b72b1cff3">GoFundMe</a></li><li><a href="mailto:support@breaklinegaming.com">Support</a></li><li><a href="press.html">Press</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="fine"><span>&copy; 2026 Breakline Studios. All rights reserved.</span><span>Other brand names belong to their owners.</span></div>
+  </div>
+</footer>
+<script src="join.js?v=1"></script>
+</body>
+</html>
