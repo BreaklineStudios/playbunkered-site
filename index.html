@@ -6,7 +6,7 @@
 <title>BUNKERED - Competitive Paintball</title>
 <meta name="description" content="BUNKERED is fast 5v5 competitive paintball on PC. The open alpha is live: download and play.">
 <link rel="icon" href="img/icon_small.png">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +20,7 @@
     <nav class="main" aria-label="Main">
       <a href="index.html" aria-current="page">Home</a>
       <a href="news.html">News</a>
-      <a href="league.html">League</a><a href="ladder.html">Ladder</a>
+      <a href="league.html">League</a><a href="schedule.html">Schedule</a><a href="ladder.html">Ladder</a>
       <a href="roadmap.html">Roadmap</a>
       <a href="about.html">About</a>
     </nav>
@@ -175,7 +175,7 @@
       </div>
       <div>
         <h4>Navigation</h4>
-        <ul><li><a href="index.html">Home</a></li><li><a href="news.html">News</a></li><li><a href="league.html">League</a></li><li><a href="ladder.html">Ladder</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="about.html">About</a></li></ul>
+        <ul><li><a href="index.html">Home</a></li><li><a href="news.html">News</a></li><li><a href="league.html">League</a></li><li><a href="schedule.html">Schedule</a></li><li><a href="ladder.html">Ladder</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="about.html">About</a></li></ul>
       </div>
       <div>
         <h4>Useful links</h4>
@@ -223,6 +223,7 @@
   }).catch(function () {});
   fetch(API + "/v1/league/ranks").then(function (r) { return r.json(); }).then(function (d) {
     var n = 0, k; for (k in (d.d || {})) if (/^D[1-5]$/.test(d.d[k] && d.d[k].rank)) n++;
+    if (typeof d.ranked === "number") n = d.ranked;
     if (n) setAll("[data-ranked]", n);
   }).catch(function () {});
   fetch(API + "/v1/league/standings").then(function (r) { return r.json(); }).then(function (d) {

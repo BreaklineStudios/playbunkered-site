@@ -104,6 +104,7 @@
     if (m.play) row("pl-acct", "Play time counted since", day(m.play.since));
     row("pl-acct", "Signed in until", day(m.signed_in_until));
     if ($("pl-public") && m.profile) switches(m);
+    if (window.BKMatches) BKMatches.load(API);
     if (window.BKCards && $("pl-cards")) BKCards.collection(m.card, m.look);
     $("pl-wait").hidden = true; $("pl-body").hidden = false;
     // League staff get a link to the approvals page. Only a shortcut: the page itself is checked on the server.

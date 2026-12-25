@@ -398,3 +398,8 @@ a.tlink:hover { color: var(--red-hi); }
 .plswitch input { appearance: none; width: 46px; height: 25px; flex: none; margin: 0; border-radius: 13px; background: var(--panel-2); border: 1px solid #596176; position: relative; cursor: pointer; } .plswitch input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 17px; height: 17px; border-radius: 50%; background: #8b93a7; } .plswitch input:checked { background: var(--red); border-color: var(--red); } .plswitch input:checked::after { left: 24px; background: #fff; } .plswitch input:disabled { opacity: .4; cursor: default; } .plswitch input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (max-width: 640px) { .ldtable .ldteam { display: none; } .ldtable th, .ldtable td { padding: 12px 10px; } }
 .ploffer { display: flex; gap: 10px; align-items: center; margin: 4px 0 18px; cursor: pointer; } .ploffer input { width: 18px; height: 18px; accent-color: var(--red); } .mtdialog button.btn.primary { background: var(--red); }
+
+/* seven menu items: the logo never shrinks; tighter spacing on narrow laptops */
+.brand { flex: none; }
+@media (max-width: 1260px) { .hdr-cta .btn:not(.primary):not(.signin) { display: none; } }
+@media (min-width: 981px) and (max-width: 1130px) { header.site .wrap { gap: 20px; } nav.main { gap: 17px; } nav.main a { font-size: 15px; letter-spacing: .06em; } }

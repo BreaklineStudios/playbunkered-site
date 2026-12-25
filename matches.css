@@ -1,0 +1,18 @@
+/* Match history on the dashboard (matches.js) */
+#pl-matches{margin-top:44px}
+.mhtwo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px;margin-top:16px;align-items:start}
+.mhlist{list-style:none;margin:0;padding:0}
+.mh{display:grid;grid-template-columns:92px minmax(0,1fr) auto auto;gap:18px;align-items:center;padding:14px 0 14px 14px;border-bottom:1px solid rgba(255,255,255,.08);border-left:3px solid #6b7280}
+.mh[hidden]{display:none}
+.mh.win{border-left-color:#39c46d}.mh.loss{border-left-color:#e02b2b}
+.mhres{font-weight:700;font-size:14px}.mh.win .mhres{color:#5fdc8e}.mh.loss .mhres{color:#ff7a7a}.mh.left .mhres{color:#b8bec8}
+.mh small,.mhfield small{display:block;color:#a9b0bb;font-size:13px}
+.mhmid b{display:block;overflow-wrap:anywhere}
+.mhscore{font-weight:800;font-size:22px;white-space:nowrap}
+.mhnums{display:flex;gap:16px;text-align:center}.mhnums>div{min-width:44px}
+#mh-more{margin-top:16px}
+.mhfield{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.mhfield>div:first-child{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}
+.mhfield .plbar{margin:0 0 6px}
+@media (max-width:900px){.mhtwo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.mh{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.mhres{grid-column:1}.mhscore{grid-column:2;grid-row:1}.mhmid{grid-column:1/-1}.mhnums{grid-column:1/-1;text-align:left}}
