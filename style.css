@@ -385,3 +385,9 @@ a.tlink:hover { color: var(--red-hi); }
 #mt-body button.btn, .mtdialog button.btn { cursor: pointer; color: var(--ink); background: transparent; } #mt-body button.btn.primary { background: var(--red); } #mt-body button.danger, .mtdialog button.danger { border-color: #7a2225; color: #ff9a9d; }
 .mtdialog { max-width: 440px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); padding: 28px; } .mtdialog::backdrop { background: rgba(0,0,0,.7); } .mtdialog h3 { font-size: 26px; margin: 0 0 12px; overflow-wrap: anywhere; }
 @media (max-width: 860px) { .mtgrid { grid-template-columns: 1fr; } }
+
+/* league approvals page */
+.adpics { display: flex; gap: 6px; } .adlogo { width: 92px; height: 92px; object-fit: contain; padding: 6px; border: 1px solid var(--line); } .adlogo.dark { background: #0c0e13; } .adlogo.light { background: #e9ebf0; }
+.adjersey { display: flex; gap: 22px; flex-wrap: wrap; padding: 18px 0; border-top: 1px solid var(--line); } .adjersey .grow { flex: 1 1 280px; min-width: 0; } .adjersey h3 { display: inline-block; font-size: 24px; margin: 0; } .adjersey p { margin: 8px 0; overflow-wrap: anywhere; } .adnotes { white-space: pre-wrap; } .admock { width: 280px; max-width: 100%; max-height: 320px; object-fit: contain; background: var(--panel-2); border: 1px solid var(--line); display: block; }
+#ad-body button.btn { cursor: pointer; color: var(--ink); background: transparent; } #ad-body button.btn.primary { background: var(--red); } #ad-body button.danger { border-color: #7a2225; color: #ff9a9d; } #ad-body .mtrow { margin-top: 14px; }
+#ad-body button.btn:disabled { opacity: .4; cursor: not-allowed; }

@@ -56,5 +56,7 @@
     if (m.play) row("pl-acct", "Play time counted since", day(m.play.since));
     row("pl-acct", "Signed in until", day(m.signed_in_until));
     $("pl-wait").hidden = true; $("pl-body").hidden = false;
+    // League staff get a link to the approvals page. Only a shortcut: the page itself is checked on the server.
+    if ($("pl-staff")) fetch(API + "/web/staff", { credentials: "include", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (s) { $("pl-staff").hidden = !s.staff; }).catch(function () {});
   }).catch(function () { note("Your dashboard could not be loaded. Please try again in a moment."); });
 })();

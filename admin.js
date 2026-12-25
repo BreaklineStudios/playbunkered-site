@@ -1,0 +1,64 @@
+/* League approvals. The game server decides who may open this and whether an answer still fits what is waiting. Text from players is only ever inserted as text. */
+(function () {
+  "use strict";
+  var API = "https://api.playbunkered.com", PIC = API + "/v1/teams/logo/", box = document.getElementById("ad-body"), msg = document.getElementById("ad-msg"), busy = false;
+  if (!box) return;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function add(p) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) p.append(arguments[i]); return p; }
+  function say(text, bad) { msg.textContent = text || ""; msg.className = "mtmsg" + (bad ? " bad" : ""); msg.hidden = !text; }
+  function button(text, cls, fn) { var b = el("button", "btn small " + (cls || ""), text); b.type = "button"; b.onclick = fn; return b; }
+  function pic(id, cls, alt) { var i = el("img", cls); i.alt = alt; i.src = PIC + id + ".png"; return i; }
+  // Approving needs the picture on screen: the button wakes up only once every copy of it has loaded.
+  function after(b, pics) {
+    var left = pics.length; b.disabled = left > 0; pics.forEach(function (p) {
+      p.addEventListener("load", function () { if (--left === 0) b.disabled = false; });
+      p.addEventListener("error", function () { p.replaceWith(el("span", "mttag", "Picture could not be loaded")); });
+    }); return b;
+  }
+  function read(r) { if (r.status === 401) { location.href = "signin.html"; throw 0; } return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); }
+  function load(note) {
+    return fetch(API + "/web/admin", { credentials: "include", cache: "no-store" }).then(read).then(function (x) {
+      if (!x.ok) { box.hidden = true; say(x.j.error || "This page could not be loaded.", true); return; } draw(x.j.approvals); if (note) say(note, true); else say(""); });
+  }
+  function answer(a, choice, done) {
+    if (busy) return; busy = true; say("Saving.");
+    var send = { team: a.team, kind: a.kind, seen: a.seen }; Object.keys(choice).forEach(function (k) { send[k] = choice[k]; });
+    fetch(API + "/web/admin/decide", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(send) }).then(read).then(function (x) {
+      busy = false; if (x.ok) { draw(x.j.approvals); say(done); return; }
+      if (x.status === 409) return load(x.j.error); say(x.j.error || "That did not work. Please try again.", true);
+    }).catch(function (e) { busy = false; if (e !== 0) say("We could not confirm that. Reload the page to check before trying again.", true); });
+  }
+  function sure(title, text, yes, fn) {
+    var d = el("dialog", "mtdialog"); add(d, el("h3", "", title), el("p", "", text), add(el("div", "mtrow"), button(yes, "danger", function () { d.close(); fn(); }), button("Cancel", "", function () { d.close(); })));
+    d.onclose = function () { d.remove(); }; document.body.append(d); d.showModal();
+  }
+  function swatch(hex) { var s = el("div", "tcol"), i = el("i"); if (/^[0-9A-Fa-f]{6}$/.test(hex)) i.style.background = "#" + hex; return add(s, i, el("span", "", "#" + hex)); }
+  function section(title, rows, empty, one) { var s = el("div", "card tbox"); add(s, el("div", "eyebrow", title + (rows.length ? " (" + rows.length + ")" : ""))); if (!rows.length) add(s, el("p", "tmute", empty)); rows.forEach(function (a) { add(s, one(a)); }); add(box, s); }
+  function draw(all) {
+    box.textContent = ""; box.hidden = false;
+    var of = function (k) { return all.filter(function (a) { return a.kind === k; }); }, open = of("jersey").filter(function (a) { return a.state !== "building"; }), building = of("jersey").filter(function (a) { return a.state === "building"; });
+    section("Team logos", of("logo"), "No logos are waiting.", function (a) {
+      var two = [pic(a.logo, "adlogo dark", a.name + " logo on dark"), pic(a.logo, "adlogo light", a.name + " logo on light")];
+      return add(el("div", "mtline"), add(el("div", "adpics"), two[0], two[1]), el("b", "grow", a.name),
+        after(button("Approve", "primary", function () { answer(a, { on: true }, a.name + "'s logo is approved."); }), two),
+        button("Decline", "danger", function () { sure("Decline this logo?", a.name + " keeps its current logo and can upload another. The declined file is deleted.", "Decline logo", function () { answer(a, { on: false }, a.name + "'s logo was declined."); }); }));
+    });
+    section("Team colours", of("colours"), "No colours are waiting.", function (a) {
+      return add(el("div", "mtline"), add(el("div", "tcols"), swatch(a.primary), swatch(a.secondary)), el("b", "grow", a.name),
+        button("Approve", "primary", function () { answer(a, { on: true }, a.name + "'s colours are approved."); }), button("Decline", "danger", function () { answer(a, { on: false }, a.name + "'s colours were declined."); }));
+    });
+    function jersey(a) {
+      var shot = a.image ? pic(a.image, "admock", a.name + " jersey mock-up") : null, w = el("div", "adjersey"), info = el("div", "grow"), acts = el("div", "mtrow"), waits = a.state === "needs_mockup";
+      add(info, add(el("h3", "", a.name), waits ? el("span", "mttag", "Waiting for a new mock-up") : null), a.time ? el("p", "tmute", "Sent " + new Date(a.time * 1000).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })) : null, el("p", "", "Colours: " + (a.colours || "not given")), a.notes ? el("p", "adnotes", a.notes) : null);
+      if (a.link) { var l = el("a", "", a.link); l.href = a.link; l.target = "_blank"; l.rel = "noopener noreferrer nofollow"; var host = ""; try { host = new URL(a.link).hostname; } catch (e) {} add(info, add(el("p", "adlink", "Player's link, goes to "), el("b", "", host || "an unknown site"), document.createTextNode(": "), l)); }
+      if (a.state !== "building") add(acts, after(button(waits ? "Accept anyway" : "Accept", "primary", function () { answer(a, { on: true }, a.name + "'s jersey is accepted. It now shows as being built."); }), shot ? [shot] : []));
+      if (!waits) add(acts, button("Ask for a new mock-up", "", function () { answer(a, { ask: "mockup" }, a.name + " was asked for a new mock-up."); }));
+      if (a.state !== "building") add(acts, button("Decline", "danger", function () { sure("Decline this jersey request?", a.name + " can apply again. The mock-up is deleted.", "Decline request", function () { answer(a, { on: false }, a.name + "'s jersey request was declined."); }); }));
+      if (a.image) { var big = el("a"); big.href = PIC + a.image + ".png"; big.target = "_blank"; big.rel = "noopener"; add(w, add(big, shot)); }
+      return add(w, add(info, acts));
+    }
+    section("Jersey requests", open, "No jersey requests are waiting.", jersey);
+    if (building.length) section("Jerseys being built", building, "", jersey);
+  }
+  load().catch(function (e) { if (e !== 0) say("This page could not be loaded. Please try again in a moment.", true); });
+})();
