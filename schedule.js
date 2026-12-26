@@ -23,6 +23,7 @@
     var c = el("div", "scmatch"), r = m.result, mid = el("div", "scmid"), foot = el("div", "scfoot"), won = r ? r.winner : "";
     if (r && !won) mid.append(el("b", "", "Forfeit"), el("small", "", "Both teams")); else if (r) mid.append(el("b", "", r.score[0] + " - " + r.score[1]), el("small", "", r.forfeit ? "Forfeit" : "Final")); else mid.append(el("b", "", clock(m.time)), el("small", "", short(m.time)));
     foot.textContent = m.map ? (FIELDS[m.map] || m.map) : r ? "" : "Field announced " + short(m.announce_at);
+    var k = window.BKMatchKey ? window.BKMatchKey(m) : ""; if (k) { var a = el("a", "", "Match page"); a.href = "match.html?m=" + k; if (foot.textContent) foot.append(" \u00b7 "); foot.append(a); }
     c.append(team(m.home, r && won !== "home" ? "lost" : ""), mid, team(m.away, "right" + (r && won !== "away" ? " lost" : "")), foot); return c;
   }
   function days(box, list) {
