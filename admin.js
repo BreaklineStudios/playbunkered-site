@@ -78,5 +78,19 @@
       add(s, add(line, add(el("div", "grow"), el("b", "", c.home + " vs " + c.away), el("div", "tmute", c.messages + (c.messages === 1 ? " message" : " messages") + ", last " + when(c.last))), b));
     }); add(chats, s);
   }).catch(function () {});
+  // Visitors: daily totals only. The server keeps nothing about who visited.
+  var visits = document.getElementById("ad-visits"), FROM = { direct: "Typed in or unknown", discord: "Discord", search: "Search engines", steam: "Steam", video: "YouTube and Twitch", social: "Social media", gofundme: "GoFundMe", other: "Other websites" };
+  function table(title, heads, rows) {
+    var w = el("div", "advis"), t = el("table", "ldtable"), h = el("tr"), b = el("tbody"); heads.forEach(function (x, i) { add(h, el("th", i ? "ldpoints" : "", x)); });
+    rows.forEach(function (r) { var tr = el("tr"); r.forEach(function (x, i) { add(tr, el("td", i ? "ldpoints" : "", x)); }); add(b, tr); }); return add(w, el("h3", "", title), add(t, add(el("thead"), h), b));
+  }
+  if (visits) fetch(API + "/web/admin/visits", { credentials: "include", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j) return; var s = el("div", "card tbox"), sum = function (k, list) { return list.reduce(function (n, d) { return n + d[k]; }, 0); }, num = function (n) { return n.toLocaleString("en-US"); }, week = j.days.slice(-7);
+    add(s, el("div", "eyebrow", "Website visitors"), el("p", "", "Last 7 days: " + num(sum("visits", week)) + " visits, " + num(sum("views", week)) + " pages opened. Last 30 days: " + num(sum("visits", j.days)) + " visits, " + num(sum("views", j.days)) + " pages opened."),
+      el("p", "tmute", "A visit is someone arriving from outside the site, so one person can count more than once. Browsers that ask not to be tracked aren't counted."));
+    if (j.since) add(s, add(el("div", "adtables"), table("Last 10 days", ["Day", "Visits", "Pages opened"], j.days.slice(-10).reverse().map(function (d) { return [new Date(d.day + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }), num(d.visits), num(d.views)]; })),
+      add(el("div"), table("Pages, last 30 days", ["Page", "Opened"], j.pages.slice(0, 12).map(function (p) { return [p.name, num(p.n)]; })), table("Where visits came from, last 30 days", ["From", "Visits"], j.from.map(function (p) { return [FROM[p.name] || p.name, num(p.n)]; })))));
+    add(visits, s);
+  }).catch(function () {});
   load().catch(function (e) { if (e !== 0) say("This page could not be loaded. Please try again in a moment.", true); });
 })();

@@ -2,6 +2,18 @@
    It is a label, not a permission: the server still checks every request. */
 (function () {
   "use strict";
+  // Visitor totals: tells our own server that a page was opened and which kind of place the visit came from. No cookie, no ID, nothing stored in the browser.
+  // COUNT turns true on the day the server has /web/seen and the privacy policy says so.
+  var COUNT = true;
+  (function () {
+    var page = location.pathname.replace(/^\/|(\.html)?$/g, "") || "home", host = "", from = "direct", nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (!COUNT || location.hostname !== "playbunkered.com" || navigator.globalPrivacyControl || navigator.doNotTrack === "1" || !/^[a-z0-9-]{1,60}$/.test(page) || page === "admin") return;
+    if (page === "index") page = "home"; if (/^Page not found/i.test(document.title)) page = "not-found";
+    try { host = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch (e) {}
+    if (/(^|\.)playbunkered\.com$/.test(host) || /(^|\.)epicgames\.com$/.test(host) || (nav && nav.type !== "navigate")) from = "";   // moving around the site, signing in, or reloading is not a new visit
+    else if (host) from = /(^|\.)discord(app)?\.com$/.test(host) ? "discord" : /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com|ecosia\.org)$/.test(host) ? "search" : /(^|\.)steam(powered|community)\.com$/.test(host) ? "steam" : /(^|\.)(youtube\.com|youtu\.be|twitch\.tv)$/.test(host) ? "video" : /(^|\.)(t\.co|x\.com|twitter\.com|facebook\.com|instagram\.com|reddit\.com|tiktok\.com|threads\.net)$/.test(host) ? "social" : /(^|\.)gofund(me\.com|\.me)$/.test(host) ? "gofundme" : "other";
+    try { fetch("https://api.playbunkered.com/web/seen/" + page + "/" + from, { method: "POST", credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {}
+  })();
   var b = document.querySelector("header.site .btn.signin"), until = 0;
   try { until = Number(localStorage.getItem("bk_signed_in_until")) || 0; } catch (e) {}
   if (!b || until * 1000 <= Date.now()) return;
