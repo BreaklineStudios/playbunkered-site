@@ -23,7 +23,15 @@
     if (/(^|\.)playbunkered\.com$/.test(host) || /(^|\.)epicgames\.com$/.test(host) || (nav && nav.type !== "navigate")) from = "";   // moving around the site, signing in, or reloading is not a new visit
     else if (PLACES.indexOf(tag) >= 0) from = tag;
     else if (host) { from = "other"; for (var k in SITES) if (SITES[k].test(host)) from = k; }
-    try { fetch("https://api.playbunkered.com/web/seen/" + page + "/" + from, { method: "POST", credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {}
+    function tell(what) { try { fetch("https://api.playbunkered.com/web/" + what, { method: "POST", credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {} }
+    tell("seen/" + page + "/" + from);
+    // Clicks on Download, once per page opening, with the place the visit came from. That place is not stored: our own links pass it to the next page in the address, which takes it out again.
+    var place = from || (PLACES.concat("search", "other", "social").indexOf(tag) >= 0 ? tag : "direct"), got = false;
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]"), u; if (!a) return; try { u = new URL(a.href); } catch (x) { return; }
+      if (/\/Breakline-Client-Setup\.exe$/.test(u.pathname)) { if (!got) { got = true; tell("got/" + place); } }
+      else if (place !== "direct" && u.origin === location.origin && u.pathname !== location.pathname && !a.hasAttribute("download") && !u.searchParams.has("from")) { u.searchParams.set("from", place); a.href = u.href; }
+    }, true);
   })();
   // BKSay("Link copied"): read out by screen readers, not shown on the page.
   var live = document.createElement("div"); live.className = "sr"; live.setAttribute("role", "status"); (document.querySelector("header.site") || document.body).append(live);
