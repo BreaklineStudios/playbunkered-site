@@ -79,7 +79,7 @@
     }); add(chats, s);
   }).catch(function () {});
   // Visitors: daily totals only. The server keeps nothing about who visited.
-  var visits = document.getElementById("ad-visits"), FROM = { direct: "Typed in or unknown", discord: "Discord", search: "Search engines", steam: "Steam", video: "YouTube and Twitch", social: "Social media", gofundme: "GoFundMe", other: "Other websites" };
+  var visits = document.getElementById("ad-visits"), FROM = { direct: "Typed in or unknown", discord: "Discord", search: "Search engines", steam: "Steam", video: "YouTube and Twitch, mixed", social: "Social media, mixed", reddit: "Reddit", tiktok: "TikTok", youtube: "YouTube", twitch: "Twitch", instagram: "Instagram", facebook: "Facebook", x: "X", email: "Email", gofundme: "GoFundMe", other: "Other websites" };
   function table(title, heads, rows) {
     var w = el("div", "advis"), t = el("table", "ldtable"), h = el("tr"), b = el("tbody"); heads.forEach(function (x, i) { add(h, el("th", i ? "ldpoints" : "", x)); });
     rows.forEach(function (r) { var tr = el("tr"); r.forEach(function (x, i) { add(tr, el("td", i ? "ldpoints" : "", x)); }); add(b, tr); }); return add(w, el("h3", "", title), add(t, add(el("thead"), h), b));
@@ -90,6 +90,12 @@
       el("p", "tmute", "A visit is someone arriving from outside the site, so one person can count more than once. Browsers that ask not to be tracked aren't counted."));
     if (j.since) add(s, add(el("div", "adtables"), table("Last 10 days", ["Day", "Visits", "Pages opened"], j.days.slice(-10).reverse().map(function (d) { return [new Date(d.day + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }), num(d.visits), num(d.views)]; })),
       add(el("div"), table("Pages, last 30 days", ["Page", "Opened"], j.pages.slice(0, 12).map(function (p) { return [p.name, num(p.n)]; })), table("Where visits came from, last 30 days", ["From", "Visits"], j.from.map(function (p) { return [FROM[p.name] || p.name, num(p.n)]; })))));
+    // Our own visits stay out: opening this page as staff stops counting this browser, until someone turns it back on here.
+    var note = el("p", "tmute"), flip = button("", "", function () { try { localStorage.setItem("bk_nocount", localStorage.getItem("bk_nocount") === "1" ? "0" : "1"); } catch (e) {} own(); });
+    function own() { var off = false; try { if (localStorage.getItem("bk_nocount") === null) localStorage.setItem("bk_nocount", "1"); off = localStorage.getItem("bk_nocount") === "1"; } catch (e) {}
+      note.textContent = off ? "Your visits in this browser are not counted. For another browser or phone, open playbunkered.com/?from=me on it once." : "Your visits in this browser are counted."; flip.textContent = off ? "Count this browser" : "Don't count this browser"; }
+    own(); add(s, note, flip,
+      el("p", "tmute", "Links for your posts: add ?from= and the place, such as playbunkered.com/?from=reddit. Places: reddit, discord, tiktok, youtube, twitch, instagram, facebook, x, steam, gofundme, email."));
     add(visits, s);
   }).catch(function () {});
   load().catch(function (e) { if (e !== 0) say("This page could not be loaded. Please try again in a moment.", true); });

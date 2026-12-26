@@ -2,16 +2,27 @@
    It is a label, not a permission: the server still checks every request. */
 (function () {
   "use strict";
-  // Visitor totals: tells our own server that a page was opened and which kind of place the visit came from. No cookie, no ID, nothing stored in the browser.
+  // Visitor totals: tells our own server that a page was opened and which kind of place the visit came from. No cookie and no ID.
+  // Links we post carry the place, as in playbunkered.com/?from=reddit. ?from=me, or opening the admin page as staff, stops this browser being counted ("bk_nocount").
   // COUNT turns true on the day the server has /web/seen and the privacy policy says so.
   var COUNT = true;
+  var PLACES = ["discord", "reddit", "tiktok", "youtube", "twitch", "instagram", "facebook", "x", "steam", "gofundme", "email"], SITES = { discord: /(^|\.)discord(app)?\.com$/, search: /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com|ecosia\.org)$/, steam: /(^|\.)steam(powered|community)\.com$/,
+    youtube: /(^|\.)(youtube\.com|youtu\.be)$/, twitch: /(^|\.)twitch\.tv$/, reddit: /(^|\.)(reddit\.com|redd\.it)$|^com\.reddit\./, tiktok: /(^|\.)tiktok\.com$/, instagram: /(^|\.)instagram\.com$/, facebook: /(^|\.)(facebook\.com|fb\.me)$/, x: /(^|\.)(t\.co|x\.com|twitter\.com)$/, social: /(^|\.)threads\.(net|com)$/, gofundme: /(^|\.)gofund(me\.com|\.me)$/ };
   (function () {
+    var tag = "", mine = false;
+    try {   // read the place, then take it out of the address so a copied link does not carry it on
+      var here = new URL(location.href); tag = (here.searchParams.get("from") || "").toLowerCase();
+      if (tag) { here.searchParams.delete("from"); history.replaceState(history.state, "", here.pathname + here.search + here.hash); }
+      if (tag === "me") localStorage.setItem("bk_nocount", "1");
+      mine = localStorage.getItem("bk_nocount") === "1";
+    } catch (e) {}
     var page = location.pathname.replace(/^\/|(\.html)?$/g, "") || "home", host = "", from = "direct", nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-    if (!COUNT || location.hostname !== "playbunkered.com" || navigator.globalPrivacyControl || navigator.doNotTrack === "1" || !/^[a-z0-9-]{1,60}$/.test(page) || page === "admin") return;
+    if (!COUNT || mine || navigator.webdriver || location.hostname !== "playbunkered.com" || navigator.globalPrivacyControl || navigator.doNotTrack === "1" || !/^[a-z0-9-]{1,60}$/.test(page) || page === "admin") return;
     if (page === "index") page = "home"; if (/^Page not found/i.test(document.title)) page = "not-found";
     try { host = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch (e) {}
     if (/(^|\.)playbunkered\.com$/.test(host) || /(^|\.)epicgames\.com$/.test(host) || (nav && nav.type !== "navigate")) from = "";   // moving around the site, signing in, or reloading is not a new visit
-    else if (host) from = /(^|\.)discord(app)?\.com$/.test(host) ? "discord" : /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com|ecosia\.org)$/.test(host) ? "search" : /(^|\.)steam(powered|community)\.com$/.test(host) ? "steam" : /(^|\.)(youtube\.com|youtu\.be|twitch\.tv)$/.test(host) ? "video" : /(^|\.)(t\.co|x\.com|twitter\.com|facebook\.com|instagram\.com|reddit\.com|tiktok\.com|threads\.net)$/.test(host) ? "social" : /(^|\.)gofund(me\.com|\.me)$/.test(host) ? "gofundme" : "other";
+    else if (PLACES.indexOf(tag) >= 0) from = tag;
+    else if (host) { from = "other"; for (var k in SITES) if (SITES[k].test(host)) from = k; }
     try { fetch("https://api.playbunkered.com/web/seen/" + page + "/" + from, { method: "POST", credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {}
   })();
   // BKSay("Link copied"): read out by screen readers, not shown on the page.
