@@ -37,7 +37,7 @@
   }
   function save(m, d) { var u = URL.createObjectURL(new Blob([file(m, d)], { type: "text/calendar;charset=utf-8" })), a = el("a"); a.href = u; a.download = "bunkered-" + want + ".ics"; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 10000); }
   function google(m, d) { var w = words(m, d); return "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: w.title, dates: stamp(m.time) + "/" + stamp(m.time + 3600), details: w.text }); }
-  function copy(b) { function say(t) { b.textContent = t; setTimeout(function () { b.textContent = "Copy match link"; }, 1800); } if (!navigator.clipboard) { say("Copy it from the address bar"); return; } navigator.clipboard.writeText(link).then(function () { say("Link copied"); }, function () { say("Copy it from the address bar"); }); }
+  function copy(b) { function say(t) { b.textContent = t; if (window.BKSay) BKSay(t); setTimeout(function () { b.textContent = "Copy match link"; }, 1800); } if (!navigator.clipboard) { say("Copy it from the address bar"); return; } navigator.clipboard.writeText(link).then(function () { say("Link copied"); }, function () { say("Copy it from the address bar"); }); }
   function button(text, cls, act) { var b = el("button", "btn" + cls, text); b.type = "button"; b.onclick = function () { act(b); }; return b; }
   function go(text, href) { var a = el("a", "btn", text); a.href = href; return a; }
   function row(a, name, b) { var r = el("div", "mt-row"); r.append(el("b", "", a), el("span", "", name), el("b", "", b)); return r; }

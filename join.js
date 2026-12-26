@@ -39,6 +39,7 @@
     });
     if (open) for (var k = 0; k < Math.max(1, su.needed); k++) { var o = el("a", "open"); o.href = "mymatches.html"; o.append(el("i", "", "+"), el("span", "", "Your team")); box.append(o); }
   }
-  function load() { return fetch(API + "/web/schedule", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { skew = d.now - Date.now() / 1000; data = d; draw(); }).catch(function () { if (!data && Date.now() / 1000 > CLOSE) { shut(); $("jn-lead").textContent = "Start your team now so you're ready to play."; $("jn-count").textContent = "The league"; $("jn-note").textContent = "Follow the matches and results on the Schedule page."; } }).then(function () { document.querySelector(".jncard").classList.remove("wait"); }); }
+  var told = false; function tell() { if (told) return; told = true; if (window.BKSay) BKSay($("jn-count").textContent + ($("jn-need").textContent ? ". " + $("jn-need").textContent : "") + ". " + $("jn-note").textContent); }
+  function load() { return fetch(API + "/web/schedule", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { skew = d.now - Date.now() / 1000; data = d; draw(); tell(); }).catch(function () { if (!data && Date.now() / 1000 > CLOSE) { shut(); $("jn-lead").textContent = "Start your team now so you're ready to play."; $("jn-count").textContent = "The league"; $("jn-note").textContent = "Follow the matches and results on the Schedule page."; } }).then(function () { document.querySelector(".jncard").classList.remove("wait"); }); }
   load(); setInterval(function () { if (data) draw(); }, 30000); setInterval(function () { if (!document.hidden) load(); }, 600000);
 })();

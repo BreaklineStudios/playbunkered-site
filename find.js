@@ -31,7 +31,7 @@
     add(c, el("div", "eyebrow", title), set, l); c.read = function () { return { positions: boxes.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }), note: n.value }; }; return c;
   }
   function mine(d) {
-    if (!d.signed_in) return add(el("div", "card tbox ftsign"), add(el("div", "grow"), el("h3", "", "Looking for a team, or for players?"), el("p", "tmute", "Sign in with the Epic Games account you play with to add yourself, post for your team, or answer a team.")), (function () { var a = el("a", "btn primary", "Sign in"); a.href = "signin.html"; return a; })());
+    if (!d.signed_in) return add(el("div", "card tbox ftsign"), add(el("div", "grow"), el("h2", "fth", "Looking for a team, or for players?"), el("p", "tmute", "Sign in with the Epic Games account you play with to add yourself, post for your team, or answer a team.")), (function () { var a = el("a", "btn primary", "Sign in"); a.href = "signin.html"; return a; })());
     var y = d.you, t = y.team, c, row = el("div", "mtrow");
     if (!t) {
       c = form("Your listing", "What do you play?", y.positions, y.note, "For example: weeknights after 8 PM Eastern");

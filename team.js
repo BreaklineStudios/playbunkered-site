@@ -75,7 +75,7 @@
   }).catch(function () { fail("Team", "The league server could not be reached. Please try again in a moment."); });
   var share = $("tm-share");
   if (share) share.addEventListener("click", function () {
-    var done = function () { share.textContent = "Link copied"; setTimeout(function () { share.textContent = "Copy team link"; }, 1800); };
+    var done = function () { share.textContent = "Link copied"; if (window.BKSay) BKSay("Link copied"); setTimeout(function () { share.textContent = "Copy team link"; }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () {}); 
   });
 })();

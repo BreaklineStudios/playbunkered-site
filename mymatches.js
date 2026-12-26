@@ -147,6 +147,7 @@
   function paint(v) {
     box.textContent = ""; box.hidden = false; var t = v.team;
     if (!t) { add(box, add(card("My matches", "You need a team to play in the season."), link("Start or join a team", "myteam.html", "primary"))); return; }
+    var own = document.getElementById("mm-h"); if (own) own.remove();   // the team name is the heading now
     add(box, add(el("div", "plhero"), badge(t, true), add(el("div", "grow"), el("div", "eyebrow", v.season_name || "The league"), el("h1", "", t.name)), link("Manage team", "myteam.html")));
     if (v.signups) { add(box, signup(v)); return; }
     if (!v.matches.length) { add(box, card("Season", v.state === "none" ? "No season is open right now." : v.in_season === false ? "Your team is not in this season." : v.next_release ? "Your first match isn't out yet. Each week comes out Monday at 9 AM Eastern. The next one is " + when(v.next_release) + " your time." : "You have no matches yet.")); return; }

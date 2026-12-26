@@ -4,8 +4,12 @@
   var box = document.getElementById("roll"), list = box && box.firstChild, i = 0, words = ["point", "bunker", "buzzer", "lane"];
   if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   words.forEach(function (w) { var s = document.createElement("span"); s.textContent = w; s.setAttribute("aria-hidden", "true"); list.appendChild(s); });
+  // A small button beside "Open alpha on PC" stops and starts the word.
+  var still = false, stop = document.createElement("button"), eye = box.closest(".hero").querySelector(".tagline");
+  function face() { stop.setAttribute("aria-label", still ? "Start the moving headline" : "Stop the moving headline"); stop.title = still ? "Start" : "Stop"; stop.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="' + (still ? "M2 1l9 5-9 5z" : "M2 1h3v10H2zM7 1h3v10H7z") + '"/></svg>'; }
+  stop.type = "button"; stop.className = "rollstop"; stop.onclick = function () { still = !still; face(); }; face(); if (eye) eye.append(stop);
   setInterval(function () {
-    if (document.hidden) return;
+    if (document.hidden || still) return;
     if (i === words.length) { list.style.transition = "none"; list.style.transform = "none"; list.offsetHeight; list.style.transition = ""; i = 0; }   // the last word is the first one again
     i++; list.style.transform = "translateY(" + (-100 * i / (words.length + 1)) + "%)";
   }, 2400);

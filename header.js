@@ -14,6 +14,9 @@
     else if (host) from = /(^|\.)discord(app)?\.com$/.test(host) ? "discord" : /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com|ecosia\.org)$/.test(host) ? "search" : /(^|\.)steam(powered|community)\.com$/.test(host) ? "steam" : /(^|\.)(youtube\.com|youtu\.be|twitch\.tv)$/.test(host) ? "video" : /(^|\.)(t\.co|x\.com|twitter\.com|facebook\.com|instagram\.com|reddit\.com|tiktok\.com|threads\.net)$/.test(host) ? "social" : /(^|\.)gofund(me\.com|\.me)$/.test(host) ? "gofundme" : "other";
     try { fetch("https://api.playbunkered.com/web/seen/" + page + "/" + from, { method: "POST", credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {}
   })();
+  // BKSay("Link copied"): read out by screen readers, not shown on the page.
+  var live = document.createElement("div"); live.className = "sr"; live.setAttribute("role", "status"); (document.querySelector("header.site") || document.body).append(live);
+  window.BKSay = function (t) { live.textContent = ""; setTimeout(function () { live.textContent = t; }, 80); };
   var b = document.querySelector("header.site .btn.signin"), until = 0;
   try { until = Number(localStorage.getItem("bk_signed_in_until")) || 0; } catch (e) {}
   if (!b || until * 1000 <= Date.now()) return;
@@ -42,8 +45,9 @@
   function show(v) {
     if ("friends" in v) { friends.hidden = v.friends === null; count(friends, v.friends || 0, "Friends and messages"); }
     notes = v.notes; bell.hidden = !notes; if (!notes) { close(); return; }
-    count(bell, notes.unread, "Notifications"); var same = JSON.stringify(notes); if (same === last) return; last = same; panel.textContent = "";
+    count(bell, notes.unread, "Notifications"); var same = JSON.stringify(notes); if (same === last) return; last = same; var had = panel.contains(document.activeElement); panel.textContent = "";
     var top = el("div", "hdr-top"), all = el("button", "", "Mark all as read"); all.type = "button"; all.onclick = function () { read({ all: true }); bell.focus(); }; top.append(el("b", "", "Notifications")); if (notes.unread) top.append(all); panel.append(top);
+    if (had) panel.focus({ preventScroll: true });
     if (!notes.items.length) panel.append(el("p", "hdr-none", "Nothing new. Team invites, match changes and results show up here."));
     notes.items.forEach(function (r) {
       var i = el(r.page ? "a" : r.read ? "div" : "button", "hdr-note" + (r.read ? "" : " new")); if (r.page) i.href = "/" + r.page + ".html"; else if (!r.read) i.type = "button";
@@ -56,8 +60,10 @@
   function load() {
     return fetch(API + "/web/bell", { credentials: "include", cache: "no-store" }).then(function (r) { if (r.status === 401 || r.status === 404) { clearInterval(timer); show({ friends: null, notes: null }); return null; } return r.ok ? r.json() : null; }).then(function (v) { if (v) show(v); }).catch(function () {});
   }
+  panel.tabIndex = -1; panel.setAttribute("role", "region"); panel.setAttribute("aria-label", "Notifications"); panel.style.outline = "none";
+  panel.addEventListener("focusout", function (e) { if (e.relatedTarget && !panel.contains(e.relatedTarget) && !bell.contains(e.relatedTarget)) close(); });   // moving on with the Tab key closes it
   function close() { panel.hidden = true; bell.setAttribute("aria-expanded", "false"); }
-  bell.onclick = function () { var open = panel.hidden; panel.hidden = !open; bell.setAttribute("aria-expanded", String(open)); if (open) load(); };
+  bell.onclick = function () { var open = panel.hidden; panel.hidden = !open; bell.setAttribute("aria-expanded", String(open)); if (open) { panel.focus({ preventScroll: true }); load(); } };
   document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target) && !bell.contains(e.target) && document.contains(e.target)) close(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { close(); bell.focus(); } });
   document.addEventListener("bk-friends", function (e) { count(friends, e.detail, "Friends and messages"); });   // friends.js: read on this page

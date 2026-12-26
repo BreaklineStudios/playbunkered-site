@@ -1,5 +1,5 @@
 /* friends.html; the message bubbles come from schedule.css */
-#fr-body button.btn{cursor:pointer;color:var(--ink);background:transparent}#fr-body button.btn.primary{background:var(--red)}#fr-body button.btn.mini{padding:2px 6px;border:0;font-size:12px;letter-spacing:.04em;color:#a9b0bb;text-decoration:underline;clip-path:none}
+#fr-body button.btn{cursor:pointer;color:var(--ink);background:transparent}#fr-body button.btn.primary{background:var(--red);color:#fff}#fr-body button.btn.mini{padding:2px 6px;border:0;font-size:12px;letter-spacing:.04em;color:#a9b0bb;text-decoration:underline;clip-path:none}
 .frgrid{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:22px;align-items:start}
 .frside{min-width:0}.frside .eyebrow{margin:22px 0 8px}.frfind{display:flex;gap:10px}.frfind input{flex:1;min-width:0;font:inherit;color:var(--ink);background:#0c0e13;border:1px solid var(--line);padding:10px 12px}
 .frrow{display:flex;gap:10px;align-items:center;width:100%;min-width:0;padding:12px;margin-bottom:8px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:inherit;text-align:left}
