@@ -9,7 +9,9 @@
   function button(text, cls, fn) { var b = el("button", "btn small" + (cls ? " " + cls : ""), text); b.type = "button"; b.onclick = fn; return b; }
   function slug(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
   function ago(t) { var d = Math.floor((Date.now() / 1000 - t) / 86400); return d < 1 ? "Today" : d === 1 ? "Yesterday" : d + " days ago"; }
-  function logo(id) { var i = el("img", "mtlogo"); i.alt = ""; i.src = /^[0-9a-f]{16}$/.test(id) ? API + "/v1/teams/logo/" + id + ".png" : "img/icon_small.png"; i.onerror = function () { i.onerror = null; i.src = "img/icon_small.png"; }; return i; }
+  // The hourly job keeps a small copy of each team logo here; until it has one, the full logo comes from the game server.
+  function logoTo(i, id) { var to = /^[0-9a-f]{16}$/.test(id || "") ? ["img/teams/" + id + ".webp", API + "/v1/teams/logo/" + id + ".png", "img/icon_small.png"] : ["img/icon_small.png"]; i.onerror = function () { if (to.length) i.src = to.shift(); }; i.src = to.shift(); }
+  function logo(id) { var i = el("img", "mtlogo"); i.alt = ""; logoTo(i, id); return i; }
   function tags(list) { var w = el("div", "fttags"); POS.forEach(function (p) { if (list.indexOf(p[0]) >= 0) add(w, el("span", "", p[1])); }); return w; }
 
   function post(path, data, done) {

@@ -1,5 +1,7 @@
 /* League page: live teams and division ranks */
 (function () {
+  // The hourly job keeps a small copy of each team logo here; until it has one, the full logo comes from the game server.
+  function logoTo(i, id) { var to = /^[0-9a-f]{16}$/.test(id || "") ? ["img/teams/" + id + ".webp", "https://servers.breaklinegaming.com/v1/teams/logo/" + id + ".png", "img/icon_small.png"] : ["img/icon_small.png"]; i.onerror = function () { if (to.length) i.src = to.shift(); }; i.src = to.shift(); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function set(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
   function load() {
@@ -15,9 +17,8 @@
         var n = (t.roster || []).length, tr = el("tr"), td = el("td");
         players += n; if (n >= size) full++;
         // the team's own logo, or the BUNKERED mark when it has none (user 12/24)
-        var im = el("img", "tlogo"), fallback = "img/icon_small.png"; im.alt = ""; im.width = 30; im.height = 30; im.loading = "lazy";
-        im.onerror = function () { if (this.getAttribute("src") !== fallback) this.src = fallback; };
-        im.src = /^[0-9a-f]{16}$/.test(t.logo || "") ? "https://servers.breaklinegaming.com/v1/teams/logo/" + t.logo + ".png" : fallback;
+        var im = el("img", "tlogo"); im.alt = ""; im.width = 30; im.height = 30; im.loading = "lazy";
+        logoTo(im, t.logo);
         var a = el("a", "tlink"); a.href = "team.html?t=" + t.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
         a.appendChild(im); a.appendChild(document.createTextNode(t.name)); td.appendChild(a);
         var st = el("td"); st.appendChild(n >= size ? el("span", "ok", "Full roster") : el("span", "dim", "Recruiting"));

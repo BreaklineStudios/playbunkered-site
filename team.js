@@ -9,6 +9,8 @@
   // Each known team has its own page, team-<name>.html, so its link shows its own picture. The old address moves over to it.
   var own = /\/team-([a-z0-9-]+?)(\.html)?$/.exec(location.pathname), want = own ? own[1] : slug(new URLSearchParams(location.search).get("t")), list = document.querySelector('meta[name="team-pages"]');
   if (!own && want && list && list.content.split(" ").indexOf(want) >= 0) try { history.replaceState(null, "", "team-" + want + ".html"); } catch (e) {}
+  // The hourly job keeps a small copy of each team logo here; until it has one, the full logo comes from the game server.
+  function logoTo(i, id) { var to = /^[0-9a-f]{16}$/.test(id || "") ? ["img/teams/" + id + ".webp", API + "/v1/teams/logo/" + id + ".png", "img/icon_small.png"] : ["img/icon_small.png"]; i.onerror = function () { if (to.length) i.src = to.shift(); }; i.src = to.shift(); }
   function fail(title, text) { set("tm-name", title); set("tm-sub", text); $("tm-body").hidden = true; $("tm-miss").hidden = false; }
   if (!want) { fail("Teams", "Pick a team from the league table."); return; }
   Promise.all([
@@ -30,8 +32,7 @@
     document.title = t.name + " - BUNKERED";
     set("tm-name", t.name); set("tm-tag", "[" + tag + "]");
     set("tm-sub", (t.rank ? t.rank + " team" : "League team") + " \u00b7 " + (d.season_name || "BUNKERED league"));
-    var logo = $("tm-logo"); logo.onerror = function () { if (this.getAttribute("src") !== ICON) this.src = ICON; };
-    logo.src = /^[0-9a-f]{16}$/.test(t.logo || "") ? API + "/v1/teams/logo/" + t.logo + ".png" : ICON;
+    var logo = $("tm-logo"); logoTo(logo, t.logo);
     if (p) { $("tm-hero").style.setProperty("--tp", p); } if (s2) { $("tm-hero").style.setProperty("--ts", s2); }
     set("tm-players", n + " / " + MAX);
     set("tm-status", n >= MAX ? "Full roster" : "Recruiting"); $("tm-status").className = n >= MAX ? "ok" : "";

@@ -12,6 +12,7 @@
 .jn { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding-top: 56px; padding-bottom: 44px; }
 .jn h1 { font-size: clamp(42px, 5.6vw, 84px); } .jn .lead { margin: 18px 0 26px; } .jn .row { display: flex; gap: 12px; flex-wrap: wrap; }
 .jncard { padding: 24px; } .jntop { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 16px; } .jntop b { font-family: var(--head); font-size: 22px; } .jntop span { color: var(--mute); font-size: 14px; }
+.jncard.wait { min-height: 502px; }   /* room for six teams and the countdown until the server answers */
 .jnteams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .jnteams > * { min-height: 128px; border: 1px solid var(--line); background: #0b0e14; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px 8px; text-align: center; font-family: var(--head); font-size: 15px; line-height: 1.15; color: var(--ink); text-decoration: none; }
 .jnteams img { width: 56px; height: 56px; object-fit: contain; }
@@ -52,7 +53,7 @@
   </div>
 </header>
 <script src="/header.js?v=2"></script>
-<main id="main">
+<main id="main" style="min-height:100vh">
 <nav class="subtabs six" aria-label="League"><div class="wrap"><a href="league.html">Overview</a><a href="schedule.html">Schedule</a><a href="mymatches.html">My matches</a><a href="find.html">Find a team</a><a href="rules.html">Rules</a><a href="join.html" aria-current="page">Join</a></div></nav>
 <section style="padding:0"><div class="wrap jn">
   <div>
@@ -61,7 +62,7 @@
     <p class="lead" id="jn-lead">The first BUNKERED season starts Friday, January 22. It's 5v5, it's free to enter, and there's a spot for your team.</p>
     <div class="row"><a class="btn primary" id="jn-go" href="mymatches.html">Sign up your team</a><a class="btn" href="https://discord.gg/wav4fdtU4m">Ask us on Discord</a></div>
   </div>
-  <div class="card jncard">
+  <div class="card jncard wait">
     <div class="jntop"><b id="jn-count">Season 1 sign-ups</b><span id="jn-need"></span></div>
     <div class="jnteams" id="jn-teams"></div>
     <div class="jnclock" id="jn-clock" hidden><div><b id="jn-d">0</b><span>days</span></div><div><b id="jn-h">0</b><span>hours</span></div><div><b id="jn-m">0</b><span>minutes</span></div></div>
@@ -127,6 +128,6 @@
     <div class="fine"><span>&copy; 2026 Breakline Studios. All rights reserved.</span><span>Other brand names belong to their owners.</span></div>
   </div>
 </footer>
-<script src="join.js?v=1"></script>
+<script src="join.js?v=2"></script>
 </body>
 </html>

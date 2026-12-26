@@ -14,9 +14,11 @@
   if (!own && want && has) try { history.replaceState(null, "", "match-" + want + ".html"); } catch (e) {}
   var link = SITE + (own || has ? "match-" + want + ".html" : "match.html?m=" + want);
   function fail(title, text) { $("mt-title").textContent = title; $("mt-sub").textContent = text; $("mt-body").hidden = true; $("mt-miss").hidden = false; }
+  // The hourly job keeps a small copy of each team logo here; until it has one, the full logo comes from the game server.
+  function logoTo(i, id) { var to = /^[0-9a-f]{16}$/.test(id || "") ? ["img/teams/" + id + ".webp", LOGO + id + ".png", "img/icon_small.png"] : ["img/icon_small.png"]; i.onerror = function () { if (to.length) i.src = to.shift(); }; i.src = to.shift(); }
   function side(t, lost) {
     var a = el("a", "mt-t" + (lost ? " lost" : "")), i = el("img"); a.href = "team.html?t=" + encodeURIComponent(slug(t.name)); i.alt = ""; i.width = i.height = 170;
-    i.src = /^[0-9a-f]{16}$/.test(t.logo || "") ? LOGO + t.logo + ".png" : "img/icon_small.png"; i.onerror = function () { i.onerror = null; i.src = "img/icon_small.png"; }; a.append(i, el("b", "", t.name)); return a;
+    logoTo(i, t.logo); a.append(i, el("b", "", t.name)); return a;
   }
   function stage(m) { return m.stage === "regular" ? "Week " + (m.week + 1) : (STAGE[m.stage] || "Playoffs") + (m.stage === "tiebreak" ? "" : ", game " + m.game); }
   function wait(s) {

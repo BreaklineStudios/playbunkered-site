@@ -17,6 +17,8 @@
     $("jn-step").textContent = "When sign-ups open again, the team owner opens My matches and presses \"Sign up team\". You need five players on the roster."; $("jn-endh").textContent = "Get ready for the next one"; $("jn-endp").textContent = "Start your team and fill your roster now.";
     $("jn-end").textContent = "Start a team"; $("jn-end").href = "myteam.html";
   }
+  // The hourly job keeps a small copy of each team logo here; until it has one, the full logo comes from the game server.
+  function logoTo(i, id) { var to = /^[0-9a-f]{16}$/.test(id || "") ? ["img/teams/" + id + ".webp", API + "/v1/teams/logo/" + id + ".png", "img/icon_small.png"] : ["img/icon_small.png"]; i.onerror = function () { if (to.length) i.src = to.shift(); }; i.src = to.shift(); }
   function draw() {
     var d = data, now = Date.now() / 1000 + skew, su = d.signups, next = (d.countdown || []).filter(function (c) { return c.what === "signups_close"; })[0], open = su && !su.closed && next && next.at > now;
     var teams = su ? su.teams : (d.table || []).map(function (r) { return r.team || r; }).filter(function (t) { return t && t.name; }), n = teams.length, box = $("jn-teams"), first = next ? next.at + 119 * 3600 : 0, maps = ((d.countdown || []).filter(function (c) { return c.what === "maps"; })[0] || { at: next ? next.at + 72 * 3600 : 0 }).at, name = /inaugural/i.test(d.season_name) ? "The first BUNKERED season" : d.season_name || "The next season";
@@ -33,10 +35,10 @@
     box.textContent = "";
     teams.forEach(function (t) {
       var c = el("a"), i = el("img"); c.href = "team.html?t=" + t.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); i.alt = "";
-      i.onerror = function () { i.onerror = null; i.src = "img/icon_small.png"; }; i.src = /^[0-9a-f]{16}$/.test(t.logo || "") ? API + "/v1/teams/logo/" + t.logo + ".png" : "img/icon_small.png"; c.append(i, el("span", "", t.name)); box.append(c);
+      logoTo(i, t.logo); c.append(i, el("span", "", t.name)); box.append(c);
     });
     if (open) for (var k = 0; k < Math.max(1, su.needed); k++) { var o = el("a", "open"); o.href = "mymatches.html"; o.append(el("i", "", "+"), el("span", "", "Your team")); box.append(o); }
   }
-  function load() { return fetch(API + "/web/schedule", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { skew = d.now - Date.now() / 1000; data = d; draw(); }).catch(function () { if (!data && Date.now() / 1000 > CLOSE) { shut(); $("jn-lead").textContent = "Start your team now so you're ready to play."; $("jn-count").textContent = "The league"; $("jn-note").textContent = "Follow the matches and results on the Schedule page."; } }); }
+  function load() { return fetch(API + "/web/schedule", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { skew = d.now - Date.now() / 1000; data = d; draw(); }).catch(function () { if (!data && Date.now() / 1000 > CLOSE) { shut(); $("jn-lead").textContent = "Start your team now so you're ready to play."; $("jn-count").textContent = "The league"; $("jn-note").textContent = "Follow the matches and results on the Schedule page."; } }).then(function () { document.querySelector(".jncard").classList.remove("wait"); }); }
   load(); setInterval(function () { if (data) draw(); }, 30000); setInterval(function () { if (!document.hidden) load(); }, 600000);
 })();

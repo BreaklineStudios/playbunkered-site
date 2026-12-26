@@ -11,7 +11,9 @@
   function link(text, href, cls) { var a = el("a", "btn small" + (cls ? " " + cls : ""), text); a.href = href; return a; }
   function clock(t) { return new Date(t * 1000).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
   function card(title, note) { return add(el("div", "card tbox"), el("div", "eyebrow", title), note ? el("p", "tmute", note) : null); }
-  function badge(t, size) { var i = el("img", size ? "mtlogo" : "tlogo"); i.alt = ""; if (!size) i.width = i.height = 30; i.src = /^[0-9a-f]{16}$/.test(t.logo || "") ? LOGO + t.logo + ".png" : "img/icon_small.png"; i.onerror = function () { i.onerror = null; i.src = "img/icon_small.png"; }; return i; }
+  // The hourly job keeps a small copy of each team logo here; until it has one, the full logo comes from the game server.
+  function logoTo(i, id) { var to = /^[0-9a-f]{16}$/.test(id || "") ? ["img/teams/" + id + ".webp", LOGO + id + ".png", "img/icon_small.png"] : ["img/icon_small.png"]; i.onerror = function () { if (to.length) i.src = to.shift(); }; i.src = to.shift(); }
+  function badge(t, size) { var i = el("img", size ? "mtlogo" : "tlogo"); i.alt = ""; if (!size) i.width = i.height = 30; logoTo(i, t.logo); return i; }
   function when(t) { return new Date(t * 1000).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
   function day(t) { return new Date(t * 1000).toLocaleString("en-US", { month: "short", day: "numeric" }); }
   function zone() { var p = new Intl.DateTimeFormat("en-US", { timeZoneName: "long" }).formatToParts(new Date()).filter(function (x) { return x.type === "timeZoneName"; })[0]; return p ? p.value : "your local time"; }

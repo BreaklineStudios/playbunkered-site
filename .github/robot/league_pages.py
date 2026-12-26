@@ -1,10 +1,10 @@
 """Makes one page and one link picture per league team and per league match, from the public league lists. Runs every hour on GitHub (see league-pages.yml) and can be run by hand:
     python league_pages.py FOLDER          FOLDER is the website; its team.html and match.html are the templates
-It holds no passwords, reads only public addresses, and writes only team-*.html, match-*.html, their pictures, and the list of known pages inside team.html and match.html.
+It holds no passwords, reads only public addresses, and writes only team-*.html, match-*.html, their pictures, small copies of the team logos, and the list of known pages inside team.html and match.html.
 The pages always show live numbers; only the preview (title, words, picture) is made here. Nothing changed in the league means nothing changes here. No player names."""
 import datetime, glob, hashlib, html, io, json, os, re, sys, urllib.request
 SITE, TEAMS, MATCHES, LOGO = "https://playbunkered.com", "https://servers.breaklinegaming.com/v1/league/standings", "https://api.playbunkered.com/web/schedule", "https://servers.breaklinegaming.com/v1/teams/logo/%s.png"
-MAY = re.compile(r"(team|match)(-[a-z0-9-]+)?\.html|img/share/(team|match)-[a-z0-9-]+\.jpg"); STAGE = {"semi1": "Semi-final 1", "semi2": "Semi-final 2", "final": "The final", "tiebreak": "Tiebreak"}
+MAY = re.compile(r"(team|match)(-[a-z0-9-]+)?\.html|img/share/(team|match)-[a-z0-9-]+\.jpg|img/teams/[0-9a-f]{16}\.webp"); STAGE = {"semi1": "Semi-final 1", "semi2": "Semi-final 2", "final": "The final", "tiebreak": "Tiebreak"}
 BLOCK = re.compile(r"<!-- share -->.*?<!-- /share -->\n", re.S); MOST_GONE = 5
 
 
@@ -121,10 +121,24 @@ def matches(s, data):
         looks = [stage(m), m["time"], r and [r["winner"], r["score"], r["forfeit"]]] + [[t["name"], t.get("logo"), t.get("colours")] for t in (m["home"], m["away"])]
         out.setdefault(k, (title, title, words, f"The logos of {h} and {a}", f"{title}, {stage(m)} of the BUNKERED league.", looks, lambda m=m: match_picture(s, m), title))
     return out
+def logos(s, data):
+    """Small copies of the team logos for the web pages. A logo that cannot be read is skipped: the pages then use the full one from the game server."""
+    from PIL import Image
+    want = {t["logo"] for t in data["all_teams"] if isinstance(t.get("logo"), str) and re.fullmatch("[0-9a-f]{16}", t["logo"])}; os.makedirs(s.art("img/teams"), exist_ok=True)
+    for i in sorted(want):
+        n = f"img/teams/{i}.webp"
+        if os.path.exists(s.path(n)): continue
+        try:
+            im = Image.open(io.BytesIO(get(LOGO % i, 600_000))); im.load(); im = im.convert("RGBA"); im.thumbnail((240, 240), 3); b = io.BytesIO(); im.save(b, "WEBP", quality=85, method=6)
+        except (Exception, SystemExit) as e: print("Logo skipped:", i, type(e).__name__); continue
+        with open(s.path(n), "wb") as f: f.write(b.getvalue())
+        s.changed.append(n)
+    for p in sorted(glob.glob(os.path.join(s.d, "img", "teams", "*.webp"))):
+        if os.path.basename(p)[:-5] not in want: s.drop("img/teams/" + os.path.basename(p))
 def main(folder, team_data=None, match_data=None):
-    s = Site(folder); t = teams(s, team_data or json.loads(get(TEAMS))); d = match_data or json.loads(get(MATCHES)); m = matches(s, d)
+    s = Site(folder); team_data = team_data or json.loads(get(TEAMS)); t = teams(s, team_data); d = match_data or json.loads(get(MATCHES)); m = matches(s, d)
     if not isinstance(d["matches"], list): raise SystemExit("The schedule is not readable, so nothing was changed.")
-    make(s, "team", t)
+    make(s, "team", t); logos(s, team_data)
     if m: make(s, "match", m)   # between seasons the old match pages stay
     print(len(t), "teams,", len(m), "matches.", "Changed: " + ", ".join(s.changed) if s.changed else "Nothing changed."); return s.changed
 if __name__ == "__main__": main(sys.argv[1] if len(sys.argv) > 1 else ".")
