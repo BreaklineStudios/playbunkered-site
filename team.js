@@ -6,7 +6,9 @@
   function set(id, v) { var e = $(id); if (e) e.textContent = v; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function hex(v) { return /^[0-9a-fA-F]{6}$/.test(v || "") ? "#" + v : ""; }
-  var want = slug(new URLSearchParams(location.search).get("t"));
+  // Each known team has its own page, team-<name>.html, so its link shows its own picture. The old address moves over to it.
+  var own = /\/team-([a-z0-9-]+?)(\.html)?$/.exec(location.pathname), want = own ? own[1] : slug(new URLSearchParams(location.search).get("t")), list = document.querySelector('meta[name="team-pages"]');
+  if (!own && want && list && list.content.split(" ").indexOf(want) >= 0) try { history.replaceState(null, "", "team-" + want + ".html"); } catch (e) {}
   function fail(title, text) { set("tm-name", title); set("tm-sub", text); $("tm-body").hidden = true; $("tm-miss").hidden = false; }
   if (!want) { fail("Teams", "Pick a team from the league table."); return; }
   Promise.all([

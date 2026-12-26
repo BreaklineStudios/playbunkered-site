@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://api.playbunkered.com https://servers.breaklinegaming.com; connect-src https://api.playbunkered.com https://servers.breaklinegaming.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4mb reckoninh - BUNKERED</title>
+<meta name="description" content="4mb reckoninh in the BUNKERED league.">
+<link rel="icon" href="img/icon_small.png">
+<link rel="stylesheet" href="style.css?v=23">
+<meta name="team-pages" content="4mb-reckoninh air-assault-factory breakline-studios chiefs eclipz fear featherstone-flamingos invaders rogue-patriots saints sandlot-kids saynts southside-notorious the-duks the-goonies tres-leches-boyz upstate-havoc velocity visual wolf33 wraiths">
+<!-- share -->
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BUNKERED">
+<meta property="og:title" content="4mb reckoninh">
+<meta property="og:description" content="4mb reckoninh in the BUNKERED league. See the roster size, division ranks and league record.">
+<meta property="og:image" content="https://playbunkered.com/img/share/team-4mb-reckoninh.jpg?v=549066a9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 4mb reckoninh logo and name">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e3161b">
+<!-- /share -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BUNKERED home"><img src="img/title_small.webp" alt="BUNKERED"></a>
+    <nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="news.html">News</a><a href="league.html" aria-current="page">League</a><a href="ladder.html">Ladder</a><a href="roadmap.html">Roadmap</a><a href="about.html">About</a></nav>
+    <div class="hdr-cta">
+      <a class="btn small signin" href="signin.html">Sign in</a>
+      <a class="btn small" href="https://discord.gg/wav4fdtU4m">Discord</a>
+      <a class="btn small primary" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a>
+    </div>
+  </div>
+</header>
+<script src="/header.js?v=2"></script>
+<main id="main">
+<section class="thero" id="tm-hero">
+  <div class="wrap">
+    <div class="tlogo-big"><img id="tm-logo" src="img/icon_small.png" alt=""></div>
+    <div class="grow">
+      <div class="eyebrow">Team</div>
+      <h1><span id="tm-name">4mb reckoninh</span> <small id="tm-tag"></small></h1>
+      <p class="lead" id="tm-sub" style="margin:0">Reading the league server.</p>
+    </div>
+    <div class="acts"><button class="btn small" id="tm-share" type="button">Copy team link</button><a class="btn small primary" href="league.html">All teams</a></div>
+  </div>
+</section>
+
+<section style="padding-top:26px" id="tm-miss" hidden>
+  <div class="wrap"><div class="card" style="padding:28px"><p style="margin:0 0 18px">Head back to the league table to pick a team.</p><a class="btn primary" href="league.html">The league</a></div></div>
+</section>
+
+<div id="tm-body" hidden>
+<section style="padding-top:26px">
+  <div class="wrap">
+    <div class="rm-stats four eq">
+      <div><span>Players</span><b id="tm-players">0 / 10</b></div>
+      <div><span>Status</span><b class="sm" id="tm-status">Recruiting</b></div>
+      <div><span>League record</span><b id="tm-record">0 - 0</b></div>
+      <div><span>Open spots</span><b id="tm-open">0</b></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap split top">
+    <div>
+      <div class="card tbox">
+        <div class="eyebrow">Roster</div>
+        <div class="tslots" id="tm-slots"></div>
+        <p id="tm-roles" style="margin:14px 0 0"></p>
+        <p class="tiny">A full roster is 10 players. Player names are not shown on this page.</p>
+      </div>
+      <div class="card tbox">
+        <div class="eyebrow">League</div>
+        <p style="margin:0 0 4px"><b class="tbig" id="tm-pos">#1</b> <span class="tmute" id="tm-of"></span></p>
+        <p class="tmute" id="tm-recnote" style="margin:0 0 14px"></p>
+        <ul class="tres" id="tm-recent"></ul>
+      </div>
+    </div>
+    <div>
+      <div class="card ranks">
+        <div class="top"><span>Division ranks on this roster</span></div>
+        <ul id="tm-ranks"></ul>
+        <p class="tiny" id="tm-unranked" style="padding:0 20px 16px;margin:0"></p>
+      </div>
+      <div class="card tbox" style="margin-top:22px">
+        <div class="eyebrow">Team colours</div>
+        <div class="tcols" id="tm-colours"></div>
+      </div>
+      <div class="card tbox">
+        <div class="eyebrow">Want to play for them?</div>
+        <p style="margin:0 0 16px">Teams are joined inside the game. Download BUNKERED, open the Team page, and ask to join or get an invite from the owner.</p>
+        <a class="btn primary" href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download and play</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><img class="logo" src="img/title_plain_small.webp" alt="BUNKERED"><p style="max-width:44ch;margin:0">Competitive paintball on PC, in open alpha. Made by Breakline Studios.</p></div>
+      <div><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="news.html">News</a></li><li><a href="league.html">League</a></li><li><a href="ladder.html">Ladder</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div><h4>Useful links</h4><ul><li><a href="https://github.com/BreaklineStudios/Breakline-Client-Releases/releases/latest/download/Breakline-Client-Setup.exe">Download</a></li><li><a href="play.html">How to play</a></li><li><a href="patchnotes.html">Patch notes</a></li><li><a href="https://discord.gg/wav4fdtU4m">Discord</a></li><li><a href="https://gofund.me/b72b1cff3">GoFundMe</a></li><li><a href="support.html">Support</a></li><li><a href="press.html">Press</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="fine"><span>&copy; 2026 Breakline Studios. All rights reserved.</span><span>Other brand names belong to their owners.</span></div>
+  </div>
+</footer>
+<script src="team.js?v=2"></script>
+</body>
+</html>
