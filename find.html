@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="schedule.css?v=5">
 <meta name="robots" content="noindex">
 <style>
+.fthow { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 34px; align-items: stretch; } .fthow .tbox { margin: 0; } .fthow ol { margin: 0 0 14px; padding-left: 20px; } .fthow li { margin: 0 0 10px; color: #cfd3dc; }
 .ftcols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 34px; align-items: start; } .fth { font-size: 26px; margin: 0 0 14px; }
 .ftrow { padding: 18px 20px; margin-bottom: 12px; } .fttop { display: flex; align-items: center; gap: 14px; } .fttop .grow { flex: 1; min-width: 0; } .ftname { display: block; font: 700 20px var(--head); color: #fff; overflow-wrap: anywhere; }
 .ftrank { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--line); background: #07080c; font: 700 18px var(--head); }
@@ -18,7 +19,7 @@
 .ftpos { border: 0; margin: 14px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; } .ftpos legend { padding: 0; margin-bottom: 10px; color: #cfd3dc; } .ftpos label { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); padding: 9px 14px; cursor: pointer; } .ftpos input, .ftweb input { width: 18px; height: 18px; accent-color: #e3161b; flex: none; }
 .ftweb { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 18px; cursor: pointer; } .ftweb input { margin-top: 3px; } .ftasks { margin-top: 26px; } .ftsign { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; } .ftsign h3 { margin: 0 0 6px; } .ftsign p { margin: 0; } .ftsign .grow { flex: 1; min-width: 240px; }
 #ft-body .mtfield input { width: 100%; } #ft-body .mtfield { margin-bottom: 18px; }
-@media (max-width: 860px) { .ftcols { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .ftcols, .fthow { grid-template-columns: 1fr; } }
 </style>
 <!-- share -->
 <meta property="og:type" content="website">
@@ -59,6 +60,18 @@
 <section style="padding-top:10px"><div class="wrap">
 <p id="ft-msg" class="mtmsg" role="status">Loading the list.</p><noscript><p>This page needs JavaScript.</p></noscript>
 <div id="ft-body" hidden></div>
+<div class="fthow">
+  <div class="card tbox"><div class="eyebrow">Looking for a team?</div><ol>
+    <li>Sign in with the Epic Games account you play with. You can't be on a team already.</li>
+    <li>Pick your positions, tick "Show me on this website too", and press "Add me to the list".</li>
+    <li>Press "I'm interested" on any team you like. When a team invites you, accept it on <a href="myteam.html">My team</a> or in the game.</li>
+  </ol><p class="tiny">You can also list yourself in the game, on the League page under Free Agents. To show up on this website, you still need to tick the box here.</p></div>
+  <div class="card tbox"><div class="eyebrow">Looking for players?</div><ol>
+    <li>Sign in as the team's owner or captain.</li>
+    <li>Pick the positions you need and press "Post for my team". It stays up for 30 days.</li>
+    <li>Press "Invite" next to a player. Anyone interested in your team shows up here too.</li>
+  </ol><p class="tiny">Don't have a team yet? <a href="myteam.html">Start one on My team</a>.</p></div>
+</div>
 </div></section>
 </main>
 <footer class="site">
@@ -71,6 +84,6 @@
     <div class="fine"><span>&copy; 2026 Breakline Studios. All rights reserved.</span><span>Other brand names belong to their owners.</span></div>
   </div>
 </footer>
-<script src="find.js?v=1"></script>
+<script src="find.js?v=2"></script>
 </body>
 </html>

@@ -38,12 +38,12 @@
       if (y.listed) add(row, button("Take me off", "", function () { var v = c.read(); change("player", { on: false, positions: v.positions, note: y.note }, "You're off the list, here and in the game."); }));
       return add(c, row, el("p", "tiny", y.listed ? "Teams can see you now. You come off the list by yourself when you join a team." : "This is the same free agent list as the League page in the game."));
     }
-    if (!t.lead) return add(el("div", "card tbox"), el("div", "eyebrow", "Your team"), el("p", "", "You're on " + t.name + ". Your team's owner or captain can post here to find more players."));
+    if (!t.lead) return add(el("div", "card tbox"), el("div", "eyebrow", "Your team"), el("p", "", "You're on " + t.name + ", so you can't list yourself as looking for a team. Your team's owner or captain can post here to find more players."));
     if (t.full) return add(el("div", "card tbox"), el("div", "eyebrow", t.name), el("p", "", "Your roster is full, so your team isn't listed."));
     c = form(t.name + (t.looking ? " is looking for players" : ""), "Who do you need?", t.positions, t.note, "For example: we practice Tuesdays and Thursdays");
     add(row, button(t.looking ? "Save changes" : "Post for my team", "primary", function () { var v = c.read(); if (!v.positions.length) { say("Pick at least one position.", true); return; } change("team", { on: true, positions: v.positions, note: v.note }, "Your team is on the list for 30 days."); }));
     if (t.looking) add(row, button("Take it down", "", function () { change("team", { on: false }, "Your team is off the list."); }));
-    add(c, row); if (!t.looking) return c;
+    add(c, row, el("p", "tiny", "You see this form because you run " + t.name + ". Players without a team see a form to list themselves instead.")); if (!t.looking) return c;
     add(c, el("div", "eyebrow ftasks", "Players interested in your team")); if (!t.asks.length) add(c, el("p", "tmute", "Nobody yet. Players show up here when they press \"I'm interested\"."));
     t.asks.forEach(function (a) { add(c, add(el("div", "mtline"), add(el("div", "grow"), el("b", "", a.name), el("div", "tmute", ago(a.time))), invite(a.name), button("Dismiss", "", function () { change("dismiss", { player: a.id }, a.name + " was removed from your list."); }))); });
     return c;
@@ -61,7 +61,7 @@
       add(c, add(el("div", "fttop"), logo(t.logo), add(el("div", "grow"), a, el("span", "tmute", t.open + (t.open === 1 ? " open spot" : " open spots") + ", posted " + ago(t.time).toLowerCase())),
         free ? button(t.asked ? "Cancel interest" : "I'm interested", t.asked ? "" : "primary", function () { change("ask", { team: t.id, on: !t.asked }, t.asked ? t.name + " no longer sees you as interested." : t.name + " can now see your name and invite you."); }) : null), tags(t.positions), t.note ? el("p", "ftnote", t.note) : null); return c;
     });
-    var left = column("Players looking", players, "No players are listed here yet."); if (d.more) add(left, el("p", "tiny", d.more + (d.more === 1 ? " more player is" : " more players are") + " listed on the League page in the game."));
+    var left = column("Players looking", players, "No players are listed here yet. Players without a team can sign in and add themselves."); if (d.more) add(left, el("p", "tiny", d.more + (d.more === 1 ? " more player is" : " more players are") + " listed on the League page in the game."));
     add(box, mine(d), add(el("div", "ftcols"), column("Teams looking", teams, "No teams are listed yet. Is yours short a player? Post it here."), left)); box.hidden = false;
   }
   fetch(API + "/web/find", { credentials: "include", cache: "no-store" }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); }).then(function (j) { draw(j); say(""); })
