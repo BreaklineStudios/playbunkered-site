@@ -34,7 +34,7 @@
   function read(r) { if (r.status === 401) { location.href = "signin.html"; throw 0; } return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); }
   function load(note) {
     return fetch(API + "/web/admin", { credentials: "include", cache: "no-store" }).then(read).then(function (x) {
-      if (!x.ok) { box.hidden = true; bar.hidden = true; [].forEach.call(document.querySelectorAll("[role=tabpanel]"), function (p) { p.hidden = true; }); say(x.j.error || "This page could not be loaded.", true); return; } bar.hidden = false; draw(x.j.approvals); if (first) { first = false; if (x.j.owner) staff(); traffic(30); fromHash(); if (window.BKAdmin.start) window.BKAdmin.start(); } if (note) say(note, true); else say(""); });
+      if (!x.ok) { box.hidden = true; bar.hidden = true; [].forEach.call(document.querySelectorAll("[role=tabpanel]"), function (p) { p.hidden = true; }); say(x.j.error || "This page could not be loaded.", true); return; } bar.hidden = false; draw(x.j.approvals); if (first) { first = false; if (x.j.owner) staff(); traffic(30); fromHash(); window.BKAdmin.ready = true; if (window.BKAdmin.start) window.BKAdmin.start(); } if (note) say(note, true); else say(""); });
   }
   function answer(a, choice, done) {
     if (busy) return; busy = true; say("Saving.");

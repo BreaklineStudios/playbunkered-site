@@ -128,6 +128,10 @@
   }
 
   function draw(j) { state = j; ["website", "news", "system"].concat(j.owner ? "players" : []).forEach(function (n) { K.tab(n).hidden = false; }); website(j); news(j); players(j); trail(j); }
-  function load() { return get("/web/admin/site").then(function (x) { if (x.ok) { draw(x.j); K.again(); } }).catch(function () {}); }
+  function load() {   // a refused or lost answer must never just hide the tabs: say so and try again
+    var again = function (why) { if (state) return; say((why || "Some tabs could not be loaded.") + " Trying again in 20 seconds.", true); setTimeout(function () { load().then(function () { if (state) say(""); }); }, 20000); };
+    return get("/web/admin/site").then(function (x) { if (x.ok) { draw(x.j); K.again(); } else if (x.status !== 403 && x.status !== 404) again(x.j.error); }, function () { again(); });
+  }
   K.start = function () { load().then(loadReports).then(function () { K.again(); return system(); }); setInterval(function () { if (!document.hidden && !document.querySelector("#ad-reports input:focus") && ![].some.call(document.querySelectorAll("#ad-reports input"), function (i) { return i.value; })) loadReports(); if (parts && !document.hidden && !document.querySelector("dialog[open]") && !K.tab("players").hidden && K.tab("players").getAttribute("aria-selected") === "true") fetchPlayers(false, true); }, 60000); };
+  if (K.ready) K.start();   // admin.js got its answer before this file arrived
 })();
