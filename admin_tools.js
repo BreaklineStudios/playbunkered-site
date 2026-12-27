@@ -64,18 +64,37 @@
   }
 
   // ---- Players (owner)
+  var ask = { n: "", show: "all", sort: "seen" }, opened = {}, turn = 0, typing = 0, parts = null;
+  var SHOW = [["all", "All"], ["online", "Online now"], ["week", "Played this week"], ["new", "New this week"], ["web", "Signed in on the website"], ["limited", "Blocked or hidden"]];
+  function long(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + " h " + m + " min" : m + " min"; }
+  function ago(t) { var s = Date.now() / 1000 - t, n = function (x, w) { x = Math.floor(x); return x + " " + w + (x === 1 ? "" : "s") + " ago"; }; return !t ? "Not seen in the game yet" : "Last seen " + (s < 3600 ? n(Math.max(1, s / 60), "minute") : s < 86400 ? n(s / 3600, "hour") : s < 30 * 86400 ? n(s / 86400, "day") : new Date(t * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })); }
   function players(j) {
-    if (!j.owner) return; var t = box("players"), had = t.querySelector("input"), q = input(had && had.value, 64, "Player name"), f = el("form", "ap-in"), go = el("button", "btn small primary", "Search"), c = card("Find a player", "Search by the name they use in the game."), out = el("div"); t.textContent = ""; q.setAttribute("aria-label", "Player name");
-    f.onsubmit = function (e) { e.preventDefault(); search(q.value); }; add(t, add(c, add(f, q, go), out));
-    if (found) { if (!found.players.length) add(out, el("p", "", "Nobody with that name. Only players who have confirmed their name in the game can be found.")); found.players.forEach(function (p) { add(out, person(p)); }); if (found.more) add(out, el("p", "", found.more + " more. Type more of the name.")); }
-    var l = card("Limits on the website", "Everyone you have blocked or hidden here."); list(l, j.limited.map(function (p) { return add(line(p.name, (p.kind === "blocked" ? "Blocked from the website since " : "Public profile hidden since ") + when(p.time)), button(p.kind === "blocked" ? "Unblock" : "Show profile", "", function () { act(p, p.kind === "blocked" ? "unblock" : "show", p.kind === "blocked" ? p.name + " can use the website again." : p.name + "'s profile can show again."); })); }), "Nobody right now."); add(t, l);
+    if (!j.owner || parts) return; var t = box("players"), q = input("", 64, "Player name"), f = el("form", "ap-in"), c = card("Players", "Everyone with a name in the game. Checks again every minute."), chips = el("div", "ap-range"), order = pick([["seen", "Last seen"], ["time", "Most time played"], ["new", "Newest"], ["name", "Name"]], "seen"), out = el("div"), note = el("p", "ap-lab"), more = button("Show more", "", function () { fetchPlayers(true); });
+    q.type = "search"; q.setAttribute("aria-label", "Player name"); order.setAttribute("aria-label", "Sort by"); note.setAttribute("role", "status"); more.hidden = true; t.textContent = "";
+    SHOW.forEach(function (x) { var b = button(x[1], "", function () { ask.show = x[0]; fetchPlayers(); }); b.dataset.show = x[0]; add(chips, b); });
+    q.oninput = function () { clearTimeout(typing); typing = setTimeout(function () { ask.n = q.value; fetchPlayers(); }, 300); }; f.onsubmit = function (e) { e.preventDefault(); clearTimeout(typing); ask.n = q.value; fetchPlayers(); }; order.onchange = function () { ask.sort = order.value; fetchPlayers(); };
+    add(t, add(c, add(f, q, order), chips, note, out, more)); parts = { q: q, chips: chips, out: out, note: note, more: more }; fetchPlayers();
   }
-  function search(n) { say(""); return get("/web/admin/player?n=" + encodeURIComponent(n.trim())).then(function (x) { if (!x.ok) { say(x.j.error, true); return; } found = x.j; players(state); }).catch(function () { say("The search did not work. Please try again.", true); }); }
-  function act(p, what, done) { put("player", { who: p.who, do: what }, done, function (v) { state.limited = v.limited; state.log = v.log; if (found) found.players = found.players.map(function (x) { return x.who === v.player.who ? v.player : x; }); players(state); trail(state); }); }
+  function fetchPlayers(more, quiet) {   // quiet: the check every minute. Everything already shown is read again, so nothing jumps away
+    var mine = ++turn, have = found ? found.players.length : 0, want = more ? have + 25 : quiet ? Math.max(25, have) : 25, rows = [];
+    function next(from) { return get("/web/admin/players?n=" + encodeURIComponent(ask.n.trim()) + "&show=" + ask.show + "&sort=" + ask.sort + "&from=" + from).then(function (x) { if (!x.ok) throw x.j.error; rows = rows.concat(x.j.players); return rows.length < want && rows.length < x.j.total && x.j.players.length ? next(rows.length) : x.j; }); }
+    return next(0).then(function (j) { if (mine !== turn) return; j.players = rows; found = j; showPlayers(); }).catch(function (e) { if (mine !== turn) return; parts.note.textContent = typeof e === "string" ? e : "The player list could not be loaded. Please try again."; });
+  }
+  function showPlayers() {
+    var o = parts.out, focus = document.activeElement, at = focus && o.contains(focus) ? focus.dataset.who : ""; o.textContent = ""; parts.more.hidden = found.players.length >= found.total;
+    [].forEach.call(parts.chips.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.show === ask.show)); b.textContent = SHOW.filter(function (x) { return x[0] === b.dataset.show; })[0][1] + " (" + found.counts[b.dataset.show] + ")"; });
+    parts.note.textContent = found.total ? "Showing " + found.players.length + " of " + found.total + "." : "Nobody matches.";
+    found.players.forEach(function (p) {
+      var w = el("div", "ap-pl"), l = line(p.name, p.online ? "Online for " + long(p.session) + (p.doing ? ": " + p.doing : "") : ago(p.last), p.online ? "ap-ok" : ""), more = el("small", "", [p.team, p.rank, p.total ? long(p.total) + " played" : "", p.blocked ? "Blocked from the website" : "", p.hidden ? "Profile hidden" : ""].filter(Boolean).join(", ")), b = button(opened[p.who] ? "Close" : "Open", "", function () { opened[p.who] = !opened[p.who]; showPlayers(); });
+      b.dataset.who = p.who; b.setAttribute("aria-label", (opened[p.who] ? "Close " : "Open ") + p.name); b.setAttribute("aria-expanded", String(!!opened[p.who])); add(l.firstChild, more); add(w, add(l, b)); if (opened[p.who]) add(w, person(p)); add(o, w); if (at === p.who) b.focus();
+    });
+  }
+  function search(n) { say(""); parts.q.value = n; ask.n = n; ask.show = "all"; return fetchPlayers().then(function () { if (found) found.players.forEach(function (p) { if (p.name === n) opened[p.who] = true; }); showPlayers(); }); }
+  function act(p, what, done) { put("player", { who: p.who, do: what }, done, function (v) { state.limited = v.limited; state.log = v.log; trail(state); fetchPlayers(false, true); }); }
   function person(p) {
     var w = el("div", "ap-who"), facts = [p.team || "No team", p.rank || "Unranked", p.since ? "first played " + new Date(p.since * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : ""].filter(Boolean).join(", ");
     var web = [p.signed_in ? "Signed in to the website" : "Not signed in to the website", p.public ? "public profile on" : "public profile off", p.discord ? "Discord connected" : "Discord not connected"].join(", ");
-    add(w, line(p.name, facts), el("p", "ap-lab", web + (p.blocked ? ". Blocked from the website" : "") + (p.hidden ? ". Profile hidden by you" : "") + "."));
+    add(w, el("p", "ap-lab", facts + (p.sessions ? ", " + p.sessions + (p.sessions === 1 ? " session" : " sessions") : "") + ". " + web + "."));
     if (p.signed_in) add(w, add(line("Sign out everywhere", "They have to sign in to the website again."), button("Sign out", "", function () { act(p, "signout", p.name + " is signed out of the website."); })));
     add(w, add(line("Public profile", p.hidden ? "Hidden by you." : "Hiding it takes them off the ladder and closes their player page."), p.hidden ? button("Show again", "", function () { act(p, "show", p.name + "'s profile can show again."); }) : button("Hide", "", function () { sure("Hide " + p.name + "'s public profile?", "They see a note on their dashboard that staff hid it.", "Hide profile", function () { act(p, "hide", p.name + "'s public profile is hidden."); }); })));
     if (p.listed || p.team) add(w, add(line("Find a team", "Takes them off the website's list, with their team's post if they run the team. The list in the game stays."), button("Remove", "", function () { act(p, "unlist", p.name + " is off the website's Find a team page."); })));
@@ -110,5 +129,5 @@
 
   function draw(j) { state = j; ["website", "news", "system"].concat(j.owner ? "players" : []).forEach(function (n) { K.tab(n).hidden = false; }); website(j); news(j); players(j); trail(j); }
   function load() { return get("/web/admin/site").then(function (x) { if (x.ok) { draw(x.j); K.again(); } }).catch(function () {}); }
-  K.start = function () { load().then(loadReports).then(function () { K.again(); return system(); }); setInterval(function () { if (!document.hidden && !document.querySelector("#ad-reports input:focus") && ![].some.call(document.querySelectorAll("#ad-reports input"), function (i) { return i.value; })) loadReports(); }, 60000); };
+  K.start = function () { load().then(loadReports).then(function () { K.again(); return system(); }); setInterval(function () { if (!document.hidden && !document.querySelector("#ad-reports input:focus") && ![].some.call(document.querySelectorAll("#ad-reports input"), function (i) { return i.value; })) loadReports(); if (parts && !document.hidden && !document.querySelector("dialog[open]") && !K.tab("players").hidden && K.tab("players").getAttribute("aria-selected") === "true") fetchPlayers(false, true); }, 60000); };
 })();
