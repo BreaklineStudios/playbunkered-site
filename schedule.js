@@ -21,16 +21,16 @@
   function stats(list) { list.forEach(function (x) { var d = el("div"); d.append(el("span", "", x[0]), el("b", "sm", x[1])); $("sc-stats").append(d); }); }
   function title(small, big) { var d = el("div", "sctitle"); d.append(el("div", "eyebrow", small), el("h2", "", big)); return d; }
 
-  function match(m) {
+  function match(m, sr) {
     var c = el("div", "scmatch"), r = m.result, mid = el("div", "scmid"), foot = el("div", "scfoot"), won = r ? r.winner : "";
     if (r && !won) mid.append(el("b", "", "Forfeit"), el("small", "", "Both teams")); else if (r) mid.append(el("b", "", r.score[0] + " - " + r.score[1]), el("small", "", r.forfeit ? "Forfeit" : "Final")); else mid.append(el("b", "", clock(m.time)), el("small", "", short(m.time)));
-    foot.textContent = m.map ? (FIELDS[m.map] || m.map) : r ? "" : "Field announced " + short(m.announce_at);
+    if (sr && sr.maybe) mid.append(el("small", "", "If needed")); foot.textContent = m.map ? (FIELDS[m.map] || m.map) : r ? "" : "Field announced " + short(m.announce_at);
     var k = window.BKMatchKey ? window.BKMatchKey(m) : ""; if (k) { var a = el("a", "", "Match page"); a.href = "match.html?m=" + k; if (foot.textContent) foot.append(" \u00b7 "); foot.append(a); }
     c.append(team(m.home, r && won !== "home" ? "lost" : ""), mid, team(m.away, "right" + (r && won !== "away" ? " lost" : "")), foot); return c;
   }
-  function days(box, list) {
+  function days(box, list, d) {
     var last = "";
-    list.forEach(function (m) { var d = day(m.time); if (d !== last) { box.append(el("h3", "scday", d)); last = d; } box.append(match(m)); });
+    list.forEach(function (m) { var n = day(m.time); if (n !== last) { box.append(el("h3", "scday", n)); last = n; } box.append(match(m, d && window.BKSeries ? BKSeries(d, m) : null)); });
   }
   // ---- the live countdown: to the first thing still ahead, by the league server's clock, so a wrong PC clock does not matter
   var ticker = 0, again = 0, shown = -1;
@@ -73,15 +73,19 @@
     });
     t.append(head, body); card.append(t); wrap.append(title("Standings", "The race for the top four"), card, el("p", "tiny", "The top four teams go to the playoffs.")); return wrap;
   }
+  function wins(n) { return n === 1 ? "one game" : "first to " + n; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function needed(d) { return d.matches.filter(function (m) { var s = window.BKSeries && BKSeries(d, m); return !(s && s.over); }); }   // a game after the series was won is never played
   function playoffs(d) {
-    var wrap = el("div"), grid = el("div", "scbracket"), games = d.matches.filter(function (m) { return m.stage !== "regular"; });
-    d.playoffs.series.forEach(function (s) {
-      var c = el("div", "card tbox scseries" + (s.id === "final" ? " final" : "")); c.append(el("div", "eyebrow", s.label));
+    var wrap = el("div"), grid = el("div", "scbracket"), games = needed(d).filter(function (m) { return m.stage !== "regular"; });
+    var to = d.playoffs.series.map(function (s) { return (window.BKSeries && BKSeries(d, { stage: s.id, game: 1 }) || { to: 2 }).to; }), same = to.every(function (n) { return n === to[0]; });
+    d.playoffs.series.forEach(function (s, i) {
+      var c = el("div", "card tbox scseries" + (s.id === "final" ? " final" : "")); c.append(el("div", "eyebrow", s.label + (same ? "" : ", " + wins(to[i]))));
       ["home", "away"].forEach(function (k) { var r = el("div", "scside"); r.append(el("small", "", s["seed_" + k] || ""), team(s[k], s.winner && s.winner !== k ? "lost" : ""), el("b", "", s["wins_" + k])); c.append(r); });
       grid.append(c);
     });
-    wrap.append(title("Playoffs", d.playoffs.champion ? d.playoffs.champion + " are the champions" : "Best of three"), grid);
-    if (games.length) { var list = el("div"); days(list, games); wrap.append(list); } return wrap;
+    wrap.append(title("Playoffs", d.playoffs.champion ? d.playoffs.champion + " are the champions" : same ? (to[0] === 2 ? "Best of three" : cap(wins(to[0]))) : "The road to the title"), grid);
+    if (games.length) { var list = el("div"); days(list, games, d); wrap.append(list); } return wrap;
   }
   function signups(d) {
     var su = d.signups, have = su.teams.length, wrap = el("div"), bar = el("div", "plbar"), fill = el("i"), grid = el("div", "scteams"), i;
@@ -95,7 +99,7 @@
     var main = $("sc-main"); main.textContent = ""; $("sc-stats").textContent = ""; var size = d.size + "v" + d.size;
     if (d.signups) { stats([["Season", d.season_name], ["Format", size], ["Teams signed up", d.signups.teams.length + " of " + d.min_teams + " needed"]]); $("sc-stats").append(countdown(d, d.signups.closed ? "Sign-ups closed" : "Sign-ups open")); main.append(signups(d)); }
     else if (d.matches.length || d.total) {
-      var next = d.matches.filter(function (m) { return !m.result && m.time > d.now; })[0], done = d.matches.filter(function (m) { return m.result; }).length, all = Math.max(d.matches.length, (d.total || 0) + d.matches.filter(function (m) { return m.stage !== "regular"; }).length);
+      var real = needed(d).filter(function (m) { var s = window.BKSeries && BKSeries(d, m); return !(s && s.maybe); }), next = real.filter(function (m) { return !m.result && m.time > d.now; })[0], done = real.filter(function (m) { return m.result; }).length, all = Math.max(real.length, (d.total || 0) + real.filter(function (m) { return m.stage !== "regular"; }).length);
       stats([["Season", d.season_name], ["Format", size], ["Matches played", done + " of " + all]]);
       if ((d.countdown || []).length) $("sc-stats").append(countdown(d, "")); else stats([["Next match", next ? short(next.time) + ", " + clock(next.time) : d.playoffs && d.playoffs.champion ? "Season finished" : "None left"]]);
       main.append(el("p", "tmute", "Times are shown in " + zone() + "."));

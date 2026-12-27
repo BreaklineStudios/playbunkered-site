@@ -122,7 +122,7 @@
   function match(m, v, big) {
     var r = m.result, c = el("div", "mmrow" + (big ? " big card tbox" : "")), side = el("div", "mmside"), name = m.them.name === "TBD" ? "To be decided" : m.them.name, info = el("div", "grow"), mv = m.move, note;
     if (big) add(info, el("div", "eyebrow", "Next match"));
-    add(info, el(big ? "h2" : "b", "", (m.stage === "regular" ? "" : m.stage === "final" ? "Final: " : m.stage === "tiebreak" ? "Tiebreak: " : "Semi-final: ") + "vs " + name), el("div", "tmute", when(m.time) + ", " + field(m)));
+    add(info, el(big ? "h2" : "b", "", (m.stage === "regular" ? "" : m.stage === "final" ? "Final, game " + m.game + ": " : m.stage === "tiebreak" ? "Tiebreak: " : "Semi-final, game " + m.game + ": ") + "vs " + name), el("div", "tmute", when(m.time) + ", " + field(m) + (m.if_needed ? ". Only played if needed" : "")));
     if (r) add(side, el("span", "mmres " + (r.won ? "won" : "lost"), (r.won ? "Won" : "Lost") + (r.forfeit ? " by forfeit" : " " + r.score[0] + " - " + r.score[1])));
     else if (m.can_move && v.open_times.length && !(mv && mv.you_answer)) add(side, button(mv && mv.yours ? "Change request" : "Ask to move", "", function () { ask(m, v); }));
     if (m.chat) { var cb = button((chat && chat.id === m.id ? "Close chat" : "Chat") + (m.chat.unread && !(chat && chat.id === m.id) ? " (" + m.chat.unread + " new)" : ""), m.chat.unread ? "primary" : "", function () { toggleChat(m); }); cb.setAttribute("aria-expanded", String(!!(chat && chat.id === m.id))); add(side, cb); }

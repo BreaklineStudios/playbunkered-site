@@ -31,8 +31,10 @@
   function clean(s) { return String(s).replace(/[\r\n]+/g, " ").replace(/([\\;,])/g, "\\$1"); }
   function fold(l) { var out = "", n = 0; Array.from(l).forEach(function (c) { var b = new TextEncoder().encode(c).length; if (n + b > 73) { out += "\r\n "; n = 1; } out += c; n += b; }); return out; }
   function words(m, d) { return { title: "BUNKERED: " + m.home.name + " vs " + m.away.name, text: stage(m) + ", " + d.season_name + ". Be in the game early for check-in. " + link }; }
+  /* An hour, or less when the games of a series follow each other faster (the final: 20 minutes). */
+  function lasts(m, d) { return d.matches.reduce(function (n, x) { return m.game && x !== m && x.stage === m.stage && x.game && x.time !== m.time ? Math.min(n, Math.abs(x.time - m.time) / Math.abs(x.game - m.game)) : n; }, 3600); }
   function file(m, d) {
-    var w = words(m, d); return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Breakline Studios//BUNKERED//EN", "BEGIN:VEVENT", "UID:" + want + "@playbunkered.com", "DTSTAMP:" + stamp(Date.now() / 1000), "SEQUENCE:" + Math.floor(m.time / 60 - 28000000), "DTSTART:" + stamp(m.time), "DTEND:" + stamp(m.time + 3600),
+    var w = words(m, d); return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Breakline Studios//BUNKERED//EN", "BEGIN:VEVENT", "UID:" + want + "@playbunkered.com", "DTSTAMP:" + stamp(Date.now() / 1000), "SEQUENCE:" + Math.floor(m.time / 60 - 28000000), "DTSTART:" + stamp(m.time), "DTEND:" + stamp(m.time + lasts(m, d)),
       "SUMMARY:" + clean(w.title), "DESCRIPTION:" + clean(w.text), "URL:" + link, "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + clean(w.title), "TRIGGER:-PT30M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].map(fold).join("\r\n");
   }
   function save(m, d) { var u = URL.createObjectURL(new Blob([file(m, d)], { type: "text/calendar;charset=utf-8" })), a = el("a"); a.href = u; a.download = "bunkered-" + want + ".ics"; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 10000); }
@@ -48,7 +50,7 @@
     skew = d.now - Date.now() / 1000; var all = d.matches.filter(function (m) { return key(m); }), m = all.filter(function (x) { return key(x) === want; })[0];
     if (!m) { current = null; shown = ""; fail("Match not found", "It may have been changed, or it belongs to a season that is over."); return; }
     current = m; var now = JSON.stringify([m, d.table, d.weeks, all.map(function (x) { return [x.time, x.result]; })]); if (now === shown) { tick(); return; } shown = now;   // redraw only when something changed, so a reader is not interrupted
-    var r = m.result, h = m.home, a = m.away, pl = (d.playoffs || {}).series || [], ser = pl.filter(function (s) { return s.id === m.stage; })[0]; var over = !r && ser && ser.winner; document.title = h.name + " vs " + a.name + " - BUNKERED"; $("mt-miss").hidden = true; $("mt-body").hidden = false;
+    var r = m.result, h = m.home, a = m.away, pl = (d.playoffs || {}).series || [], ser = pl.filter(function (s) { return s.id === m.stage; })[0]; var over = !r && ser && ser.winner, sr = window.BKSeries ? BKSeries(d, m) : null; document.title = h.name + " vs " + a.name + " - BUNKERED"; $("mt-miss").hidden = true; $("mt-body").hidden = false;
     $("mt-hero").style.setProperty("--a", hex((h.colours || {}).primary) || "#e3161b"); $("mt-hero").style.setProperty("--b", hex((a.colours || {}).primary) || "#235f8a");
     $("mt-stage").textContent = stage(m) + ", " + d.season_name; $("mt-title").textContent = h.name + " vs " + a.name; $("mt-title").className = "mt-sr"; $("mt-sub").textContent = "";
     var vs = $("mt-vs"), mid = el("div", "mt-mid"); vs.textContent = "";
@@ -56,12 +58,12 @@
     vs.append(side(h, r && r.winner !== "home"), mid, side(a, r && r.winner !== "away")); $("mt-win").textContent = r && r.winner ? "Winner: " + m[r.winner].name : "";
     var acts = $("mt-acts"), ahead = !r && !over && m.time > d.now; acts.textContent = "";
     if (ahead) acts.append(button("Add to calendar", " primary", function () { save(m, d); }), go("Google Calendar", google(m, d))); acts.append(button("Copy match link", ahead ? "" : " primary", copy), go("Full schedule", "schedule.html"));
-    $("mt-note").textContent = ahead ? "Times are in your own time zone. If the match is moved, add it to your calendar again." : "";
+    $("mt-note").textContent = ahead ? (sr && sr.maybe ? "This game is only played if the series gets that far. " : "") + "Times are in your own time zone. If the match is moved, add it to your calendar again." : "";
     var spot = function (t) { var i = d.table.map(function (x) { return x.name; }).indexOf(t.name), x = d.table[i]; return x ? { rec: x.wins + " - " + x.losses, diff: (x.diff > 0 ? "+" : "") + x.diff, place: x.out ? "Out" : x.wins + x.losses ? "#" + (i + 1) : "-" } : { rec: "-", diff: "-", place: "-" }; }, A = spot(h), B = spot(a);
     var cmp = [row(A.rec, "Season record", B.rec), row(A.diff, "Points +/-", B.diff), row(A.place, "Place in the standings", B.place)]; if (ser) cmp.unshift(row(String(ser.wins_home), "Wins in this series", String(ser.wins_away)));
     var info = [line("Field", m.map ? FIELDS[m.map] || m.map : r || over ? "-" : "Announced " + at(m.announce_at, { weekday: "short", month: "short", day: "numeric" }))]; if (r) info.push(line("Played", at(m.time, { weekday: "short", month: "short", day: "numeric" })));
-    info.push(line("Stage", m.stage === "regular" ? "Week " + (m.week + 1) + " of " + d.weeks : stage(m)), line("Format", d.size + "v" + d.size), line("Season", d.season_name));
-    var also = all.filter(function (x) { return x !== m && x.week === m.week; }).sort(function (x, y) { return x.time - y.time; }).map(function (x) { return line(x.home.name + " vs " + x.away.name + (x.stage === "regular" ? "" : ", " + stage(x).toLowerCase()), x.result ? score(x.result) : at(x.time, { weekday: "short", hour: "numeric", minute: "2-digit" }), "match.html?m=" + key(x)); });
+    info.push(line("Stage", m.stage === "regular" ? "Week " + (m.week + 1) + " of " + d.weeks : stage(m)), line("Format", d.size + "v" + d.size + (sr ? sr.to === 1 ? ", one game" : ", first to " + sr.to : "")), line("Season", d.season_name));
+    var also = all.filter(function (x) { var s = window.BKSeries && BKSeries(d, x); return x !== m && x.week === m.week && !(s && s.over); }).sort(function (x, y) { return x.time - y.time; }).map(function (x) { return line(x.home.name + " vs " + x.away.name + (x.stage === "regular" ? "" : ", " + stage(x).toLowerCase()), x.result ? score(x.result) : at(x.time, { weekday: "short", hour: "numeric", minute: "2-digit" }), "match.html?m=" + key(x)); });
     var g = $("mt-cards"); g.textContent = ""; g.append(card("How they compare", cmp), card("Match details", info)); if (also.length) g.append(card("Also this week", also));
   }
   function load() { fetch(API + "/web/schedule", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { if (!current) { shown = ""; fail("Match could not be loaded", "Please try again in a moment."); } }).then(function (d) { if (d) draw(d); }); }
