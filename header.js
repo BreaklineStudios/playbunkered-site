@@ -36,6 +36,35 @@
   // BKSay("Link copied"): read out by screen readers, not shown on the page.
   var live = document.createElement("div"); live.className = "sr"; live.setAttribute("role", "status"); (document.querySelector("header.site") || document.body).append(live);
   window.BKSay = function (t) { live.textContent = ""; setTimeout(function () { live.textContent = t; }, 80); };
+  // What the owner set in the admin panel: a banner, switched-off features and the home page's words (/web/site). The last answer is kept for this visit, so
+  // nothing jumps on the next page. Without an answer the pages stay as they were published. BKSite gives the fresh answer to news.js.
+  function node(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var PLACE = "https://api.playbunkered.com", AREAS = { signin: /^signin$/, ladder: /^ladder$/, find: /^find$/, friends: /^friends$/, matches: /^match(-.*)?$/ }, NAMES = { signin: "Signing in on the website", ladder: "The ladder", find: "Find a team", friends: "Friends and messages", matches: "Match details" };
+  var spot = location.pathname.replace(/^\/|(\.html)?$/g, "") || "index", back = null;
+  function keep(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  function site(s) {
+    var bar = document.querySelector(".bk-ban"), b = s.banner, top = document.querySelector("header.site"); if (bar) bar.remove();
+    if (b && keep("bk_ban_shut") !== String(b.set)) {
+      bar = node("div", "bk-ban" + (b.kind === "warn" ? " warn" : "")); var t = node("p", "", b.text), x = node("button", "", "\u00d7"); bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Site notice");
+      if (b.link) { var more = node("a", "", "Read more"); more.href = /^https:/.test(b.link) ? b.link : "/" + b.link; t.append(" ", more); } x.type = "button"; x.setAttribute("aria-label", "Close this notice"); x.onclick = function () { keep("bk_ban_shut", String(b.set)); bar.remove(); }; bar.append(t, x); if (top) top.before(bar);
+    }
+    var main = document.getElementById("main"), off = Object.keys(AREAS).filter(function (k) { return s.off.indexOf(k) >= 0 && AREAS[k].test(spot); })[0], gone = /^news-(.+)$/.exec(spot), hid = gone && gone[1] !== "post" && s.gone.indexOf(gone[1]) >= 0, note = document.getElementById("bk-off");
+    if (note) { note.remove(); [].forEach.call(main.querySelectorAll(":scope > .bk-away"), function (x) { x.classList.remove("bk-away"); }); }
+    if (main && (off || hid)) {
+      [].forEach.call(main.children, function (x) { if (!x.classList.contains("subtabs")) x.classList.add("bk-away"); });
+      note = node("section"); note.id = "bk-off"; var w = node("div", "wrap"), p = node("p", "lead", off ? NAMES[off] + (off === "friends" || off === "matches" ? " are" : " is") + " switched off for now. Please check back soon." : "This post was taken down."), go = node("a", "btn primary", off ? "Back to home" : "All news"); go.href = off ? "/index.html" : "/news.html"; p.style.margin = "14px 0 24px";
+      w.append(node("h1", "", off ? "Back soon" : "Not here any more"), p, go); if (off === "signin") { var st = node("a", "tmute", "Staff sign-in"); st.href = PLACE + "/web/signin?staff=1"; st.style.marginLeft = "18px"; w.append(st); } note.append(w); main.append(note);
+    }
+    document.documentElement.classList.toggle("bk-nofriends", s.off.indexOf("friends") >= 0); document.documentElement.classList.toggle("bk-nodiscord", s.off.indexOf("discord") >= 0);
+    // The words on the home page and the Discord invite. "" = as published.
+    var d = s.details, set = function (e, k) { if (!e) return; if (e.bkWas == null) e.bkWas = e.data != null ? e.data : e.textContent; var v = d[k] || e.bkWas; if (e.data != null) e.data = v; else if (e.textContent !== v) e.textContent = v; };
+    if (document.querySelector(".hero .roll")) { set(document.querySelector(".hero .tagline").firstChild, "tagline"); set(document.querySelector(".hero h1").firstChild, "headline"); set(document.querySelector(".hero .lead"), "lead"); set(document.querySelector(".hero .row .btn.primary"), "download"); }
+    [].forEach.call(document.querySelectorAll('a[href^="https://discord.gg/"]'), function (a) { if (a.closest(".bk-ban, .np-body")) return; if (!a.bkWas) a.bkWas = a.href; a.href = d.discord || a.bkWas; });
+  }
+  document.head.append(node("style", "", ".bk-ban{position:relative;z-index:70;display:flex;align-items:center;gap:14px;background:#1b3a63;color:#fff;border-bottom:1px solid #4d86cf;padding:9px 16px}.bk-ban.warn{background:#5a3d05;border-color:#ffb02e}.bk-ban p{flex:1;margin:0;text-align:center;font-size:16px;overflow-wrap:anywhere}.bk-ban a{color:#fff;font-weight:700;margin-left:6px}.bk-ban button{flex:none;width:32px;height:32px;background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer}.bk-ban button:focus-visible{outline:2px solid #fff}.bk-away,.bk-nofriends .hdr-cta a[href='/friends.html'],.bk-nodiscord #dc-go{display:none!important}"));
+  try { back = JSON.parse(keep("bk_site")); if (back) site(back); } catch (e) {}
+  window.BKSite = fetch(PLACE + "/web/site", { cache: "no-store", credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) { if (!s || !Array.isArray(s.off) || !Array.isArray(s.posts) || !Array.isArray(s.gone) || !s.details) return null; keep("bk_site", JSON.stringify(s)); site(s); return s; }).catch(function () { return null; });
+
   var b = document.querySelector("header.site .btn.signin"), until = 0;
   try { until = Number(localStorage.getItem("bk_signed_in_until")) || 0; } catch (e) {}
   if (!b || (until * 1000 <= Date.now() && !/^\/dashboard(\.html)?$/.test(location.pathname))) return;   // signing in lands on the dashboard before the date is saved; the answers below sort out anyone who is not signed in
@@ -87,6 +116,7 @@
     if (r.status === 401) { forget(); b.textContent = "Sign in"; b.href = "/signin.html"; b.removeAttribute("aria-current"); wrap.replaceWith(b); return null; }   // the sign-in ran out
     return r.ok ? r.json() : null;
   }).then(function (m) {
+    if (m && m.profile_held) { var pub = document.getElementById("pl-public"); if (pub) pub.prepend(el("p", "", "Our staff have hidden your public profile. Contact support@breaklinegaming.com if you think this is a mistake.")); }
     if (!m || !m.name) return; who.textContent = m.name; chip.setAttribute("aria-label", "Your account, " + m.name); var l = letters(m.name); if (l) chip.textContent = l;
     if (!PICTURES) return;
     return fetch(API + "/web/pictures", { credentials: "include", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
@@ -99,12 +129,13 @@
   fetch(API + "/web/staff", { credentials: "include", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (s) {
     if (s.staff !== true) return;
     var a = icon("a", "M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 14-3.6-3.6 1.5-1.5 2.1 2.1 4.7-4.7 1.5 1.5-6.2 6.2Z");
-    a.classList.add("hdr-admin"); a.href = "/admin.html"; count(a, 0, "Admin panel"); a.insertBefore(el("b", "", "Admin"), a.lastChild);
+    a.classList.add("hdr-admin"); a.href = "/admin.html"; count(a, s.waiting || 0, "Admin panel"); a.insertBefore(el("b", "", "Admin"), a.lastChild);
     if (/^\/admin(\.html)?$/.test(location.pathname)) a.setAttribute("aria-current", "page");
     box.classList.add("staff"); box.prepend(a);
   }).catch(function () {});
 
   function count(i, n, name) { i.lastChild.hidden = !n; i.lastChild.textContent = n > 99 ? "99+" : n; i.title = name; i.setAttribute("aria-label", name + (n ? ", " + n + " new" : "")); }
+  document.addEventListener("bk-reports", function (e) { var a = box.querySelector(".hdr-admin"); if (a) count(a, e.detail, "Admin panel"); });   // the admin panel: a report was dealt with
   function ago(t) { var m = Math.max(0, Math.round((Date.now() / 1000 - t) / 60)); return m < 1 ? "Just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.floor(m / 60) + " h ago" : new Date(t * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
   function words(r) { var d = new Date(r.when * 1000); return r.when ? r.text.replace("{day}", function () { return d.toLocaleDateString("en-US", { weekday: "long" }); }).replace("{time}", function () { return d.toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" }); }) : r.text; }
   function show(v) {

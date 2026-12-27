@@ -1,0 +1,114 @@
+/* Admin panel: Website, News, Players, Reports and System. Uses the helpers of admin.js (window.BKAdmin). The server decides who may do what on every request;
+   a tab only appears once the server has answered for it. */
+(function () {
+  "use strict";
+  var K = window.BKAdmin, API = "https://api.playbunkered.com"; if (!K) return;
+  var el = K.el, add = K.add, card = K.card, line = K.line, button = K.button, sure = K.sure, say = K.say, when = K.when, box = function (n) { return document.getElementById("ad-" + n); }, busy = false, state = null, editing = null, found = null;
+  var BUILT = []; try { BUILT = JSON.parse(box("news").dataset.posts); } catch (e) {}
+  function get(p) { return fetch(API + p, { credentials: "include", cache: "no-store" }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); }); }
+  function put(act, data, done, then) {
+    if (busy) return; busy = true; say("Saving.");
+    fetch(API + "/web/admin/site/" + act, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }).then(K.read).then(function (x) {
+      busy = false; if (!x.ok) { say(x.j.error || "That did not work. Please try again.", true); if (x.status === 409) load(); return; }
+      (then || draw)(x.j); say(done); if (window.BKSay) BKSay(done);
+    }).catch(function (e) { busy = false; if (e !== 0) say("We could not confirm that. Reload the page to check before trying again.", true); });
+  }
+  function field(label, input) { return add(el("label", "ap-f"), el("span", "", label), input); }
+  function input(v, most, hint) { var i = el("input"); i.value = v || ""; i.maxLength = most; if (hint) i.placeholder = hint; return i; }
+  function pick(options, v) { var s = el("select"); options.forEach(function (o) { var x = el("option", "", o[1]); x.value = o[0]; add(s, x); }); s.value = String(v); return s; }
+  function list(c, rows, none) { if (!rows.length) add(c, el("p", "", none)); rows.forEach(function (r) { add(c, r); }); return c; }
+  function logs(rows) { return rows.map(function (e) { return line(e.by + " " + e.what, when(e.time)); }); }
+
+  // ---- Website
+  var NAMES = [["signin", "Website sign-in", "Signing in with Epic. Staff can still get in"], ["ladder", "Player ladder", "The public ladder page"], ["find", "Find a team", "Players and teams looking for each other"], ["friends", "Friends and messages", "On the website only, not in the game"], ["discord", "Connect Discord", "The button on the dashboard"], ["matches", "Match pages", "Match details and match history"]];
+  function website(j) {
+    var t = box("website"), b = j.banner; t.textContent = ""; var c = card("Site banner", b ? "Up now" + (b.until ? ", until " + when(b.until) + "." : ", until you take it down.") : "One line across the top of every page, for news like a server restart or a sign-up deadline.");
+    var text = input(b && b.text, 120, "Servers restart tonight at 9 PM Eastern."), kind = pick([["news", "News (blue)"], ["warn", "Warning (amber)"]], b ? b.kind : "news"), link = input(b && b.link, 120, "patchnotes.html"), hours = pick([[6, "6 hours"], [24, "1 day"], [168, "1 week"], [0, "I take it down"]], 24), show = el("div", "ap-ban");
+    function face() { show.className = "ap-ban " + (kind.value === "warn" ? "warn" : ""); show.textContent = text.value || "Your message shows here."; if (link.value.trim()) add(show, el("u", "", "Read more")); } [text, kind, link].forEach(function (i) { i.addEventListener("input", face); }); face();
+    var row = add(el("div", "ap-in"), button(b ? "Update it" : "Put it up", "primary", function () { put("banner", { text: text.value, kind: kind.value, link: link.value.trim(), hours: Number(hours.value) }, "The banner is up."); }), b ? button("Take it down", "danger", function () { put("banner", { on: false }, "The banner is down."); }) : null);
+    add(t, add(c, field("Message", text), add(el("div", "ap-in"), field("Style", kind), field("Link (optional)", link), field("Take it down after", hours)), el("p", "ap-lab", "Preview"), show, row));
+    if (!j.owner) return;
+    var sw = card("Pages and features", "Switch something off if it breaks. Visitors see a short \"Back soon\" note instead."), de = card("Page details", "Leave a box empty to use what the page says now.");
+    NAMES.forEach(function (n) {
+      var on = j.off.indexOf(n[0]) < 0, s = el("button", "ap-sw"), l = line(n[1], n[2]); s.type = "button"; s.setAttribute("role", "switch"); s.setAttribute("aria-checked", String(on)); s.setAttribute("aria-label", n[1]);
+      var go = function () { put("switch", { feature: n[0], on: !on }, n[1] + (on ? " is off." : " is on."), function (v) { draw(v); var again = box("website").querySelector('[aria-label="' + n[1] + '"]'); if (again) again.focus(); }); };
+      s.onclick = function () { if (on) sure("Switch off " + n[1].toLowerCase() + "?", "Everyone sees a \"Back soon\" note until you switch it back on." + (n[0] === "signin" ? " Players who are already signed in stay signed in." : ""), "Switch off", go); else go(); }; add(sw, add(l, s));
+    });
+    var d = j.details, f = { tagline: input(d.tagline, 40, "Open alpha on PC"), headline: input(d.headline, 40, "Fight for every"), lead: el("textarea"), download: input(d.download, 30, "Download and play"), discord: input(d.discord, 80, "https://discord.gg/wav4fdtU4m") }; f.lead.rows = 3; f.lead.maxLength = 240; f.lead.value = d.lead || ""; f.lead.placeholder = "Fast 5v5 tournament paintball built around movement, positioning and teamwork.";
+    add(de, field("Small line above the headline", f.tagline), field("Headline, before the word that changes", f.headline), field("Text under the headline", f.lead), field("Download button on the home page", f.download), field("Discord invite, on every page", f.discord));
+    add(de, add(el("div", "ap-in"), button("Save changes", "primary", function () { var o = {}; Object.keys(f).forEach(function (k) { o[k] = f[k].value.trim(); }); put("details", o, "The page details are saved."); }), j.can_undo ? button("Undo last change", "", function () { put("details", { undo: true }, "The last change is undone."); }) : null)); add(t, add(el("div", "ap-two"), sw, de));
+  }
+
+  // ---- News
+  var PICS = [["field", "Indoor field"], ["field2", "Indoor field, side view"], ["marker", "Marker, first person"], ["mask", "CRBN goggle"], ["loader", "CRBN loader"], ["christmas", "Christmas"], ["dashboard", "Player dashboard"], ["", "No picture"]];
+  function local(t) { var d = new Date(t * 1000); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
+  function news(j) {
+    var t = box("news"), e = editing, now = Date.now() / 1000; t.textContent = ""; var c = card(e ? "Edit post" : "Write a post", e ? "Changes show as soon as you save." : "Shows first on the News page and the home page.");
+    var title = input(e && e.title, 80, "What's the news?"), text = el("textarea"), tag = pick([["News", "News"], ["League", "League"], ["Update", "Update"], ["Guide", "Guide"]], e ? e.tag : "News"), pic = pick(PICS, e ? e.picture : "field"), later = e && e.state === "live" && e.at > now, wh = pick([["now", e && e.state === "live" && !later ? "Keep it up" : "Post now"], ["draft", "Save as a draft"], ["at", "Pick a time"]], e ? (later ? "at" : e.state === "live" ? "now" : "draft") : "now"), at = el("input"), pre = el("div", "ap-pre");
+    text.rows = 9; text.maxLength = 5000; text.value = e ? e.text : ""; text.placeholder = "Write it here. Leave an empty line between paragraphs."; at.type = "datetime-local"; at.value = local(later ? e.at : now + 86400); var af = field("Goes up at (your time)", at); function face() { af.hidden = wh.value !== "at"; pre.textContent = ""; pre.append(el("h3", "", title.value || "Your title"), window.BKPost ? window.BKPost(text.value || "Your text shows here.") : el("p", "", text.value)); }
+    [title, text, wh].forEach(function (i) { i.addEventListener("input", face); }); face();
+    function save() {
+      var d = { title: title.value, text: text.value, tag: tag.value, picture: pic.value, state: wh.value === "draft" ? "draft" : "live" }; if (e) { d.id = e.id; d.seen = e.edited; }
+      if (wh.value === "at") { d.at = Math.floor(new Date(at.value).getTime() / 1000); if (!d.at) { say("Pick a date and time.", true); return; } }
+      put("post", d, wh.value === "draft" ? "The draft is saved." : wh.value === "at" ? "It goes up " + when(d.at) + "." : "Your post is up.", function (v) { editing = null; draw(v); });
+    }
+    add(c, field("Title", title), field("Text", text), el("p", "tiny", "For a list, start lines with \"- \". For a link, write [the words](join.html)."), add(el("div", "ap-in"), field("Label", tag), field("Picture", pic), field("When", wh)), af, el("p", "ap-lab", "Preview"), pre, add(el("div", "ap-in"), button(e ? "Save" : "Save post", "primary", save), e ? button("Cancel", "", function () { editing = null; news(state); }) : null));
+    var mine = card("Posts from the panel", j.posts.length ? "Newest first." : "None yet. The first one you write shows here."), old = card("Posts built into the site", "These came with the website. You can hide them, but not edit them here.");
+    j.posts.forEach(function (p) {
+      var up = p.state === "live", set = function (s, said) { return function () { put("post", { id: p.id, seen: p.edited, state: s }, said); }; };
+      add(mine, add(line(p.title, up ? (p.at > now ? "Goes up " : "Posted ") + when(p.at) : p.state === "draft" ? "Draft" : "Hidden", up ? "" : "ap-warn"), button("Edit", "", function () { editing = p; news(state); box("news").querySelector("input").focus(); }), up ? button("Hide", "", set("hidden", "The post is hidden.")) : button(p.state === "draft" ? "Post it" : "Show", "", set("live", "The post is up.")),
+        button("Delete", "danger", function () { sure("Delete this post?", "\"" + p.title + "\" is gone for good. Hide it instead if you may want it back.", "Delete", set("delete", "The post is deleted.")); })));
+    });
+    BUILT.forEach(function (p) { var hid = j.gone.indexOf(p[0]) >= 0; add(old, add(line(p[1], hid ? "Hidden" : p[2], hid ? "ap-warn" : ""), button(hid ? "Show" : "Hide", "", function () { put("gone", { post: p[0], hide: !hid }, hid ? "The post is back." : "The post is hidden."); }))); });
+    add(t, add(el("div", "ap-two"), c, add(el("div"), mine, old)));
+  }
+
+  // ---- Players (owner)
+  function players(j) {
+    if (!j.owner) return; var t = box("players"), had = t.querySelector("input"), q = input(had && had.value, 64, "Player name"), f = el("form", "ap-in"), go = el("button", "btn small primary", "Search"), c = card("Find a player", "Search by the name they use in the game."), out = el("div"); t.textContent = ""; q.setAttribute("aria-label", "Player name");
+    f.onsubmit = function (e) { e.preventDefault(); search(q.value); }; add(t, add(c, add(f, q, go), out));
+    if (found) { if (!found.players.length) add(out, el("p", "", "Nobody with that name. Only players who have confirmed their name in the game can be found.")); found.players.forEach(function (p) { add(out, person(p)); }); if (found.more) add(out, el("p", "", found.more + " more. Type more of the name.")); }
+    var l = card("Limits on the website", "Everyone you have blocked or hidden here."); list(l, j.limited.map(function (p) { return add(line(p.name, (p.kind === "blocked" ? "Blocked from the website since " : "Public profile hidden since ") + when(p.time)), button(p.kind === "blocked" ? "Unblock" : "Show profile", "", function () { act(p, p.kind === "blocked" ? "unblock" : "show", p.kind === "blocked" ? p.name + " can use the website again." : p.name + "'s profile can show again."); })); }), "Nobody right now."); add(t, l);
+  }
+  function search(n) { say(""); return get("/web/admin/player?n=" + encodeURIComponent(n.trim())).then(function (x) { if (!x.ok) { say(x.j.error, true); return; } found = x.j; players(state); }).catch(function () { say("The search did not work. Please try again.", true); }); }
+  function act(p, what, done) { put("player", { who: p.who, do: what }, done, function (v) { state.limited = v.limited; state.log = v.log; if (found) found.players = found.players.map(function (x) { return x.who === v.player.who ? v.player : x; }); players(state); trail(state); }); }
+  function person(p) {
+    var w = el("div", "ap-who"), facts = [p.team || "No team", p.rank || "Unranked", p.since ? "first played " + new Date(p.since * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : ""].filter(Boolean).join(", ");
+    var web = [p.signed_in ? "Signed in to the website" : "Not signed in to the website", p.public ? "public profile on" : "public profile off", p.discord ? "Discord connected" : "Discord not connected"].join(", ");
+    add(w, line(p.name, facts), el("p", "ap-lab", web + (p.blocked ? ". Blocked from the website" : "") + (p.hidden ? ". Profile hidden by you" : "") + "."));
+    if (p.signed_in) add(w, add(line("Sign out everywhere", "They have to sign in to the website again."), button("Sign out", "", function () { act(p, "signout", p.name + " is signed out of the website."); })));
+    add(w, add(line("Public profile", p.hidden ? "Hidden by you." : "Hiding it takes them off the ladder and closes their player page."), p.hidden ? button("Show again", "", function () { act(p, "show", p.name + "'s profile can show again."); }) : button("Hide", "", function () { sure("Hide " + p.name + "'s public profile?", "They see a note on their dashboard that staff hid it.", "Hide profile", function () { act(p, "hide", p.name + "'s public profile is hidden."); }); })));
+    if (p.listed || p.team) add(w, add(line("Find a team", "Takes them off the website's list, with their team's post if they run the team. The list in the game stays."), button("Remove", "", function () { act(p, "unlist", p.name + " is off the website's Find a team page."); })));
+    add(w, add(line("Website access", p.blocked ? "Blocked." : "Blocking signs them out and stops them signing in. They can still play the game."), p.blocked ? button("Unblock", "", function () { act(p, "unblock", p.name + " can use the website again."); }) : button("Block", "danger", function () { sure("Block " + p.name + " from the website?", "They are signed out now and can't sign in again until you unblock them. They can still play the game.", "Block", function () { act(p, "block", p.name + " is blocked from the website."); }); })));
+    return w;
+  }
+
+  // ---- Reports, sent from the scoreboard in the game
+  function reports(j) {
+    var t = box("reports"), all = K.tab("reports"); all.hidden = false; K.badge("reports", j.open); document.dispatchEvent(new CustomEvent("bk-reports", { detail: j.open })); t.textContent = "";
+    var open = card("Player reports", j.open ? "Sent by players from the scoreboard in the game. Mark each one when you've dealt with it." : "Nothing is waiting. Reports players send from the scoreboard in the game show up here."), done = card("Dealt with", ""), n = 0;
+    j.reports.forEach(function (r) {
+      var w = el("div", "ap-who"), l = line(r.player + ": " + r.reason.toLowerCase(), "Reported by " + r.by + ", " + when(r.time) + ". " + [r.map, r.where].filter(Boolean).join(", ") + (r.on_player > 1 ? ". " + r.on_player + " reports about this player" : "")); add(w, l);
+      if (r.chat.length) { var q = el("div", "ap-chat"); r.chat.forEach(function (c) { add(q, el("p", "", c)); }); add(w, el("p", "ap-lab", "Match chat, as the reporter saw it"), q); }
+      var send = function (s, note, said) { put("report", { id: r.id, seen: r.state, state: s, note: note || "" }, said, reports); };
+      if (r.state === "open") { var note = input("", 200, "What did you do? (optional)"); note.setAttribute("aria-label", "Note about " + r.player); add(w, add(el("div", "ap-in"), note, button("Dealt with", "primary", function () { send("done", note.value, "Marked as dealt with."); }), button("Dismiss", "", function () { send("dismissed", note.value, "The report is dismissed."); }), state && state.owner && r.known ? button("Open player", "", function () { K.tab("players").click(); search(r.player); }) : null)); add(open, w); }
+      else { n++; add(w, el("p", "ap-lab", (r.state === "done" ? "Dealt with by " : "Dismissed by ") + r.handled_by + ", " + when(r.handled) + (r.note ? ": " + r.note : ""))); l.append(button("Open again", "", function () { send("open", "", "The report is open again."); })); add(done, w); }
+    });
+    add(t, open, n ? done : null);
+  }
+  function loadReports() { return get("/web/admin/reports").then(function (x) { if (x.ok) reports(x.j); else if (x.status !== 404 && x.status !== 403) { K.tab("reports").hidden = false; box("reports").textContent = ""; add(box("reports"), card("Player reports", x.j.error)); } }).catch(function () {}); }
+
+  // ---- System
+  function trail(j) { var o = box("log"); o.textContent = ""; add(o, list(card("What staff did here", j.log.length ? "Every change made with the website tools, newest first. Kept for 12 months." : ""), logs(j.log), "Nothing yet.")); }
+  function system() {
+    return get("/web/admin/system").then(function (x) {
+      if (!x.ok) return; var t = box("system"), a = card("Is everything working?", "Checked " + when(x.j.time) + "."), b = card("Website errors", x.j.errors.length ? "Faults on our side in the last 7 days. Send me these if one keeps coming back." : "No faults on our side in the last 7 days."); t.textContent = "";
+      x.j.checks.forEach(function (c) { add(a, line(c.name, c.text, c.ok ? "ap-ok" : "ap-warn")); }); add(a, add(el("div", "ap-in"), button("Check again", "", system))); x.j.errors.forEach(function (e) { add(b, line(e.what + (e.n > 1 ? ", " + e.n + " times" : ""), "Last " + when(e.time) + (e.where ? ". " + e.where : ""))); });
+      add(t, add(el("div", "ap-two"), a, b));
+    }).catch(function () {});
+  }
+
+  function draw(j) { state = j; ["website", "news", "system"].concat(j.owner ? "players" : []).forEach(function (n) { K.tab(n).hidden = false; }); website(j); news(j); players(j); trail(j); }
+  function load() { return get("/web/admin/site").then(function (x) { if (x.ok) { draw(x.j); K.again(); } }).catch(function () {}); }
+  K.start = function () { load().then(loadReports).then(function () { K.again(); return system(); }); setInterval(function () { if (!document.hidden && !document.querySelector("#ad-reports input:focus") && ![].some.call(document.querySelectorAll("#ad-reports input"), function (i) { return i.value; })) loadReports(); }, 60000); };
+})();

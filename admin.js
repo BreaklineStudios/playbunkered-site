@@ -34,7 +34,7 @@
   function read(r) { if (r.status === 401) { location.href = "signin.html"; throw 0; } return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); }
   function load(note) {
     return fetch(API + "/web/admin", { credentials: "include", cache: "no-store" }).then(read).then(function (x) {
-      if (!x.ok) { box.hidden = true; bar.hidden = true; [].forEach.call(document.querySelectorAll("[role=tabpanel]"), function (p) { p.hidden = true; }); say(x.j.error || "This page could not be loaded.", true); return; } bar.hidden = false; draw(x.j.approvals); if (first) { first = false; if (x.j.owner) staff(); traffic(30); fromHash(); } if (note) say(note, true); else say(""); });
+      if (!x.ok) { box.hidden = true; bar.hidden = true; [].forEach.call(document.querySelectorAll("[role=tabpanel]"), function (p) { p.hidden = true; }); say(x.j.error || "This page could not be loaded.", true); return; } bar.hidden = false; draw(x.j.approvals); if (first) { first = false; if (x.j.owner) staff(); traffic(30); fromHash(); if (window.BKAdmin.start) window.BKAdmin.start(); } if (note) say(note, true); else say(""); });
   }
   function answer(a, choice, done) {
     if (busy) return; busy = true; say("Saving.");
@@ -184,6 +184,7 @@
     if (!j || !j.signups || !j.signups.teams) return; var n = j.signups.teams.length, c = card("Season sign-ups", (j.season_name ? j.season_name + ": " : "") + n + (n === 1 ? " team" : " teams") + (j.signups.closed ? " signed up. Sign-ups are closed." : j.signups.needed ? " signed up, " + j.signups.needed + " more needed." : " signed up."));
     j.signups.teams.forEach(function (t) { add(c, line(t.name, "Signed up", "ap-ok")); }); document.getElementById("ad-season").append(c);
   }).catch(function () {});
+  window.BKAdmin = { el: el, add: add, card: card, line: line, button: button, sure: sure, say: say, when: when, read: read, tab: tab, badge: badge, again: fromHash };   // for admin_tools.js
   game(); setInterval(function () { if (!document.hidden) game(); }, 60000);
   load().catch(function (e) { if (e !== 0) say("This page could not be loaded. Please try again in a moment.", true); });
 })();

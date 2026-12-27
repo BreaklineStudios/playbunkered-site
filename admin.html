@@ -9,7 +9,7 @@
 <link rel="icon" href="img/icon_small.png">
 <link rel="stylesheet" href="style.css?v=25">
 <link rel="stylesheet" href="schedule.css?v=5">
-<link rel="stylesheet" href="admin.css?v=1">
+<link rel="stylesheet" href="admin.css?v=2">
 <meta name="robots" content="noindex">
 <!-- share -->
 <!-- /share -->
@@ -27,17 +27,22 @@
     </div>
   </div>
 </header>
-<script src="/header.js?v=6"></script>
+<script src="/header.js?v=7"></script>
 <main id="main">
 <section style="padding-top:44px"><div class="wrap">
 <div class="ap-top"><div><div class="eyebrow">Breakline staff</div><h1>Admin panel</h1></div><a class="btn small" href="dashboard.html">Back to dashboard</a></div>
-<div class="ap-tabs" role="tablist" aria-label="Admin panel" hidden><button type="button" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true" tabindex="0">Overview</button><button type="button" role="tab" id="t-traffic" aria-controls="p-traffic" aria-selected="false" tabindex="-1">Traffic</button><button type="button" role="tab" id="t-approvals" aria-controls="p-approvals" aria-selected="false" tabindex="-1">Approvals</button><button type="button" role="tab" id="t-league" aria-controls="p-league" aria-selected="false" tabindex="-1">League</button><button type="button" role="tab" id="t-staff" aria-controls="p-staff" aria-selected="false" tabindex="-1" hidden>Staff</button></div>
+<div class="ap-tabs" role="tablist" aria-label="Admin panel" hidden><button type="button" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true" tabindex="0">Overview</button><button type="button" role="tab" id="t-traffic" aria-controls="p-traffic" aria-selected="false" tabindex="-1">Traffic</button><button type="button" role="tab" id="t-website" aria-controls="p-website" aria-selected="false" tabindex="-1" hidden>Website</button><button type="button" role="tab" id="t-news" aria-controls="p-news" aria-selected="false" tabindex="-1" hidden>News</button><button type="button" role="tab" id="t-players" aria-controls="p-players" aria-selected="false" tabindex="-1" hidden>Players</button><button type="button" role="tab" id="t-reports" aria-controls="p-reports" aria-selected="false" tabindex="-1" hidden>Reports</button><button type="button" role="tab" id="t-approvals" aria-controls="p-approvals" aria-selected="false" tabindex="-1">Approvals</button><button type="button" role="tab" id="t-league" aria-controls="p-league" aria-selected="false" tabindex="-1">League</button><button type="button" role="tab" id="t-staff" aria-controls="p-staff" aria-selected="false" tabindex="-1" hidden>Staff</button><button type="button" role="tab" id="t-system" aria-controls="p-system" aria-selected="false" tabindex="-1" hidden>System</button></div>
 <p id="ad-msg" class="mtmsg" role="status">Loading.</p><noscript><p>This page needs JavaScript.</p></noscript>
 <div role="tabpanel" id="p-overview" aria-labelledby="t-overview"><div id="ad-over"></div></div>
 <div role="tabpanel" id="p-traffic" aria-labelledby="t-traffic" hidden><div id="ad-visits"></div></div>
+<div role="tabpanel" id="p-website" aria-labelledby="t-website" hidden><div id="ad-website"></div></div>
+<div role="tabpanel" id="p-news" aria-labelledby="t-news" hidden><div id="ad-news" data-posts="[[&quot;season-1&quot;, &quot;The first season starts January 22, and we need one more team&quot;, &quot;Dec 24, 2026&quot;], [&quot;teams&quot;, &quot;Run your team from the website&quot;, &quot;Dec 24, 2026&quot;], [&quot;sign-in&quot;, &quot;Your stats are now on the website&quot;, &quot;Dec 24, 2026&quot;], [&quot;december&quot;, &quot;December in BUNKERED: what changed&quot;, &quot;Dec 24, 2026&quot;], [&quot;christmas&quot;, &quot;Merry Christmas from the team&quot;, &quot;Dec 24, 2026&quot;], [&quot;open-alpha&quot;, &quot;The open alpha is live&quot;, &quot;Dec 24, 2026&quot;]]"></div></div>
+<div role="tabpanel" id="p-players" aria-labelledby="t-players" hidden><div id="ad-players"></div></div>
+<div role="tabpanel" id="p-reports" aria-labelledby="t-reports" hidden><div id="ad-reports"></div></div>
 <div role="tabpanel" id="p-approvals" aria-labelledby="t-approvals" hidden><div id="ad-body" hidden></div></div>
 <div role="tabpanel" id="p-league" aria-labelledby="t-league" hidden><div id="ad-season"></div><div id="ad-chats"></div></div>
 <div role="tabpanel" id="p-staff" aria-labelledby="t-staff" hidden><div id="ad-staff"></div></div>
+<div role="tabpanel" id="p-system" aria-labelledby="t-system" hidden><div id="ad-system"></div><div id="ad-log"></div></div>
 </div></section>
 </main>
 <footer class="site">
@@ -50,6 +55,8 @@
     <div class="fine"><span>&copy; 2026 Breakline Studios. All rights reserved.</span><span>Other brand names belong to their owners.</span></div>
   </div>
 </footer>
-<script src="admin.js?v=6"></script>
+<script src="news.js?v=1"></script>
+<script src="admin.js?v=7"></script>
+<script src="admin_tools.js?v=1"></script>
 </body>
 </html>
