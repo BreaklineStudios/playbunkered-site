@@ -90,8 +90,8 @@
     "post-title": function (s) { return cardTitle(s) + (s.inaugural && s.at === "open" && s.needed ? ", and we need " + count(s.needed).toLowerCase() + (s.needed === 1 ? " more team" : " more teams") : ""); },
     "post-when": function (s) {   // null = leave the post as it was written, which is right for as long as the first night is January 22
       var ahead = s.inaugural && (s.at === "open" || s.at === "wait" || s.at === "out");
-      if (!ahead) return "The BPBL Inaugural Season is the first season of the BUNKERED league.";
-      return s.starts === "is coming" ? "The BPBL Inaugural Season is coming." : date(s.opening) === "January 22" ? null : "The BPBL Inaugural Season opens on " + day(s.opening) + ", at " + clock(s.opening) + ".";
+      if (!ahead) return "The BPL Inaugural Season is the first season of the BUNKERED league.";
+      return s.starts === "is coming" ? "The BPL Inaugural Season is coming." : date(s.opening) === "January 22" ? null : "The BPL Inaugural Season opens on " + day(s.opening) + ", at " + clock(s.opening) + ".";
     },
     "post-teams": function (s) { return s.at !== "open" || !s.inaugural ? "Sign-ups are now closed." : s.have == null ? "We need at least six teams to start. More than six is welcome." : s.needed ? teams(s.have) + (s.have === 1 ? " is" : " are") + " signed up, and we need at least " + count(s.min).toLowerCase() + " to start. More than " + count(s.min).toLowerCase() + " is welcome." : teams(s.have) + " are signed up, enough to start. More are welcome until sign-ups close."; }
   };
