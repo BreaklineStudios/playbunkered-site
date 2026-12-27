@@ -9,6 +9,7 @@
 <link rel="icon" href="img/icon_small.png">
 <link rel="stylesheet" href="style.css?v=25">
 <link rel="stylesheet" href="schedule.css?v=5">
+<link rel="stylesheet" href="admin.css?v=1">
 <meta name="robots" content="noindex">
 <!-- share -->
 <!-- /share -->
@@ -29,12 +30,14 @@
 <script src="/header.js?v=6"></script>
 <main id="main">
 <section style="padding-top:44px"><div class="wrap">
-<div class="eyebrow">League staff</div><h1 style="font-size:clamp(34px,5vw,54px);margin:0 0 22px">Admin panel</h1>
+<div class="ap-top"><div><div class="eyebrow">Breakline staff</div><h1>Admin panel</h1></div><a class="btn small" href="dashboard.html">Back to dashboard</a></div>
+<div class="ap-tabs" role="tablist" aria-label="Admin panel" hidden><button type="button" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true" tabindex="0">Overview</button><button type="button" role="tab" id="t-traffic" aria-controls="p-traffic" aria-selected="false" tabindex="-1">Traffic</button><button type="button" role="tab" id="t-approvals" aria-controls="p-approvals" aria-selected="false" tabindex="-1">Approvals</button><button type="button" role="tab" id="t-league" aria-controls="p-league" aria-selected="false" tabindex="-1">League</button><button type="button" role="tab" id="t-staff" aria-controls="p-staff" aria-selected="false" tabindex="-1" hidden>Staff</button></div>
 <p id="ad-msg" class="mtmsg" role="status">Loading.</p><noscript><p>This page needs JavaScript.</p></noscript>
-<div id="ad-body" hidden></div>
-<div id="ad-chats"></div>
-<div id="ad-visits"></div>
-<p style="margin-top:26px"><a class="btn small" href="dashboard.html">Back to dashboard</a></p>
+<div role="tabpanel" id="p-overview" aria-labelledby="t-overview"><div id="ad-over"></div></div>
+<div role="tabpanel" id="p-traffic" aria-labelledby="t-traffic" hidden><div id="ad-visits"></div></div>
+<div role="tabpanel" id="p-approvals" aria-labelledby="t-approvals" hidden><div id="ad-body" hidden></div></div>
+<div role="tabpanel" id="p-league" aria-labelledby="t-league" hidden><div id="ad-season"></div><div id="ad-chats"></div></div>
+<div role="tabpanel" id="p-staff" aria-labelledby="t-staff" hidden><div id="ad-staff"></div></div>
 </div></section>
 </main>
 <footer class="site">
@@ -47,6 +50,6 @@
     <div class="fine"><span>&copy; 2026 Breakline Studios. All rights reserved.</span><span>Other brand names belong to their owners.</span></div>
   </div>
 </footer>
-<script src="admin.js?v=5"></script>
+<script src="admin.js?v=6"></script>
 </body>
 </html>
