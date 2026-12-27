@@ -96,7 +96,7 @@
     var kind = v.age !== "ok" ? v.age : !v.open ? "closed" : v.muted_until ? "muted" : "write"; if (kind === c.kind) return; c.kind = kind; c.foot.textContent = "";
     if (kind === "under13") add(c.foot, el("p", "", "Messages are for players 13 and older."));
     else if (kind === "closed") add(c.foot, el("p", "tmute", "This match is finished, so its chat is closed."));
-    else if (kind === "muted") add(c.foot, el("p", "tmute", "Your messages are paused until " + day(v.muted_until) + " after a report."));
+    else if (kind === "muted") add(c.foot, el("p", "tmute", "Your messages are paused until " + day(v.muted_until) + "."));
     else if (kind === "needed") age(c); else write(c);
   }
   function age(c) {

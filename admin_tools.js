@@ -65,7 +65,9 @@
 
   // ---- Players (owner)
   var ask = { n: "", show: "all", sort: "seen" }, opened = {}, turn = 0, typing = 0, parts = null;
-  var SHOW = [["all", "All"], ["online", "Online now"], ["week", "Played this week"], ["new", "New this week"], ["web", "Signed in on the website"], ["limited", "Blocked or hidden"]];
+  var SHOW = [["all", "All"], ["online", "Online now"], ["week", "Played this week"], ["new", "New this week"], ["web", "Signed in on the website"], ["limited", "Blocked or hidden"]], LONG = [[1, "1 day"], [3, "3 days"], [7, "7 days"], [14, "14 days"], [30, "30 days"], [90, "90 days"]];
+  function label(k) { return k === "limited" && found && found.can && found.can.on ? "Blocked, hidden, suspended or muted" : SHOW.filter(function (x) { return x[0] === k; })[0][1]; }
+  function day(t) { return new Date(t * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
   function long(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + " h " + m + " min" : m + " min"; }
   function ago(t) { var s = Date.now() / 1000 - t, n = function (x, w) { x = Math.floor(x); return x + " " + w + (x === 1 ? "" : "s") + " ago"; }; return !t ? "Not seen in the game yet" : "Last seen " + (s < 3600 ? n(Math.max(1, s / 60), "minute") : s < 86400 ? n(s / 3600, "hour") : s < 30 * 86400 ? n(s / 86400, "day") : new Date(t * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })); }
   function players(j) {
@@ -82,15 +84,29 @@
   }
   function showPlayers() {
     var o = parts.out, focus = document.activeElement, at = focus && o.contains(focus) ? focus.dataset.who : ""; o.textContent = ""; parts.more.hidden = found.players.length >= found.total;
-    [].forEach.call(parts.chips.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.show === ask.show)); b.textContent = SHOW.filter(function (x) { return x[0] === b.dataset.show; })[0][1] + " (" + found.counts[b.dataset.show] + ")"; });
-    parts.note.textContent = found.total ? "Showing " + found.players.length + " of " + found.total + "." : "Nobody matches.";
+    [].forEach.call(parts.chips.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.show === ask.show)); b.textContent = label(b.dataset.show) + " (" + found.counts[b.dataset.show] + ")"; });
+    parts.note.textContent = found.total ? "Showing " + found.players.length + " of " + found.total + "." : "Nobody matches."; if (found.can && found.can.down) parts.note.textContent += " Suspensions and mutes could not be read just now. Checking again in a minute.";
     found.players.forEach(function (p) {
-      var w = el("div", "ap-pl"), l = line(p.name, p.online ? "Online for " + long(p.session) + (p.doing ? ": " + p.doing : "") : ago(p.last), p.online ? "ap-ok" : ""), more = el("small", "", [p.team, p.rank, p.total ? long(p.total) + " played" : "", p.blocked ? "Blocked from the website" : "", p.hidden ? "Profile hidden" : ""].filter(Boolean).join(", ")), b = button(opened[p.who] ? "Close" : "Open", "", function () { opened[p.who] = !opened[p.who]; showPlayers(); });
+      var w = el("div", "ap-pl"), l = line(p.name, p.online ? "Online for " + long(p.session) + (p.doing ? ": " + p.doing : "") : ago(p.last), p.online ? "ap-ok" : ""), more = el("small", "", [p.team, p.rank, p.total ? long(p.total) + " played" : "", p.blocked ? "Blocked from the website" : "", p.hidden ? "Profile hidden" : "", p.suspended ? "Suspended" : "", p.muted ? "Muted" : ""].filter(Boolean).join(", ")), b = button(opened[p.who] ? "Close" : "Open", "", function () { opened[p.who] = !opened[p.who]; showPlayers(); });
       b.dataset.who = p.who; b.setAttribute("aria-label", (opened[p.who] ? "Close " : "Open ") + p.name); b.setAttribute("aria-expanded", String(!!opened[p.who])); add(l.firstChild, more); add(w, add(l, b)); if (opened[p.who]) add(w, person(p)); add(o, w); if (at === p.who) b.focus();
     });
   }
   function search(n) { say(""); parts.q.value = n; ask.n = n; ask.show = "all"; return fetchPlayers().then(function () { if (found) found.players.forEach(function (p) { if (p.name === n) opened[p.who] = true; }); showPlayers(); }); }
   function act(p, what, done) { put("player", { who: p.who, do: what }, done, function (v) { state.limited = v.limited; state.log = v.log; trail(state); fetchPlayers(false, true); }); }
+  function limit(p, d, done) { d.who = p.who; put("limit", d, done, function (v) { state.limited = v.limited; state.log = v.log; trail(state); fetchPlayers(false, true); }); }
+  function controls(p, w) {   // suspend, mute and rename. The game server checks the owner again and keeps its own log
+    if (!found.can || !found.can.on || found.can.down) return;
+    add(w, add(line("League play", p.suspended ? "Suspended " + (p.suspended.until ? "until " + day(p.suspended.until) : "until you lift it") + ". Reason: " + p.suspended.reason : "A suspension keeps them out of league matches. They can still play everything else.", p.suspended ? "ap-warn" : ""), p.suspended ? button("Lift suspension", "", function () { limit(p, { do: "unsuspend" }, p.name + " can play league matches again."); }) : button("Suspend", "danger", function () {
+      var len = pick(LONG.concat([[365, "1 year"], [0, "Until I lift it"]]), 7), why = input("", 200, "What happened?");
+      sure("Suspend " + p.name + "?", "They can't play in league matches until it ends.", "Suspend", function () { var r = why.value.trim(); if (!r) return "Write the reason first."; limit(p, { do: "suspend", days: Number(len.value), reason: r }, p.name + " is suspended from league play."); }, [field("For how long", len), field("Reason, kept in the league log", why)]);
+    })));
+    add(w, add(line("Messages", p.muted ? "Muted until " + day(p.muted) + "." : "Muting pauses their friend messages and league match chat. Voice chat and in-game chat still work.", p.muted ? "ap-warn" : ""), p.muted ? button("Unmute", "", function () { limit(p, { do: "unmute" }, p.name + " can send messages again."); }) : button("Mute", "danger", function () {
+      var len = pick(LONG, 7); sure("Mute " + p.name + "?", "They see that their messages are paused, and until when.", "Mute", function () { limit(p, { do: "mute", days: Number(len.value) }, p.name + " is muted."); }, [field("For how long", len)]);
+    })));
+    if (found.can.rename) add(w, add(line("Player name", "They can pick another name later, but not the one you took off."), button("Change name", "", function () {
+      var n = input("", 12, "3 to 12 letters or numbers"); sure("Change " + p.name + "'s name?", "It changes in the game the next time they join a match.", "Change name", function () { var v = n.value.trim(); if (v.length < 3) return "Type the new name, 3 to 12 letters or numbers."; limit(p, { do: "rename", name: v, now: p.name }, p.name + " is now " + v + ". This list shows it within a minute."); }, [field("New name", n)]);
+    }), button("Take name off", "danger", function () { sure("Take the name off " + p.name + "?", "They show as \"Player\" and the game asks them to pick a new one.", "Take it off", function () { limit(p, { do: "rename", name: "", now: p.name }, p.name + " has to pick a new name. This list shows it within a minute."); }); })));
+  }
   function person(p) {
     var w = el("div", "ap-who"), facts = [p.team || "No team", p.rank || "Unranked", p.since ? "first played " + new Date(p.since * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : ""].filter(Boolean).join(", ");
     var web = [p.signed_in ? "Signed in to the website" : "Not signed in to the website", p.public ? "public profile on" : "public profile off", p.discord ? "Discord connected" : "Discord not connected"].join(", ");
@@ -99,7 +115,7 @@
     add(w, add(line("Public profile", p.hidden ? "Hidden by you." : "Hiding it takes them off the ladder and closes their player page."), p.hidden ? button("Show again", "", function () { act(p, "show", p.name + "'s profile can show again."); }) : button("Hide", "", function () { sure("Hide " + p.name + "'s public profile?", "They see a note on their dashboard that staff hid it.", "Hide profile", function () { act(p, "hide", p.name + "'s public profile is hidden."); }); })));
     if (p.listed || p.team) add(w, add(line("Find a team", "Takes them off the website's list, with their team's post if they run the team. The list in the game stays."), button("Remove", "", function () { act(p, "unlist", p.name + " is off the website's Find a team page."); })));
     add(w, add(line("Website access", p.blocked ? "Blocked." : "Blocking signs them out and stops them signing in. They can still play the game."), p.blocked ? button("Unblock", "", function () { act(p, "unblock", p.name + " can use the website again."); }) : button("Block", "danger", function () { sure("Block " + p.name + " from the website?", "They are signed out now and can't sign in again until you unblock them. They can still play the game.", "Block", function () { act(p, "block", p.name + " is blocked from the website."); }); })));
-    return w;
+    controls(p, w); return w;
   }
 
   // ---- Reports, sent from the scoreboard in the game

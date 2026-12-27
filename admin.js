@@ -44,8 +44,9 @@
       if (x.status === 409) return load(x.j.error); say(x.j.error || "That did not work. Please try again.", true);
     }).catch(function (e) { busy = false; if (e !== 0) say("We could not confirm that. Reload the page to check before trying again.", true); });
   }
-  function sure(title, text, yes, fn) {
-    var d = el("dialog", "mtdialog"); add(d, el("h3", "", title), el("p", "", text), add(el("div", "mtrow"), button(yes, "danger", function () { d.close(); fn(); }), button("Cancel", "", function () { d.close(); })));
+  function sure(title, text, yes, fn, fields) {   // fields: boxes to fill in first; fn then answers with what is missing, and the window stays open
+    var why = el("p", "tmsg"); why.setAttribute("role", "alert");
+    var d = el("dialog", "mtdialog"); add(d, el("h3", "", title), el("p", "", text)); (fields || []).forEach(function (f) { add(d, f); }); add(d, why, add(el("div", "mtrow"), button(yes, "danger", function () { if (fields) { var miss = fn(); if (miss) { why.textContent = miss; return; } d.close(); } else { d.close(); fn(); } }), button("Cancel", "", function () { d.close(); })));
     d.onclose = function () { d.remove(); }; document.body.append(d); d.showModal();
   }
   function swatch(hex) { var s = el("div", "tcol"), i = el("i"); if (/^[0-9A-Fa-f]{6}$/.test(hex)) i.style.background = "#" + hex; return add(s, i, el("span", "", "#" + hex)); }
@@ -174,7 +175,11 @@
       } add(list, l);
     });
     j.log.forEach(function (e) { var m = e.action === "staff" && /^kind (admins|refs|casters), player (.*), on (True|False)$/.exec(e.detail), yes = / ?,? ?on True$/.test(e.detail), no = / ?,? ?on False$/.test(e.detail), k = m && { admins: "an admin", refs: "a referee", casters: "a caster" }[m[1]];
-      if (m) add(log, line(e.by + (m[3] === "True" ? " made " + m[2] + " " + k : " removed " + m[2] + " as " + k), when(e.time)));
+      var q = /^player ([^,]*)/.exec(e.detail), days = Number((/days (\d+)/.exec(e.detail) || [])[1] || 0), on = /on True/.test(e.detail), len = days === 1 ? "1 day" : days + " days", to = / to ([^,]*)/.exec(e.detail);
+      if (q && e.action === "suspend") add(log, line(e.by + (on ? " suspended " + q[1] + (days ? " for " + len : " until lifted") : " lifted the suspension of " + q[1]), when(e.time)));
+      else if (q && e.action === "mute") add(log, line(e.by + (on ? " paused the messages of " + q[1] + " for " + len : " let " + q[1] + " send messages again"), when(e.time)));
+      else if (q && to && e.action === "rename") add(log, line(e.by + (to[1] === "has to pick a new name" ? " took the name off " + q[1] : " renamed " + q[1] + " to " + to[1]), when(e.time)));
+      else if (m) add(log, line(e.by + (m[3] === "True" ? " made " + m[2] + " " + k : " removed " + m[2] + " as " + k), when(e.time)));
       else add(log, line(e.by + ": " + e.action.replace(/_/g, " ") + (yes ? ", yes" : no ? ", no" : ""), (e.detail.replace(/ ?,? ?on (True|False)$/, "") ? e.detail.replace(/ ?,? ?on (True|False)$/, "") + ". " : "") + when(e.time))); });
     add(team, add(el("div", "ap-two"), list, log)); fromHash();
   }
