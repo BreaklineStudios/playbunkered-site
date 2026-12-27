@@ -38,7 +38,7 @@
   window.BKSay = function (t) { live.textContent = ""; setTimeout(function () { live.textContent = t; }, 80); };
   var b = document.querySelector("header.site .btn.signin"), until = 0;
   try { until = Number(localStorage.getItem("bk_signed_in_until")) || 0; } catch (e) {}
-  if (!b || until * 1000 <= Date.now()) return;
+  if (!b || (until * 1000 <= Date.now() && !/^\/dashboard(\.html)?$/.test(location.pathname))) return;   // signing in lands on the dashboard before the date is saved; the answers below sort out anyone who is not signed in
   b.textContent = "Dashboard"; b.href = "/dashboard.html";
   if (/^\/dashboard(\.html)?$/.test(location.pathname)) b.setAttribute("aria-current", "page");
 
@@ -56,7 +56,53 @@
   friends.href = "/friends.html"; bell.type = "button"; bell.setAttribute("aria-expanded", "false"); panel.hidden = true; panel.id = "hdr-notes"; bell.setAttribute("aria-controls", panel.id);
   if (/^\/friends(\.html)?$/.test(location.pathname)) friends.setAttribute("aria-current", "page");
   count(friends, 0, "Friends and messages"); count(bell, 0, "Notifications");
+  // Keeps the signed-in buttons on one line at every width; .staff has the Admin link as well.
+  document.head.append(el("style", "", ".hdr-admin{display:inline-flex;align-items:center;gap:7px;width:auto;padding:0 9px;text-decoration:none;font:700 14px var(--head);letter-spacing:.08em;text-transform:uppercase}.hdr-admin svg{width:21px;height:21px}" +
+    "@media(max-width:1380px){.hdr-cta.staff .btn:not(.primary):not(.signin){display:none}}@media(max-width:1240px){.hdr-cta.icons .btn:not(.primary):not(.signin),.hdr-admin b{display:none}.hdr-admin{width:42px;padding:0;justify-content:center}}" +
+    "@media(min-width:981px) and (max-width:1160px){.hdr-cta.icons{gap:4px}.hdr-cta.icons .hdr-icon{width:32px}.hdr-cta.icons .btn.small{padding-left:12px;padding-right:12px}}@media(max-width:600px){.hdr-cta.staff .btn.primary{display:none}}" +
+    "@media(max-width:480px){.hdr-cta.staff .hdr-icon{width:36px}}@media(max-width:360px){.hdr-cta.icons{gap:2px}.hdr-cta.icons .hdr-icon{width:30px}header.site .brand img{height:28px}}" +
+    ".hdr-who{position:relative;flex:none}.hdr-me{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;border:2px solid #fff;background:#1f2126;color:#fff;font:700 16px/1 var(--head);text-transform:uppercase;overflow:hidden;cursor:pointer}.hdr-me:hover,.hdr-me[aria-expanded=true]{border-color:var(--red)}.hdr-me svg{width:24px;height:24px;fill:currentColor}.hdr-me img{width:100%;height:100%;object-fit:cover}.hdr-me img.logo{width:74%;height:74%;object-fit:contain}" +
+    ".hdr-menu{position:absolute;z-index:60;top:calc(100% + 10px);right:0;width:210px;background:#10131a;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.6)}.hdr-menu[hidden]{display:none}.hdr-menu b{display:block;padding:13px 16px;border-bottom:1px solid var(--line);font:700 16px var(--head);overflow-wrap:anywhere}.hdr-menu a,.hdr-menu button{display:block;width:100%;box-sizing:border-box;padding:13px 16px;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;text-align:left;text-decoration:none;cursor:pointer}.hdr-menu a:hover,.hdr-menu button:hover{background:#1a1f29}.hdr-menu p{margin:0;padding:0 16px 13px;font-size:14px;color:#ffb4ae}"));
   box.classList.add("icons"); box.prepend(friends, bell); document.querySelector("header.site").append(panel);
+
+  // The player's icon in place of the Dashboard button, as in the launcher: a small menu with Profile and Log out.
+  // PICTURES turns true on the day the server has /web/pictures and img/pfp is published. Until then it shows initials.
+  var PICTURES = false, chip = el("button", "hdr-me"), menu = el("div", "hdr-menu"), wrap = el("div", "hdr-who"), who = el("b", "", "Your account"), oops = el("p", "", ""), prof = el("a", "", "Profile"), leave = el("button", "", "Log out");
+  chip.type = leave.type = "button"; chip.title = "Your account"; chip.setAttribute("aria-label", "Your account"); chip.setAttribute("aria-expanded", "false"); menu.id = "hdr-menu"; chip.setAttribute("aria-controls", menu.id); menu.hidden = oops.hidden = true; oops.setAttribute("role", "status");
+  prof.href = "/dashboard.html"; if (/^\/dashboard(\.html)?$/.test(location.pathname)) prof.setAttribute("aria-current", "page");
+  chip.append(friends.querySelector("svg").cloneNode(true)); chip.querySelector("path").setAttribute("d", "M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.7 0-8.5 2.4-8.5 5.5V21h17v-1.5c0-3.1-3.8-5.5-8.5-5.5Z");
+  menu.append(who, prof, leave, oops); wrap.append(chip, menu); b.replaceWith(wrap);
+  function shut() { menu.hidden = true; chip.setAttribute("aria-expanded", "false"); }
+  chip.onclick = function () { var open = menu.hidden; menu.hidden = !open; chip.setAttribute("aria-expanded", String(open)); };
+  document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) shut(); });
+  wrap.addEventListener("focusout", function (e) { if (e.relatedTarget && !wrap.contains(e.relatedTarget)) shut(); });
+  wrap.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { shut(); chip.focus(); } });
+  function forget() { try { localStorage.removeItem("bk_signed_in_until"); } catch (e) {} }
+  leave.onclick = function () {
+    leave.disabled = true; oops.hidden = true;
+    fetch(API + "/web/logout", { method: "POST", credentials: "include" }).then(function (r) { if (!r.ok && r.status !== 401) throw 0; forget(); location.href = "/signin.html"; }).catch(function () { leave.disabled = false; oops.hidden = false; oops.textContent = "Could not log you out. Please try again."; });
+  };
+  function letters(name) { var w = String(name || "").trim().split(/[\s_.-]+/).filter(Boolean); return w.length ? Array.from(w[0])[0] + (w.length > 1 ? Array.from(w[w.length - 1])[0] : "") : ""; }
+  fetch(API + "/web/me", { credentials: "include", cache: "no-store" }).then(function (r) {
+    if (r.status === 401) { forget(); b.textContent = "Sign in"; b.href = "/signin.html"; b.removeAttribute("aria-current"); wrap.replaceWith(b); return null; }   // the sign-in ran out
+    return r.ok ? r.json() : null;
+  }).then(function (m) {
+    if (!m || !m.name) return; who.textContent = m.name; chip.setAttribute("aria-label", "Your account, " + m.name); var l = letters(m.name); if (l) chip.textContent = l;
+    if (!PICTURES) return;
+    return fetch(API + "/web/pictures", { credentials: "include", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var id = j && j.picture || "", logo = m.team && m.team.logo || "", src = id === "team" && /^[0-9a-f]{16}$/.test(logo) ? API + "/v1/teams/logo/" + logo + ".png" : /^(mask|crbn_goggle|rank):[A-Za-z0-9]{1,8}$/.test(id) || id === "bunkered" || id === "breakline" ? "/img/pfp/" + id.replace(":", "-") + ".jpg" : "";
+      if (!src) return; var i = el("img"); i.alt = ""; i.onload = function () { chip.textContent = ""; chip.append(i); }; if (id === "team") i.className = "logo"; i.src = src;
+    });
+  }).catch(function () {});
+
+  // Staff only: a way into the admin panel from every page. The server says who is staff, and checks it again on the panel itself.
+  fetch(API + "/web/staff", { credentials: "include", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (s) {
+    if (s.staff !== true) return;
+    var a = icon("a", "M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 14-3.6-3.6 1.5-1.5 2.1 2.1 4.7-4.7 1.5 1.5-6.2 6.2Z");
+    a.classList.add("hdr-admin"); a.href = "/admin.html"; count(a, 0, "Admin panel"); a.insertBefore(el("b", "", "Admin"), a.lastChild);
+    if (/^\/admin(\.html)?$/.test(location.pathname)) a.setAttribute("aria-current", "page");
+    box.classList.add("staff"); box.prepend(a);
+  }).catch(function () {});
 
   function count(i, n, name) { i.lastChild.hidden = !n; i.lastChild.textContent = n > 99 ? "99+" : n; i.title = name; i.setAttribute("aria-label", name + (n ? ", " + n + " new" : "")); }
   function ago(t) { var m = Math.max(0, Math.round((Date.now() / 1000 - t) / 60)); return m < 1 ? "Just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.floor(m / 60) + " h ago" : new Date(t * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
