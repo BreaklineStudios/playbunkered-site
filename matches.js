@@ -23,7 +23,7 @@ window.BKMatches = (function () {
     d.append(top, bar, el("small", "", pct + "% won \u00b7 " + (f.kills / Math.max(1, f.matches)).toFixed(1) + " elims a match")); return d;
   }
   function draw(d) {
-    if (!d.matches.length) { $("mh-msg").textContent = "No matches yet. Play on an official BUNKERED server and your matches show up here."; return; }
+    if (!d.matches.length) { $("mh-msg").textContent = "No matches yet. Play 5v5 or 3v3 on an official BUNKERED server and your matches show up here."; return; }
     var list = $("mh-list"), more = $("mh-more"), rows = d.matches.map(match);
     rows.forEach(function (r, i) { r.hidden = i >= FIRST; list.append(r); });
     more.hidden = rows.length <= FIRST; more.onclick = function () { rows.forEach(function (r) { r.hidden = false; }); more.hidden = true; };
