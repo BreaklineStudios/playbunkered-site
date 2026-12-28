@@ -16,3 +16,4 @@
 @media(max-width:900px){.ap-two>div:not(.ap-card)>.ap-card:last-child{margin-bottom:0}}
 .ap-row small.ap-ok{color:#6fe39b}.ap-row small.ap-warn{color:#ffb02e}
 .ap-pl{border-top:1px solid var(--line)}.ap-pl>.ap-row{border-top:0}.ap-pl .ap-who{border-top:0;border-left:3px solid #3a4150;padding:0 0 6px 16px;margin:0 0 14px}.ap-in select{flex:none}
+@media(max-width:560px){.ap-match>div{flex-basis:100%}}.ap-in[hidden],.ap-pre[hidden]{display:none}.mtdialog .ap-f,.mtdialog .ap-pre{text-align:left}

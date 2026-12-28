@@ -1,0 +1,19 @@
+/* Achievements: the card on team pages and the list on the dashboard */
+.bg-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.bg-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.bg-list li { position: relative; display: flex; gap: 13px; border: 1px dashed #2f3542; padding: 14px; color: #9aa1af; min-width: 0; }
+.bg-list li > div { min-width: 0; flex: 1; }
+.bg-list b { display: block; font: 700 19px/1.15 var(--head); color: #b9bfcb; margin-bottom: 3px; overflow-wrap: anywhere; }
+.bg-list span { display: block; font-size: 14px; line-height: 1.4; }
+.bg-list em { display: block; font-style: normal; font-size: 14px; line-height: 1.4; margin-top: 6px; color: #9aa1af; overflow-wrap: anywhere; }
+.bg-list svg { flex: none; width: 54px; height: 54px; color: #7d8596; }
+.bg-list .hex { fill: none; stroke: #6b7385; stroke-width: 1; stroke-linejoin: round; }
+.bg-list li.on { border: 1px solid var(--line); background: #12161e; color: #cfd3dc; }
+.bg-list li.on b { color: #fff; } .bg-list li.on em { color: #6fe39b; }
+.bg-list li.on svg { color: #fff; } .bg-list li.on .hex { stroke: var(--red); fill: rgba(229, 27, 35, .18); }
+.bg-list li.on.gold svg { color: #ffd76a; } .bg-list li.on.gold .hex { stroke: #ffc53d; fill: rgba(255, 197, 61, .16); }
+.bg-list .plbar { margin-top: 8px; }
+.bg-more { margin-top: 16px; }
+@media (max-width: 1000px) { .bg-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .bg-list { grid-template-columns: 1fr; gap: 8px; } .bg-list li { padding: 11px; } .bg-list svg { width: 46px; height: 46px; } }
+.bg-group { font: 700 20px/1.2 var(--head); margin: 24px 0 12px; } .bg-list .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

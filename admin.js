@@ -180,7 +180,7 @@
       else if (q && e.action === "mute") add(log, line(e.by + (on ? " paused the messages of " + q[1] + " for " + len : " let " + q[1] + " send messages again"), when(e.time)));
       else if (q && to && e.action === "rename") add(log, line(e.by + (to[1] === "has to pick a new name" ? " took the name off " + q[1] : " renamed " + q[1] + " to " + to[1]), when(e.time)));
       else if (m) add(log, line(e.by + (m[3] === "True" ? " made " + m[2] + " " + k : " removed " + m[2] + " as " + k), when(e.time)));
-      else add(log, line(e.by + ": " + e.action.replace(/_/g, " ") + (yes ? ", yes" : no ? ", no" : ""), (e.detail.replace(/ ?,? ?on (True|False)$/, "") ? e.detail.replace(/ ?,? ?on (True|False)$/, "") + ". " : "") + when(e.time))); });
+      else add(log, line(e.by + ": " + e.action.replace(/_/g, " ") + (yes ? ", yes" : no ? ", no" : ""), (e.detail.replace(/ ?,? ?on (True|False)$/, "") ? e.detail.replace(/ ?,? ?on (True|False)$/, "").replace(/\b\d{10}\b/g, function (x) { return when(+x); }) + ". " : "") + when(e.time))); });
     add(team, add(el("div", "ap-two"), list, log)); fromHash();
   }
   function staff() { return get("/web/admin/staff").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) people(j); }).catch(function () {}); }

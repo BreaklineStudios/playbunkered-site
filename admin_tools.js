@@ -121,14 +121,22 @@
   // ---- Reports, sent from the scoreboard in the game
   function reports(j) {
     var t = box("reports"), all = K.tab("reports"); all.hidden = false; K.badge("reports", j.open); document.dispatchEvent(new CustomEvent("bk-reports", { detail: j.open })); t.textContent = "";
-    var open = card("Player reports", j.open ? "Sent by players from the scoreboard in the game. Mark each one when you've dealt with it." : "Nothing is waiting. Reports players send from the scoreboard in the game show up here."), done = card("Dealt with", ""), n = 0;
+    var from = j.messages && j.messages !== "off" ? "the scoreboard, friend messages and match chat" : "the scoreboard";
+    var open = card("Player reports", j.open ? "Sent by players from " + from + " in the game. Mark each one when you've dealt with it." : "Nothing is waiting. Reports players send from " + from + " in the game show up here."), done = card("Dealt with", ""), n = 0;
     j.reports.forEach(function (r) {
-      var w = el("div", "ap-who"), l = line(r.player + ": " + r.reason.toLowerCase(), "Reported by " + r.by + ", " + when(r.time) + ". " + [r.map, r.where].filter(Boolean).join(", ") + (r.on_player > 1 ? ". " + r.on_player + " reports about this player" : "")); add(w, l);
-      if (r.chat.length) { var q = el("div", "ap-chat"); r.chat.forEach(function (c) { add(q, el("p", "", c)); }); add(w, el("p", "ap-lab", "Match chat, as the reporter saw it"), q); }
+      var w = el("div", "ap-who"), l = line(r.player + ": " + (r.kind ? r.reason || "no reason given" : r.reason.toLowerCase()), "Reported by " + r.by + ", " + when(r.time) + ". " + [r.map, r.where].filter(Boolean).join(", ") + (r.on_player > 1 ? ". " + r.on_player + " reports about this player" : "")); add(w, l);
+      if (r.kind) {
+        if (r.message) add(w, el("p", "ap-lab", "The message"), add(el("div", "ap-chat"), el("p", "", r.message)));
+        if (r.chat.length) {
+          var talk = el("div", "ap-chat"), more = button("Show the conversation", "", function () { talk.hidden = !talk.hidden; more.textContent = talk.hidden ? "Show the conversation" : "Hide the conversation"; more.setAttribute("aria-expanded", String(!talk.hidden)); });
+          talk.hidden = true; more.setAttribute("aria-expanded", "false"); r.chat.forEach(function (c) { add(talk, el("p", "", c)); }); add(w, add(el("div", "ap-in"), more), talk);
+        }
+      } else if (r.chat.length) { var q = el("div", "ap-chat"); r.chat.forEach(function (c) { add(q, el("p", "", c)); }); add(w, el("p", "ap-lab", "Match chat, as the reporter saw it"), q); }
       var send = function (s, note, said) { put("report", { id: r.id, seen: r.state, state: s, note: note || "" }, said, reports); };
       if (r.state === "open") { var note = input("", 200, "What did you do? (optional)"); note.setAttribute("aria-label", "Note about " + r.player); add(w, add(el("div", "ap-in"), note, button("Dealt with", "primary", function () { send("done", note.value, "Marked as dealt with."); }), button("Dismiss", "", function () { send("dismissed", note.value, "The report is dismissed."); }), state && state.owner && r.known ? button("Open player", "", function () { K.tab("players").click(); search(r.player); }) : null)); add(open, w); }
       else { n++; add(w, el("p", "ap-lab", (r.state === "done" ? "Dealt with by " : "Dismissed by ") + r.handled_by + ", " + when(r.handled) + (r.note ? ": " + r.note : ""))); l.append(button("Open again", "", function () { send("open", "", "The report is open again."); })); add(done, w); }
     });
+    if (j.messages === "down") add(open, el("p", "ap-lab", "Reports about messages and match chat could not be read just now, so they are missing here. Reload the page to try again."));
     add(t, open, n ? done : null);
   }
   function loadReports() { return get("/web/admin/reports").then(function (x) { if (x.ok) reports(x.j); else if (x.status !== 404 && x.status !== 403) { K.tab("reports").hidden = false; box("reports").textContent = ""; add(box("reports"), card("Player reports", x.j.error)); } }).catch(function () {}); }
